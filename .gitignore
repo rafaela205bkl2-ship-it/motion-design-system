@@ -30,3 +30,9 @@ npm-debug.log*
 .idea
 *.swp
 Thumbs.db
+
+# Vinho São Jorge — caches de simulação, frames e .blend gerados
+producoes/vinho-sao-jorge/3d/cache/
+producoes/vinho-sao-jorge/3d/*.blend1
+__pycache__/
+producoes/vinho-sao-jorge/3d/render/
