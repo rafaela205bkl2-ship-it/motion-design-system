@@ -36,3 +36,5 @@ producoes/vinho-sao-jorge/3d/cache/
 producoes/vinho-sao-jorge/3d/*.blend1
 __pycache__/
 producoes/vinho-sao-jorge/3d/render/
+producoes/vinho-sao-jorge/audio/_tmp/
+producoes/vinho-sao-jorge/audio/stems/

@@ -809,3 +809,76 @@ def mascarar_por_anel(mat, anel, manter="acima", faixa=0.0025, brilho=(1.0, 0.72
         dens = vol.inputs["Density"].default_value
         mul = n.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = dens
         l.new(cmp_.outputs[0], mul.inputs[0]); l.new(mul.outputs[0], vol.inputs["Density"])
+
+
+def condensacao(sc, perfil=None, n=4000, tam=0.0015, z_min=0.004, z_max=None, seed=3, nome="gotas",
+                evitar=None):
+    """Gotas de condensação ("Beba gelado") como malha real: lentes d'água pousadas na superfície,
+    orientadas pela normal do perfil de torno, com refração (IOR 1,33).
+    evitar: lista de (z0, z1) onde não há gotas (ex.: rótulo de papel)."""
+    import random
+    rnd = random.Random(seed)
+    perfil = perfil or perfil_nova()
+    z_max = z_max if z_max is not None else Z_TAMPA - 0.002
+    pf = [(r, z) for r, z in perfil]
+
+    def raio_normal(z):
+        for (r0, z0), (r1, z1) in zip(pf, pf[1:]):
+            if z0 <= z <= z1 and z1 > z0:
+                t = (z - z0) / (z1 - z0)
+                r = r0 + (r1 - r0) * t
+                ang = math.atan2(-(r1 - r0), (z1 - z0))  # inclinação da parede
+                return r, ang
+        return None, 0
+    me = bpy.data.meshes.new(nome)
+    bm = bmesh.new()
+    feitas = 0
+    tent = 0
+    while feitas < n and tent < n * 20:
+        tent += 1
+        z = rnd.uniform(z_min, z_max)
+        if evitar and any(a <= z <= b for a, b in evitar):
+            continue
+        r, inc = raio_normal(z)
+        if not r or rnd.random() > r / R_CORPO:  # densidade por área
+            continue
+        a = rnd.uniform(0, 2 * math.pi)
+        k = tam * (0.35 + 0.65 * rnd.random() ** 2)
+        geo = bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=1.0)
+        vs = geo["verts"]
+        # lente: achatada no eixo da normal (local X), só a metade de fora
+        nx, nz = math.cos(inc), math.sin(inc)  # normal no plano (radial, z)
+        for v in vs:
+            x, y, zz = v.co
+            x = max(x, 0.0) * 0.45 * k
+            y *= k * rnd.uniform(0.9, 1.1)
+            zz *= k * (1.0 + 0.5 * rnd.random())  # gotas levemente alongadas para baixo
+            # base local (normal, tangente, eixo da parede) → mundo
+            rr = r + x * nx - zz * nz * 0.0
+            zw = z + x * nz + zz * nx
+            v.co = (rr * math.cos(a) - y * math.sin(a), rr * math.sin(a) + y * math.cos(a), zw)
+        feitas += 1
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-8)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    ob = bpy.data.objects.new(nome, me)
+    sc.collection.objects.link(ob)
+    m, nn, l = _mat("agua")
+    b = nn["Principled BSDF"]
+    b.inputs["Transmission Weight"].default_value = 1.0
+    b.inputs["Roughness"].default_value = 0.0
+    b.inputs["IOR"].default_value = 1.33
+    ob.data.materials.append(m)
+    return ob
+
+
+def mirar(obj, alvo, rolagem=0.0):
+    """Aponta a câmera para `alvo` (tupla) com rolagem em graus (ângulo holandês), sem constraint."""
+    d = Vector(alvo) - obj.location
+    q = d.to_track_quat("-Z", "Y")
+    from mathutils import Quaternion
+    q = q @ Quaternion((0, 0, 1), math.radians(rolagem))
+    obj.rotation_mode = "XYZ"
+    obj.rotation_euler = q.to_euler()
