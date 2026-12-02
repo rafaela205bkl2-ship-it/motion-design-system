@@ -1,0 +1,103 @@
+{
+  "titulo": "Vinho Sao Jorge",
+  "slug": "vinho-sao-jorge",
+  "fps": 30,
+  "estilo": "calmo",
+  "trilha": null,
+  "cenas": [
+    {
+      "id": "cena-1",
+      "nome": "A gota no tempo",
+      "duracao": 2.5,
+      "transicao": "dissolve",
+      "visual": "macro no escuro; poeira num feixe de luz; uma gota de vinho cai em câmera lenta e toca a pedra"
+    },
+    {
+      "id": "cena-2",
+      "nome": "O relevo na pedra",
+      "duracao": 3.5,
+      "transicao": "dissolve",
+      "visual": "o vinho escorre pelos sulcos de um relevo de São Jorge esculpido em pedra; a luz do sol varre a cena (time-lapse), poeira e musgo vêm e vão, o relevo permanece"
+    },
+    {
+      "id": "cena-3",
+      "nome": "Armadura",
+      "duracao": 2.5,
+      "transicao": "dissolve",
+      "visual": "match cut da escama do dragão para uma placa de armadura envelhecida com filigrana em ouro antigo; brasas flutuando"
+    },
+    {
+      "id": "cena-4",
+      "nome": "As espadas",
+      "duracao": 2,
+      "transicao": "dissolve",
+      "visual": "folhas de espada-de-São-Jorge sobem do escuro como lâminas, recortadas em ouro, e formam um arco"
+    },
+    {
+      "id": "cena-5",
+      "nome": "O manto",
+      "duracao": 1.5,
+      "transicao": "corte",
+      "visual": "um manto de veludo bordô atravessa a câmera e serve de transição"
+    },
+    {
+      "id": "cena-6",
+      "nome": "A trajetória",
+      "duracao": 2.5,
+      "transicao": "dissolve",
+      "rotulo": "Desde 1996",
+      "visual": "a embalagem antiga sobre um pedestal de pedra; dolly lento ao redor"
+    },
+    {
+      "id": "cena-7",
+      "nome": "A transformação",
+      "duracao": 3.5,
+      "transicao": "corte",
+      "visual": "um anel de luz sobe pela garrafa; o rótulo antigo se desfaz em partículas metálicas que giram e se recondensam no rótulo novo; o emblema fica fixo no centro"
+    },
+    {
+      "id": "cena-8",
+      "nome": "Impacto",
+      "duracao": 1,
+      "transicao": "corte",
+      "visual": "silêncio de meio segundo; luz dura acende; coroa de vinho explode ao redor da base da garrafa nova"
+    },
+    {
+      "id": "cena-9",
+      "nome": "Detalhes",
+      "duracao": 2,
+      "transicao": "dissolve",
+      "visual": "três macros encadeados: tampa com condensação, filete dourado com reflexo correndo, o S do logotipo em foco"
+    },
+    {
+      "id": "cena-10",
+      "nome": "O cavaleiro",
+      "duracao": 2,
+      "transicao": "dissolve",
+      "visual": "macro na ilustração de São Jorge no arco; gotas de condensação escorrem; afasta e revela folhas reais ao fundo"
+    },
+    {
+      "id": "cena-11",
+      "nome": "Órbita",
+      "duracao": 2,
+      "transicao": "dissolve",
+      "visual": "órbita de 120 graus ao redor da garrafa; raios volumétricos; brasas; termina de frente"
+    },
+    {
+      "id": "cena-12",
+      "nome": "O tempo passa",
+      "duracao": 3,
+      "transicao": "dissolve",
+      "texto": "O tempo passa.",
+      "visual": "as letras se desfazem em poeira levada pelo vento"
+    },
+    {
+      "id": "cena-13",
+      "nome": "A tradição permanece",
+      "duracao": 4,
+      "texto": "A tradição *permanece.*",
+      "apoio": "Beba com moderação.",
+      "visual": "as letras são gravadas em ouro na pedra e não se movem; logotipo São Jorge; quadro parado"
+    }
+  ]
+}
