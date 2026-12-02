@@ -173,7 +173,10 @@ export const Filme: React.FC = () => {
           <DustField count={40} seed="brasas" glow color="#FF8A3D" size={[2, 5]} drift={60} angle={-95} sway={25} opacity={0.8} blur={3} flicker={0.6} />
         </Plano>
         <Plano de={8.375} ate={11.5} dissolve={0.25}>
-          <FrameSequence dir={`${PASTA}/p04_espadas`} count={60} />
+          {/* folhas renderizadas escuras: ergue meio-tom na composição */}
+          <AbsoluteFill style={{ filter: "brightness(1.35) contrast(1.08)" }}>
+            <FrameSequence dir={`${PASTA}/p04_espadas`} count={60} />
+          </AbsoluteFill>
         </Plano>
         {/* ATO 3 — A TRANSFORMAÇÃO (o primeiro quadro segura sob o manto) */}
         <Plano de={11.25} ate={18.0}>
