@@ -13,6 +13,7 @@
 | Projeto 3D (Blender 4.5, scripts que reconstroem cada plano) | `producoes/vinho-sao-jorge/3d/` |
 | Texturas e máscaras dos rótulos | `producoes/vinho-sao-jorge/3d/texturas/` |
 | Partitura/arranjo (código que gera a trilha) | `producoes/vinho-sao-jorge/audio/compor_trilha.py` |
+| Pôster (quadro da assinatura) | `docs/demo/vinho-sao-jorge/poster.jpg` |
 | Montagem (Remotion) | `src/producoes/vinho-sao-jorge/Filme.tsx` (composição `vinho-sao-jorge-9x16`) |
 | Recursos novos da biblioteca | `src/motion/cine/` (`FrameSequence`, `FilmFinish`, `DustField`, `LightShaft`, `Disperse`, `Engrave`) |
 
@@ -61,3 +62,8 @@ cd producoes/vinho-sao-jorge/3d
 python3 ../audio/compor_trilha.py && cp ../audio/mix-final.wav ../../../public/producoes/vinho-sao-jorge/audio/
 cd ../../.. && npx remotion render vinho-sao-jorge-9x16 out/vinho-sao-jorge-9x16.mp4
 ```
+
+## Verificação do master
+- 1080×1920, 24 fps, 32,0 s, H.264 + AAC; áudio no MP4: **−14,1 LUFS** integrado, pico −1,0 dBFS.
+- 625 quadros 3D renderizados em Cycles (CPU), 24–32 amostras + OIDN.
+- Ajustes de composição: espadas com meio-tom erguido; armadura com mais contraste e push-in de 6% (o aço saiu chapado no render).

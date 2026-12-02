@@ -169,7 +169,10 @@ export const Filme: React.FC = () => {
         </Plano>
         {/* ATO 2 — A TRADIÇÃO: armadura, espadas, manto */}
         <Plano de={5.875} ate={8.625} dissolve={0.25}>
-          <FrameSequence dir={`${PASTA}/p03_armadura`} count={60} />
+          {/* aço saiu chapado: mais contraste e menos luz para ler como metal */}
+          <AbsoluteFill style={{ filter: "brightness(0.78) contrast(1.35) saturate(1.1)" }}>
+            <FrameSequence dir={`${PASTA}/p03_armadura`} count={60} zoom={[1.0, 1.06]} zoomDuration={2.75} />
+          </AbsoluteFill>
           <DustField count={40} seed="brasas" glow color="#FF8A3D" size={[2, 5]} drift={60} angle={-95} sway={25} opacity={0.8} blur={3} flicker={0.6} />
         </Plano>
         <Plano de={8.375} ate={11.5} dissolve={0.25}>
