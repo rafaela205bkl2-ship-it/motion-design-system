@@ -552,15 +552,15 @@ def mat_pedra(nome="pedra", escala=18.0, cor_a=(0.11, 0.10, 0.09), cor_b=(0.30, 
     """Pedra calcária envelhecida: poros, manchas e erosão (procedural)."""
     m, n, l = _mat(nome)
     b = n["Principled BSDF"]
-    tc = n.new("ShaderNodeTexCoord")
+    tc = n.new("ShaderNodeNewGeometry")  # coordenadas de mundo: peças vizinhas sem emenda de textura
     nz = n.new("ShaderNodeTexNoise")
     nz.inputs["Scale"].default_value = escala
     nz.inputs["Detail"].default_value = 12
     nz.inputs["Roughness"].default_value = 0.62
-    l.new(tc.outputs["Object"], nz.inputs["Vector"])
+    l.new(tc.outputs["Position"], nz.inputs["Vector"])
     vo = n.new("ShaderNodeTexVoronoi")
     vo.inputs["Scale"].default_value = escala * 9
-    l.new(tc.outputs["Object"], vo.inputs["Vector"])
+    l.new(tc.outputs["Position"], vo.inputs["Vector"])
     cr = n.new("ShaderNodeValToRGB")
     cr.color_ramp.elements[0].position = 0.35
     cr.color_ramp.elements[0].color = (*cor_a, 1)
@@ -830,8 +830,18 @@ def condensacao(sc, perfil=None, n=4000, tam=0.0015, z_min=0.004, z_max=None, se
                 ang = math.atan2(-(r1 - r0), (z1 - z0))  # inclinação da parede
                 return r, ang
         return None, 0
-    me = bpy.data.meshes.new(nome)
-    bm = bmesh.new()
+    import numpy as np
+    # gota-modelo: hemisfério (eixo X = normal), 10x6 segmentos
+    uu, vv = np.meshgrid(np.linspace(0, 2 * np.pi, 11)[:-1], np.linspace(0, np.pi / 2, 5))
+    tx = np.cos(vv).ravel(); ty = (np.sin(vv) * np.cos(uu)).ravel(); tz = (np.sin(vv) * np.sin(uu)).ravel()
+    nv = len(tx)
+    tf = []
+    for a_ in range(4):
+        for b_ in range(10):
+            p0 = a_ * 10 + b_; p1 = a_ * 10 + (b_ + 1) % 10
+            tf.append((p0, p1, p1 + 10, p0 + 10))
+    tf = np.array(tf)
+    V, F = [], []
     feitas = 0
     tent = 0
     while feitas < n and tent < n * 20:
@@ -840,27 +850,23 @@ def condensacao(sc, perfil=None, n=4000, tam=0.0015, z_min=0.004, z_max=None, se
         if evitar and any(a <= z <= b for a, b in evitar):
             continue
         r, inc = raio_normal(z)
-        if not r or rnd.random() > r / R_CORPO:  # densidade por área
+        if not r or rnd.random() > r / R_CORPO:
             continue
         a = rnd.uniform(0, 2 * math.pi)
         k = tam * (0.35 + 0.65 * rnd.random() ** 2)
-        geo = bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=1.0)
-        vs = geo["verts"]
-        # lente: achatada no eixo da normal (local X), só a metade de fora
-        nx, nz = math.cos(inc), math.sin(inc)  # normal no plano (radial, z)
-        for v in vs:
-            x, y, zz = v.co
-            x = max(x, 0.0) * 0.45 * k
-            y *= k * rnd.uniform(0.9, 1.1)
-            zz *= k * (1.0 + 0.5 * rnd.random())  # gotas levemente alongadas para baixo
-            # base local (normal, tangente, eixo da parede) → mundo
-            rr = r + x * nx - zz * nz * 0.0
-            zw = z + x * nz + zz * nx
-            v.co = (rr * math.cos(a) - y * math.sin(a), rr * math.sin(a) + y * math.cos(a), zw)
+        x = tx * 0.45 * k
+        y = ty * k * rnd.uniform(0.9, 1.1)
+        zz = tz * k * (1.0 + 0.5 * rnd.random())
+        nx, nz = math.cos(inc), math.sin(inc)
+        rr = r + x * nx
+        zw = z + x * nz + zz * nx
+        V.append(np.stack([rr * math.cos(a) - y * math.sin(a), rr * math.sin(a) + y * math.cos(a), zw], 1))
+        F.append(tf + feitas * nv)
         feitas += 1
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-8)
-    bm.to_mesh(me)
-    bm.free()
+    V = np.concatenate(V); F = np.concatenate(F)
+    me = bpy.data.meshes.new(nome)
+    me.from_pydata(V.tolist(), [], F.tolist())
+    me.update()
     for p in me.polygons:
         p.use_smooth = True
     ob = bpy.data.objects.new(nome, me)

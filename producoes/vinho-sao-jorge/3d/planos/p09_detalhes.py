@@ -8,7 +8,7 @@ import bpy, vsj
 sc = vsj.limpar(); o = vsj.args()
 vsj.mundo(sc, cor=(0.0012, 0.001, 0.001))
 pai, corpo, tampa, rot = vsj.garrafa_nova(sc)
-gt = vsj.condensacao(sc, n=6000, evitar=[vsj.Z_ROT]); gt.parent = pai
+gt = vsj.condensacao(sc, n=3800, evitar=[vsj.Z_ROT]); gt.parent = pai
 vsj.luz_produto(sc, alvo=(0, 0, 0.15))
 H = vsj.ALTURA_NOVA; R = vsj.R_CORPO; z0, z1 = vsj.Z_ROT
 cams = []

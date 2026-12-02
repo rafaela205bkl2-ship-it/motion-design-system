@@ -9,9 +9,15 @@ import bpy, vsj
 sc = vsj.limpar(); o = vsj.args()
 vsj.mundo(sc, cor=(0.0006, 0.0005, 0.0005))
 LX, LY = 0.60, 0.33
-pedra = vsj.mat_pedra("pedra_laje", escala=9, cor_a=(0.035, 0.032, 0.028), cor_b=(0.16, 0.145, 0.125), bump=0.5)
+pedra = vsj.mat_pedra("pedra_laje", escala=9, cor_a=(0.012, 0.011, 0.010), cor_b=(0.075, 0.068, 0.058), bump=0.6)
 laje = vsj.placa_relevo(sc, "laje", LX, LY, 0.006, entalhe=True, res=700, mat=pedra)
 laje.rotation_euler = (0, 0, 0); laje.location = (0, 0, 0)
+# a pedra continua além do quadro: quatro peças no mesmo nível em volta da laje entalhada
+for nome_, cx_, cy_, sx_, sy_ in (("N", 0, LY / 2 + 0.75, 3.0, 1.5), ("S", 0, -LY / 2 - 0.75, 3.0, 1.5),
+                                  ("L", LX / 2 + 0.75, 0, 1.5, LY), ("O", -LX / 2 - 0.75, 0, 1.5, LY)):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(cx_, cy_, 0.0))
+    pc = bpy.context.active_object; pc.name = "chao_" + nome_; pc.scale = (sx_, sy_, 1)
+    pc.data.materials.append(pedra)
 ox, oy = (0.4857 - 0.5) * LX, (0.9037 - 0.5) * LY   # ponta da lança (origem do fluxo)
 
 # --- vinho nos sulcos ---
@@ -19,7 +25,7 @@ bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, -0.0022))
 liq = bpy.context.active_object; liq.name = "vinho_sulcos"; liq.scale = (LX, LY, 1)
 m, n, l = vsj._mat("vinho_sulcos")
 b = n["Principled BSDF"]
-b.inputs["Base Color"].default_value = (0.10, 0.003, 0.008, 1)
+b.inputs["Base Color"].default_value = (0.045, 0.001, 0.004, 1)
 b.inputs["Roughness"].default_value = 0.02
 b.inputs["Coat Weight"].default_value = 1.0
 b.inputs["Coat Roughness"].default_value = 0.0
@@ -91,18 +97,20 @@ with bpy.context.temp_override(point_cache=cx.particle_systems[0].point_cache):
     bpy.ops.ptcache.bake(bake=True)
 
 # --- luz: feixe da janela alta + sol em time-lapse varrendo a pedra ---
-vsj.luz_spot(sc, "feixe", (ox - 0.35, oy + 0.25, 0.75), (ox, oy, 0.0), 220, angulo=7, blend=0.35, cor=(1.0, 0.82, 0.6), raio=0.004)
+fx_ = vsj.luz_spot(sc, "feixe", (ox - 0.35, oy + 0.25, 0.75), (ox, oy, 0.0), 45, angulo=6, blend=0.5, cor=(1.0, 0.82, 0.6), raio=0.004)
+for f, e in [(1, 45), (62, 45), (110, 10)]:
+    fx_.data.energy = e; fx_.data.keyframe_insert("energy", frame=f)
 sol = vsj.luz_spot(sc, "sol", (-0.9, 0.3, 0.18), (0, 0, 0), 0, angulo=40, blend=0.5, cor=(1.0, 0.7, 0.45), raio=0.02)
-for f, loc, e in [(1, (-0.9, 0.3, 0.18), 0), (56, (-0.9, 0.3, 0.18), 0), (72, (-0.85, -0.2, 0.22), 160), (144, (0.85, -0.35, 0.20), 160)]:
+for f, loc, e in [(1, (-0.9, 0.3, 0.18), 0), (56, (-0.9, 0.3, 0.18), 0), (72, (-0.85, -0.2, 0.22), 60), (144, (0.85, -0.35, 0.20), 60)]:
     sol.location = loc; sol.keyframe_insert("location", frame=f)
     sol.data.energy = e; sol.data.keyframe_insert("energy", frame=f)
-vsj.luz_area(sc, "preenchimento", (0.0, -0.6, 0.5), (0, 0, 0), 0.6, (0.6, 0.6), (0.8, 0.85, 1.0))
+vsj.luz_area(sc, "preenchimento", (0.0, -0.6, 0.5), (0, 0, 0), 0.25, (0.6, 0.6), (0.8, 0.85, 1.0))
 
 # --- câmera: macro na ponta da lança → sobe e revela o relevo ---
 alvo = vsj.vazio(sc, "alvo", (ox, oy, 0.012))
 cam = vsj.camera(sc, lente=100, loc=(ox + 0.025, oy - 0.17, 0.035), alvo=alvo, fstop=8, foco=alvo)
-for f, loc, alv, lente in [(1, (ox + 0.025, oy - 0.17, 0.035), (ox, oy, 0.016), 100),
-                           (60, (ox + 0.02, oy - 0.15, 0.03), (ox, oy, 0.006), 100),
+for f, loc, alv, lente in [(1, (ox + 0.025, oy - 0.17, 0.035), (ox, oy, 0.004), 100),
+                           (60, (ox + 0.02, oy - 0.15, 0.03), (ox, oy, 0.002), 100),
                            (144, (0.02, -0.50, 0.40), (0.0, 0.01, 0.0), 42)]:
     cam.location = loc; cam.keyframe_insert("location", frame=f)
     alvo.location = alv; alvo.keyframe_insert("location", frame=f)

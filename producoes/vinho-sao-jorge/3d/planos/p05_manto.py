@@ -24,15 +24,15 @@ bpy.ops.object.transform_apply(rotation=True)
 vg = pano.vertex_groups.new(name="preso")
 topo = [v.index for v in pano.data.vertices if v.co.z > 0.74]
 vg.add(topo, 1.0, "REPLACE")
-barra = vsj.vazio(sc, "barra", (0, 0, 0.75))
+barra = vsj.vazio(sc, "barra", (0, 0, 0))  # na origem: o gancho só aplica o deslocamento animado
 hk = pano.modifiers.new("gancho", "HOOK"); hk.object = barra; hk.vertex_group = "preso"
 pano.location = (0, 0, 0)
 # a barra atravessa da esquerda para a direita, rápida no meio
-for f, x in [(-20, -1.9), (1, -1.25), (36, 1.35)]:
+for f, x in [(-20, -1.7), (1, -1.15), (36, 1.45)]:
     barra.location.x = x; barra.keyframe_insert("location", frame=f, index=0)
 cl = pano.modifiers.new("tecido", "CLOTH").settings
-cl.quality = 7; cl.mass = 0.45; cl.tension_stiffness = 20; cl.bending_stiffness = 2.5
-cl.air_damping = 1.6; cl.vertex_group_mass = "preso"
+cl.quality = 8; cl.mass = 0.6; cl.tension_stiffness = 60; cl.compression_stiffness = 60
+cl.shear_stiffness = 20; cl.bending_stiffness = 6; cl.air_damping = 2.2; cl.vertex_group_mass = "preso"
 pano.modifiers["tecido"].point_cache.frame_start = -20
 pano.modifiers["tecido"].point_cache.frame_end = 36
 sub = pano.modifiers.new("sub", "SUBSURF"); sub.levels = sub.render_levels = 2
@@ -40,9 +40,11 @@ so = pano.modifiers.new("esp", "SOLIDIFY"); so.thickness = 0.006
 for p in pano.data.polygons: p.use_smooth = True
 pano.data.materials.append(vsj.mat_veludo("veludo_manto", cor=(0.09, 0.004, 0.01)))
 bpy.ops.object.effector_add(type="WIND", location=(0, 0.6, 0)); w = bpy.context.active_object
-w.rotation_euler = (math.radians(90), 0, 0); w.field.strength = 6; w.field.noise = 2
-vsj.luz_area(sc, "chave", (-0.8, -1.0, 0.8), (0, 0, 0), 60, (0.6, 0.6), (1.0, 0.8, 0.65))
-vsj.luz_area(sc, "recorte", (0.9, 0.6, 0.5), (0, 0, 0), 50, (0.1, 1.0), (1.0, 0.55, 0.4))
+w.rotation_euler = (math.radians(90), 0, 0); w.field.strength = 9; w.field.noise = 3
+bpy.ops.object.effector_add(type="TURBULENCE", location=(0, 0, 0)); tu = bpy.context.active_object
+tu.field.strength = 6; tu.field.size = 0.35
+vsj.luz_area(sc, "chave", (-0.8, -1.0, 0.8), (0, 0, 0), 14, (0.6, 0.6), (1.0, 0.8, 0.65))
+vsj.luz_area(sc, "recorte", (0.9, 0.6, 0.5), (0, 0, 0), 25, (0.1, 1.0), (1.0, 0.55, 0.4))
 vsj.camera(sc, lente=35, loc=(0, -0.55, 0.05), alvo=(0, 0, 0.05), fstop=2.8, foco=0.5)
 sc.frame_start, sc.frame_end = -20, 36
 with bpy.context.temp_override(point_cache=pano.modifiers["tecido"].point_cache):

@@ -1,17 +1,9 @@
 /**
- * Produção "vinho-sao-jorge". Gerado por `npm run nova-producao`.
- *
- * - O conteúdo vem de timeline.json (gerado a partir de producoes/vinho-sao-jorge/roteiro.md).
- *   Depois de editar o roteiro: npm run nova-producao -- --sincronizar vinho-sao-jorge
- * - Para trocar uma cena do animatic por uma cena própria, crie o componente
- *   (usando a biblioteca em src/motion) e passe em `cenas`, ex.: { "cena-2": MinhaCena }.
+ * Produção "vinho-sao-jorge". Criada por `npm run nova-producao` (animatic em timeline.json);
+ * a montagem final, com os planos 3D renderizados no Blender, está em Filme.tsx.
  */
-import { ProducaoGenerica, duracaoProducao } from "../_runtime/ProducaoGenerica";
-import type { TimelineProducao } from "../_runtime/types";
-import timelineJson from "./timeline.json";
+import { DURACAO_S, FPS, Filme } from "./Filme";
 
-const timeline = timelineJson as TimelineProducao;
+export const DURACAO = DURACAO_S * FPS;
 
-export const DURACAO = duracaoProducao(timeline);
-
-export const Producao = () => <ProducaoGenerica timeline={timeline} cenas={{}} />;
+export const Producao = () => <Filme />;

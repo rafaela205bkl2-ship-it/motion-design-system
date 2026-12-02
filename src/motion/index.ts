@@ -70,6 +70,20 @@ export type { KineticTypeProps } from "./layers/KineticType";
 export { ColorBloom } from "./layers/ColorBloom";
 export type { ColorBloomProps, BloomStep } from "./layers/ColorBloom";
 
+// Cinematografia (montagem de CGI e acabamento) — criados na produção Vinho São Jorge
+export { FrameSequence } from "./cine/FrameSequence";
+export type { FrameSequenceProps } from "./cine/FrameSequence";
+export { FilmFinish } from "./cine/FilmFinish";
+export type { FilmFinishProps } from "./cine/FilmFinish";
+export { DustField } from "./cine/DustField";
+export type { DustFieldProps } from "./cine/DustField";
+export { LightShaft } from "./cine/LightShaft";
+export type { LightShaftProps } from "./cine/LightShaft";
+export { Disperse } from "./cine/Disperse";
+export type { DisperseProps } from "./cine/Disperse";
+export { Engrave } from "./cine/Engrave";
+export type { EngraveProps } from "./cine/Engrave";
+
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";
 export type { FormatName, PerFormat } from "../lib/layout";

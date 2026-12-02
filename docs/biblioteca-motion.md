@@ -219,6 +219,27 @@ Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `
 </AbsoluteFill>
 ```
 
+### Cinematografia (`src/motion/cine/`)
+
+Criados na produção **Vinho São Jorge** para montar CGI renderizado fora do Remotion (Blender/Cycles)
+e dar acabamento de cinema. Todos usam segundos e px de design.
+
+| Componente | Para quê | Props principais |
+| --- | --- | --- |
+| `FrameSequence` | toca uma sequência numerada de quadros em `public/` (render 3D), segurando o 1º/último quadro; push-in opcional para placas estáticas | `dir`, `first`, `count`, `ext`, `delay`, `speed`, `zoom` |
+| `FilmFinish` | camada final: granulação viva, vinheta, aquecimento soft-light, fades de/para cor | `grain`, `vignette`, `tint`, `fadeIn`, `fadeOutAt` |
+| `DustField` | poeira em suspensão / brasas subindo, determinístico, com profundidade por desfoque | `count`, `color`, `drift`, `angle`, `glow`, `flicker`, `area` |
+| `LightShaft` | feixe de luz atmosférico composto (alternativa barata ao volume em Cycles na CPU) | `x`, `y`, `angle`, `width`, `intensity` |
+| `Disperse` | desfaz qualquer conteúdo em fragmentos de poeira levados pelo vento | `at`, `duration`, `sweep`, `cols`, `rows`, `wind` |
+| `Engrave` | grava o conteúdo com uma borda de luz (cinzel) e faíscas; depois ele fica imóvel | `at`, `duration`, `glow`, `sparks` |
+
+```tsx
+<Disperse at={1.2}><TextReveal text="O TEMPO PASSA." by="char" /></Disperse>
+<Engrave at={2.5}><div style={estiloOuro}>A TRADIÇÃO<br />PERMANECE.</div></Engrave>
+```
+
+Pipeline 3D completo (Blender → quadros → `FrameSequence`): veja `producoes/vinho-sao-jorge/3d/` e `producoes/vinho-sao-jorge/ENTREGA.md`.
+
 ## Demonstração e trilha
 
 - **Linha do tempo única:** `src/demo/timeline.json` define cenas, transições e marcações. As cenas leem os tempos por `cue('energia', 'capsule')`, e `scripts/gerar-trilha.py` lê o mesmo arquivo para posicionar os efeitos sonoros.

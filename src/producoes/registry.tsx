@@ -13,7 +13,7 @@ export const Producoes: React.FC = () => {
   return (
     <Folder name="Producoes">
       {/* <composicoes-producoes> */}
-      <Composition id="vinho-sao-jorge-9x16" component={PVinhoSaoJorge} durationInFrames={DVinhoSaoJorge} fps={30} width={1080} height={1920} />
+      <Composition id="vinho-sao-jorge-9x16" component={PVinhoSaoJorge} durationInFrames={DVinhoSaoJorge} fps={24} width={1080} height={1920} />
       {/* </composicoes-producoes> */}
     </Folder>
   );
