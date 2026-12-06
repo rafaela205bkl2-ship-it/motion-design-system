@@ -33,6 +33,9 @@
 | trilha.mp3 | idem | trilha (primeiros 61 s da faixa do Drive) |
 | fundo-base.jpg, arvore.png, umadsal-letreiro.png | …/imagens/ | identidade |
 | img5350.jpg | …/imagens/ | close de reação ("eu não entendi") |
+| perfil-instagram.jpg | …/imagens/ | print real do perfil, dentro do celular (cena 3) |
+| post-vigilia.jpg | …/imagens/ | publicação real da vigília, dentro do card (cena 7) |
+| pastor-rafael.jpg | …/imagens/ | foto do pastor Rafael na conversa (cenas 14–15) |
 | galera-joga, danca-paleto, cabelo, mao-pra-cima (.mp4) | …/videos/ | vídeos da galera (Drive/Conteúdo pra usar) |
 | rennes.otf | …/fontes/ | fonte do letreiro |
 | logo | src/producoes/vigilia-umadsal/marca/logoPaths.ts | vetor do "umadsal logo.pdf" |

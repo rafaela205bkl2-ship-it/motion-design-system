@@ -4,7 +4,7 @@
  * Tempos no relógio da VOZ (ver tempos.ts).
  */
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   AccentedText,
   Burst,
@@ -21,9 +21,9 @@ import {
 } from "../../../motion";
 import type { CenaProps } from "../../_runtime/ProducaoGenerica";
 import { Apoio, Bate, Cena, Etiqueta, FundoCreme, FundoEscuro, Letreiro, Pos } from "../comum";
-import { acentos, COR, EXTERNO, LETREIRO, TEXTO } from "../identidade";
+import { acentos, asset, COR, EXTERNO, LETREIRO, TEXTO } from "../identidade";
 import { Icone, IconeBolha } from "../marca/apps";
-import { Avatar, LetreiroVigilia, LogoUmadsal } from "../marca/Logo";
+import { LetreiroVigilia, LogoUmadsal } from "../marca/Logo";
 import { useVoz } from "../tempos";
 
 /* ------------------------------------------------ conversa com o pastor */
@@ -41,7 +41,7 @@ const TelaConversa: React.FC<{
   return (
     <div style={{ position: "absolute", inset: 0, background: "#EFE6DA", fontFamily: TEXTO }}>
       <div style={{ display: "flex", alignItems: "center", gap: px(16), padding: `${px(80)}px ${px(22)}px ${px(18)}px`, background: COR.marrom, color: COR.creme }}>
-        <Avatar size={px(74)} fundo={COR.creme} />
+        <Img src={asset("imagens/pastor-rafael.jpg")} style={{ width: px(74), height: px(74), borderRadius: "50%", objectFit: "cover", border: `${px(3)}px solid ${COR.creme}` }} />
         <div>
           <div style={{ fontWeight: 900, fontSize: px(30) }}>Pastor Rafael</div>
           <div style={{ fontSize: px(22), opacity: 0.8 }}>{t >= lidaEm ? "visto por último agora" : "online"}</div>

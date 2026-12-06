@@ -6,7 +6,6 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import {
-  AccentedText,
   AnalogClock,
   ChatBubble,
   Extrude3D,
@@ -19,7 +18,7 @@ import {
 } from "../../../motion";
 import type { CenaProps } from "../../_runtime/ProducaoGenerica";
 import { Apoio, Bate, Cena, Etiqueta, FundoCreme, FundoEscuro, Letreiro, Pos } from "../comum";
-import { acentos, asset, COR, EXTERNO, LETREIRO, TEXTO } from "../identidade";
+import { acentos, asset, COR, EXTERNO, TEXTO } from "../identidade";
 import { Icone, WhatsAppIcon } from "../marca/apps";
 import { Avatar } from "../marca/Logo";
 import { useVoz } from "../tempos";
@@ -144,18 +143,14 @@ const Sol: React.FC<{ readonly size: number }> = ({ size }) => (
 const PostVigilia: React.FC = () => {
   const { px } = useLayout();
   return (
-    <div style={{ width: px(720), background: "#FFFFFF", borderRadius: px(34), overflow: "hidden", fontFamily: TEXTO, color: COR.escuro, boxShadow: `0 ${px(40)}px ${px(80)}px rgba(0,0,0,0.45)` }}>
+    <div style={{ width: px(680), background: "#FFFFFF", borderRadius: px(34), overflow: "hidden", fontFamily: TEXTO, color: COR.escuro, boxShadow: `0 ${px(40)}px ${px(80)}px rgba(0,0,0,0.45)` }}>
       <div style={{ display: "flex", alignItems: "center", gap: px(18), padding: px(22) }}>
         <Avatar size={px(70)} fundo={COR.creme} />
         <div style={{ fontWeight: 900, fontSize: px(32) }}>umadsal</div>
         <div style={{ marginLeft: "auto", fontSize: px(26), opacity: 0.6 }}>15:00</div>
       </div>
-      <div style={{ height: px(560), background: COR.escuro, position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: px(10) }}>
-        <Img src={asset("imagens/arvore.png")} style={{ position: "absolute", width: "110%", bottom: "-30%", opacity: 0.5 }} />
-        <div style={{ fontFamily: LETREIRO, color: COR.cobre, fontSize: px(130), lineHeight: 0.9, position: "relative" }}><AccentedText text="VIGÍLIA" accents={acentos(0.9)} /></div>
-        <div style={{ fontFamily: LETREIRO, color: COR.creme, fontSize: px(70), position: "relative", lineHeight: 0.95 }}><AccentedText text="INSCRIÇÕES ABERTAS" accents={acentos()} /></div>
-        <div style={{ fontWeight: 900, color: COR.escuro, background: COR.creme, padding: `${px(8)}px ${px(22)}px`, borderRadius: px(12), fontSize: px(34), position: "relative" }}>1.000 VAGAS</div>
-      </div>
+      {/* foto real da publicação */}
+      <Img src={asset("imagens/post-vigilia.jpg")} style={{ display: "block", width: "100%", height: px(840), objectFit: "cover", objectPosition: "50% 30%" }} />
       <div style={{ display: "flex", gap: px(22), padding: px(22), alignItems: "center" }}>
         <Icone nome="heart" size={px(46)} color={EXTERNO.alerta} />
         <Icone nome="comment" size={px(42)} color={COR.escuro} />
@@ -207,7 +202,7 @@ export const C7ComoAssim: React.FC<CenaProps> = ({ cena }) => {
       </Pos>
       <Pos y={0.58} z={2}>
         <ObjectEnter motion="glide" from="bottom" distance={1100} delay={v(23.45)} duration={0.5}>
-          <Extrude3D depth={14} layers={4} rotateX={[30, 6]} rotateZ={[-10, -3]} delay={v(23.45)} duration={0.9} shadow={0.6}>
+          <Extrude3D depth={16} layers={4} rotateX={[32, 6]} rotateY={[-34, 10]} rotateZ={[-10, -3]} delay={v(23.45)} duration={1.5} wobble={5} wobblePeriod={3} shadow={0.6}>
             <PostVigilia />
           </Extrude3D>
         </ObjectEnter>

@@ -37,5 +37,4 @@ Os efeitos sonoros já ficam versionados em `public/audio/sfx/`. Para recriá-lo
 
 ## Pendências para a dona do projeto
 - Confirmar a licença da Rennes para uso público, porque o arquivo é "Personal Use".
-- O pastor Rafael aparece com o avatar da UMADSAL. Se preferir, envie uma foto dele para trocar.
 - Se tiver a Helvetica Neue licenciada, troque `TEXTO` em `identidade.ts`.

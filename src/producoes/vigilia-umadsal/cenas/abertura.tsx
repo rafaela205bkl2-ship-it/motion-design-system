@@ -4,9 +4,8 @@
  * Tempos no relógio da VOZ (ver tempos.ts).
  */
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import {
-  AccentedText,
   Burst,
   Extrude3D,
   ExtrudedText,
@@ -19,7 +18,7 @@ import {
 } from "../../../motion";
 import type { CenaProps } from "../../_runtime/ProducaoGenerica";
 import { Apoio, Bate, Cena, Etiqueta, FundoCreme, FundoEscuro, Letreiro, Pos } from "../comum";
-import { acentos, COR, EXTERNO, LETREIRO, TEXTO } from "../identidade";
+import { acentos, asset, COR, EXTERNO, LETREIRO, TEXTO } from "../identidade";
 import { Icone, IconeBolha, InstagramIcon } from "../marca/apps";
 import { Avatar } from "../marca/Logo";
 import { useVoz } from "../tempos";
@@ -139,58 +138,6 @@ export const C2MeiaNoite: React.FC<CenaProps> = ({ cena }) => {
 };
 
 /* ---------------------------------------------------------------- 3 */
-const PerfilUmadsal: React.FC<{ readonly t0: number }> = ({ t0 }) => {
-  const { px } = useLayout();
-  const cores = [COR.marrom, COR.cobre, COR.escuro, COR.ouro, COR.cobreEscuro, COR.marrom, COR.escuro, COR.cobre, COR.ouro];
-  return (
-    <div style={{ padding: `${px(90)}px ${px(26)}px 0`, fontFamily: TEXTO, color: COR.escuro }}>
-      <div style={{ display: "flex", alignItems: "center", gap: px(26) }}>
-        <div style={{ padding: px(5), borderRadius: "50%", background: "linear-gradient(45deg,#FFDD55,#FF543E,#C837AB)" }}>
-          <div style={{ padding: px(4), borderRadius: "50%", background: "#fff" }}>
-            <Avatar size={px(120)} fundo={COR.creme} />
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: px(22), fontSize: px(24), textAlign: "center" }}>
-          {[
-            ["312", "posts"],
-            ["18,4 mil", "seguidores"],
-            ["201", "seguindo"],
-          ].map(([a, b]) => (
-            <div key={b}>
-              <div style={{ fontWeight: 900, fontSize: px(30) }}>{a}</div>
-              {b}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div style={{ fontWeight: 900, fontSize: px(30), marginTop: px(16) }}>umadsal</div>
-      <div style={{ fontSize: px(24), opacity: 0.75 }}>Vigília UMADSAL • inscrições</div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: px(5), marginTop: px(26) }}>
-        {cores.map((c, i) => (
-          <ObjectEnter key={i} motion="pop" delay={t0 + i * 0.05} duration={0.25}>
-            <div
-              style={{
-                aspectRatio: "1",
-                background: c,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontFamily: LETREIRO,
-                color: COR.creme,
-                fontSize: px(i === 0 ? 40 : 30),
-                textAlign: "center",
-                lineHeight: 0.9,
-              }}
-            >
-              <AccentedText text={i === 0 ? "VAGAS ABERTAS" : i === 4 ? "VIGÍLIA" : i % 3 === 0 ? "UMADSAL" : ""} accents={acentos(0.9)} />
-            </div>
-          </ObjectEnter>
-        ))}
-      </div>
-    </div>
-  );
-};
-
 export const C3Instagram: React.FC<CenaProps> = ({ cena }) => {
   const v = useVoz(cena.id);
   const { px } = useLayout();
@@ -209,9 +156,10 @@ export const C3Instagram: React.FC<CenaProps> = ({ cena }) => {
       </Pos>
       <Pos y={0.58}>
         <ObjectEnter motion="rise" from="bottom" distance={900} delay={v(6.3)} duration={0.5}>
-          <Extrude3D depth={30} layers={6} rotateX={[25, 6]} rotateY={[18, -8]} delay={v(6.3)} duration={1.2} wobble={3} shadow={0.7}>
-            <PhoneFrame width={540}>
-              <PerfilUmadsal t0={v(7.7)} />
+          <Extrude3D depth={30} layers={6} rotateX={[30, 6]} rotateY={[-38, 12]} rotateZ={[-6, 0]} delay={v(6.3)} duration={1.7} wobble={6} wobblePeriod={3.2} shadow={0.7}>
+            <PhoneFrame width={540} screenColor="#0B1014">
+              {/* print real do perfil, como mockup */}
+              <Img src={asset("imagens/perfil-instagram.jpg")} style={{ position: "absolute", top: px(46), left: 0, width: "100%" }} />
             </PhoneFrame>
           </Extrude3D>
         </ObjectEnter>
