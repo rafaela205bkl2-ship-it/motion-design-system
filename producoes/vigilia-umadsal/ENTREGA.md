@@ -31,9 +31,9 @@ Os efeitos sonoros já ficam versionados em `public/audio/sfx/`. Para recriá-lo
 | 3D | Ícones, relógios, celular e números com extrusão, perspectiva, rotação e sombra. |
 | Transições | Cortes secos nas pausas da fala, com punch de zoom, tremor e desfoque de movimento nos impactos. |
 | Música | Trilha cerca de 16 LU abaixo da voz, com fade de entrada e saída. |
-| Volume final | Mixagem normalizada para −14 LUFS integrados, pico de −1,5 dBTP. |
+| Volume final | Mixagem normalizada para −14 LUFS integrados, pico real de −1,3 dBFS medido (alvo −1,5 dBTP no loudnorm). |
 | Duração | 59,9 s (dentro do limite de 60 s). |
-| Integridade | Conferida com ffprobe: um fluxo de vídeo e um de áudio, duração e resolução corretas. |
+| Integridade | Conferida com ffprobe: H.264 1080×1920 30 fps (1797 quadros, 59,9 s) e AAC 48 kHz; o arquivo abre e decodifica inteiro. |
 
 ## Pendências para a dona do projeto
 - Confirmar a licença da Rennes para uso público, porque o arquivo é "Personal Use".
