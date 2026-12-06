@@ -234,6 +234,7 @@ Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `
 | `Halftone` | retícula de pontos (meio-tom) com gradiente e deriva |
 | `Burst` | explosão determinística de partículas (confete, pontos, anéis ou JSX) |
 | `RayBurst` | raios (sunburst) girando e abrindo |
+| `GodRays` | luz volumétrica de cinema: feixes largos e suaves que balançam, fonte estourada, risco anamórfico e poeira na luz (a versão atmosférica do `RayBurst`) |
 | `AccentedText` (+ prop `accents` em `TextReveal` e `ExtrudedText`) | acentos sintéticos para fontes de display sem diacríticos (Á, Ã, Ç…) |
 
 ```tsx

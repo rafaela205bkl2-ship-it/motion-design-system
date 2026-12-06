@@ -46,7 +46,7 @@ export const C1Abertura: React.FC<CenaProps> = ({ cena }) => {
         </Bate>
       </Pos>
       <Pos y={0.56}>
-        <Apoio text="paz no *Senhor,*" size={92} delay={v(1.64)} />
+        <Apoio text="paz do *Senhor,*" size={92} delay={v(1.64)} />
       </Pos>
       <Pos x={0.7} y={0.655}>
         <Bate delay={v(2.6)} de={2} rotate={-8} rotateFrom={-30}>
@@ -205,7 +205,7 @@ export const C3Instagram: React.FC<CenaProps> = ({ cena }) => {
       }}
     >
       <Pos y={0.18}>
-        <Apoio text="não fui olhar o *Instagram*" size={66} delay={v(6.38)} />
+        <Apoio text="fui olhar o *Instagram*" size={66} delay={v(6.38)} />
       </Pos>
       <Pos y={0.58}>
         <ObjectEnter motion="rise" from="bottom" distance={900} delay={v(6.3)} duration={0.5}>

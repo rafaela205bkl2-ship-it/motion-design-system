@@ -7,7 +7,9 @@ import { Video } from "@remotion/media";
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import {
+  Backdrop,
   Burst,
+  GodRays,
   Extrude3D,
   ExtrudedText,
   ObjectEnter,
@@ -142,12 +144,12 @@ export const C11Galera: React.FC<CenaProps> = ({ cena }) => {
           <CartaoVideo src="videos/cabelo.mp4" w={520} h={820} borda={COR.cobre} />
         </ObjectEnter>
       </Pos>
-      <Pos y={0.82} z={5}>
-        <Letreiro text="o que é isso," size={120} delay={v(35.58)} color={COR.escuro} />
+      <Pos y={0.8} z={5}>
+        <Letreiro text="o que é isso?" size={120} delay={v(35.58)} color={COR.escuro} />
       </Pos>
-      <Pos y={0.9} z={6}>
+      <Pos y={0.875} z={6}>
         <Bate delay={v(36.32)} de={2.4} rotate={-4}>
-          <ExtrudedText accents={acentos()} text="GALERA?" size={190} color={COR.cobre} sideColor={COR.escuro} depth={16} />
+          <ExtrudedText accents={acentos()} text="A GALERA…" size={170} color={COR.cobre} sideColor={COR.escuro} depth={16} />
         </Bate>
       </Pos>
     </Cena>
@@ -166,7 +168,7 @@ export const C12MeuDeus: React.FC<CenaProps> = ({ cena }) => {
   return (
     <Cena
       fundo={
-        <AbsoluteFill style={{ background: COR.escuro }}>
+        <Backdrop color={COR.escuro} glows={[]} vignette={0.55} grain={0.22}>
           <Video
             src={asset("videos/mao-pra-cima.mp4")}
             muted
@@ -174,9 +176,10 @@ export const C12MeuDeus: React.FC<CenaProps> = ({ cena }) => {
             trimBefore={60}
             style={{ width: "100%", height: "100%", filter: "sepia(0.85) saturate(0.7) brightness(0.55) contrast(1.1)" }}
           />
-          <RayBurst rays={14} color={COR.creme} fill={0.35} origin={[0.5, -0.05]} open={[v(36.85), 0.6]} spin={6} opacity={0.18} />
-          <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 0%, ${COR.cremeClaro}55 0%, transparent 55%)` }} />
-        </AbsoluteFill>
+          <GodRays color={COR.cremeClaro} origin={[0.7, -0.04]} spread={58} beams={6} beamWidth={7} intensity={1} softness={14} ambient={0.25} reveal={[v(36.85), 0.9]} flares={[v(37.12), v(37.8)]} dust={55} seed="meu-deus" />
+          {/* gradação de filme: sombras quentes nas bordas (a vinheta e o grão vêm do Backdrop) */}
+          <AbsoluteFill style={{ background: `radial-gradient(ellipse 85% 70% at 55% 35%, transparent 40%, ${COR.escuro}e6 100%)` }} />
+        </Backdrop>
       }
       camera={{
         scale: 1.7,

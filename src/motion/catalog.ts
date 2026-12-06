@@ -524,6 +524,14 @@ export const catalog: CatalogEntry[] = [
       "Raios (sunburst) girando e abrindo a partir de um ponto.",
     props: ["rays", "color", "fill", "origin", "spin", "open", "opacity"],
   },
+  {
+    name: "GodRays",
+    kind: "camada",
+    file: "src/motion/layers/GodRays.tsx",
+    description:
+      "Luz volumétrica cinematográfica: feixes largos e suaves que balançam, fonte estourada, risco anamórfico e poeira na luz.",
+    props: ["beams", "color", "origin", "spread", "beamWidth", "intensity", "reveal", "flares", "dust", "streak", "softness", "ambient", "seed"],
+  },
   // ------------------------------------------------------------ layout
   {
     name: "useLayout",

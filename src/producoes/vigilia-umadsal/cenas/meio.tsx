@@ -27,11 +27,11 @@ import { useVoz } from "../tempos";
 /* ---------------------------------------------------------------- 6 */
 type Msg = { at: number; text: string; sender: string; cor: string; size?: number };
 const MSGS: Msg[] = [
-  { at: 15.9, text: "gente, cadê o link?", sender: "Juninho", cor: COR.cobreEscuro },
-  { at: 18.4, text: "Cadê as vagas da UMADSAL?", sender: "Ir. Sônia", cor: COR.ouro },
-  { at: 19.72, text: "Já acabou?", sender: "Pedro", cor: "#8A4F3A" },
-  { at: 20.28, text: "JÁ ACABOU??", sender: "Pedro", cor: "#8A4F3A", size: 60 },
-  { at: 20.64, text: "Não vai ter mais? 😭", sender: "Kaká", cor: COR.marrom },
+  { at: 15.9, text: "gente, cadê o link?", sender: "Pr. Pedro de Bastião", cor: COR.cobreEscuro },
+  { at: 18.4, text: "Cadê as vagas da UMADSAL?", sender: "Andrei Vilaça", cor: COR.ouro },
+  { at: 19.72, text: "Já acabou?", sender: "Ronaldo", cor: "#8A4F3A" },
+  { at: 20.28, text: "JÁ ACABOU??", sender: "Lorena do Valle", cor: "#8A4F3A", size: 60 },
+  { at: 20.64, text: "Não vai ter mais? 😭", sender: "Arailton Nascimento", cor: COR.marrom },
 ];
 const ENXURRADA = ["??", "e agora?", "abre mais!", "😭😭", "lista de espera?", "pfvr", "já era?", "socorro", "1 vaguinha", "🙏🙏", "COMO ASSIM", "tô chorando", "e eu??", "kkkk"];
 

@@ -307,7 +307,7 @@ export const C17Engajando: React.FC<CenaProps> = ({ cena }) => {
         </div>
       </Pos>
       <Pos y={0.9}>
-        <Apoio text="tá *funcionando!*" size={54} delay={v(53.86)} weight={700} />
+        <Apoio text="tá funcionando as *estratégias*" size={54} delay={v(53.86)} weight={700} />
       </Pos>
     </Cena>
   );
@@ -366,7 +366,7 @@ export const C18Final: React.FC<CenaProps> = ({ cena }) => {
       </Pos>
       <Pos y={0.645} z={5}>
         <Bate delay={v(58.95)} de={2} rotate={4}>
-          <Etiqueta size={62} fundo={COR.escuro} cor={COR.creme}>que isso?!</Etiqueta>
+          <Etiqueta size={62} fundo={COR.escuro} cor={COR.creme}>o que é isso?!</Etiqueta>
         </Bate>
       </Pos>
       {/* assinatura */}

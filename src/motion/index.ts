@@ -102,6 +102,8 @@ export { Burst } from "./layers/Burst";
 export type { BurstProps } from "./layers/Burst";
 export { RayBurst } from "./layers/RayBurst";
 export type { RayBurstProps } from "./layers/RayBurst";
+export { GodRays } from "./layers/GodRays";
+export type { GodRaysProps } from "./layers/GodRays";
 
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";
