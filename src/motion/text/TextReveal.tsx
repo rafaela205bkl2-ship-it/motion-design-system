@@ -3,6 +3,7 @@ import { random, useCurrentFrame } from "remotion";
 import type { EasingInput } from "../easing";
 import { progressAt, useMotion, type TimeValue } from "../MotionProvider";
 import type { StaggerToken } from "../tokens";
+import { AccentedText, type AccentConfig } from "./SyntheticAccents";
 
 export type RevealDirection = "start" | "end" | "center" | "edges" | "random";
 
@@ -60,6 +61,8 @@ export type TextRevealProps = {
   readonly uppercase?: boolean;
   readonly as?: "div" | "h1" | "h2" | "h3" | "p" | "span";
   readonly style?: React.CSSProperties;
+  /** Acentos sintéticos para fontes sem diacríticos (ver SyntheticAccents). */
+  readonly accents?: AccentConfig;
 };
 
 type Unit = { text: string; highlight: boolean };
@@ -167,6 +170,7 @@ export const TextReveal: React.FC<TextRevealProps> = ({
   uppercase = false,
   as: Tag = "div",
   style,
+  accents,
 }) => {
   const frame = useCurrentFrame();
   const m = useMotion();
@@ -244,7 +248,7 @@ export const TextReveal: React.FC<TextRevealProps> = ({
           willChange: "opacity, filter, translate",
         }}
       >
-        {u.text}
+        {accents ? <AccentedText text={u.text} accents={accents} /> : u.text}
       </span>
     );
   };

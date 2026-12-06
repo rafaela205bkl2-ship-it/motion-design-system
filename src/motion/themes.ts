@@ -1,19 +1,9 @@
-import { loadFont as loadBricolage } from "@remotion/google-fonts/BricolageGrotesque";
-import { loadFont as loadManrope } from "@remotion/google-fonts/Manrope";
-import { loadFont as loadJakarta } from "@remotion/google-fonts/PlusJakartaSans";
+import { loadLocalFont } from "../lib/fonts";
 
-const jakarta = loadJakarta("normal", {
-  weights: ["500", "700", "800"],
-  subsets: ["latin", "latin-ext"],
-});
-const manrope = loadManrope("normal", {
-  weights: ["500", "700", "800"],
-  subsets: ["latin", "latin-ext"],
-});
-const bricolage = loadBricolage("normal", {
-  weights: ["500", "700", "800"],
-  subsets: ["latin", "latin-ext"],
-});
+// Fontes empacotadas em public/fonts (scripts/baixar-fontes.mjs): render sem rede.
+const jakarta = loadLocalFont("Plus Jakarta Sans", ["500", "700", "800"]);
+const manrope = loadLocalFont("Manrope", ["500", "700", "800"]);
+const bricolage = loadLocalFont("Bricolage Grotesque", ["500", "700", "800"]);
 
 export type Palette = {
   /** Fundo principal. */

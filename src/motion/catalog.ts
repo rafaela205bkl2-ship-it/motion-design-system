@@ -373,6 +373,157 @@ export const catalog: CatalogEntry[] = [
     description: "Ciclo de cores dentro da cena por expansões radiais.",
     props: ["steps[{color, at}]", "origin", "duration", "easing", "softness"],
   },
+  {
+    name: "ExtrudedText",
+    kind: "componente",
+    file: "src/motion/text/ExtrudedText.tsx",
+    description:
+      "Tipografia com volume 3D (lateral por sombras empilhadas + sombra no chão); a espessura pode crescer ao entrar.",
+    props: ["text", "size", "color", "sideColor", "depth", "angle", "font", "weight", "stroke", "shadow", "delay", "duration"],
+    example:
+      "<ExtrudedText text=\"1.000\" size={300} depth={30} delay={0.2} />",
+  },
+  {
+    name: "RollingNumber",
+    kind: "componente",
+    file: "src/motion/text/RollingNumber.tsx",
+    description:
+      "Contador que rola até o valor final (odômetro de ref-001), com separador de milhar e visual próprio via render.",
+    props: ["to", "from", "delay", "duration", "easing", "separator", "prefix", "suffix", "render"],
+    example:
+      "<RollingNumber to={1000} duration={1.2} render={(t) => <ExtrudedText text={t} />} />",
+  },
+  {
+    name: "formatNumber",
+    kind: "utilitário",
+    file: "src/motion/text/RollingNumber.tsx",
+    description:
+      "Formata número no padrão brasileiro (1.000; 12,5).",
+  },
+  {
+    name: "AccentedText",
+    kind: "componente",
+    file: "src/motion/text/SyntheticAccents.tsx",
+    description:
+      "Acentos sintéticos (´ ` ^ ~ ¨ ¸) para fontes de display sem diacríticos. Também via prop `accents` em TextReveal e ExtrudedText.",
+    props: ["text", "accents{capTop, weight, color, filter, width}"],
+    example:
+      "<ExtrudedText text=\"NÃO\" accents={{ capTop: capTopFromMetrics(0.95, { ascent: 0.75, descent: 0.2, capHeight: 0.699 }) }} />",
+  },
+  {
+    name: "capTopFromMetrics",
+    kind: "utilitário",
+    file: "src/motion/text/SyntheticAccents.tsx",
+    description: "Calcula o topo das maiúsculas (em) a partir de ascent/descent/caps da fonte e do line-height.",
+  },
+  {
+    name: "hasAccents",
+    kind: "utilitário",
+    file: "src/motion/text/SyntheticAccents.tsx",
+    description: "Diz se o texto tem letras acentuadas do português.",
+  },
+  {
+    name: "Extrude3D",
+    kind: "componente",
+    file: "src/motion/object/Extrude3D.tsx",
+    description:
+      "Dá volume a qualquer forma plana (SVG, ícone, logo, card): fatias em profundidade, perspectiva, rotação X/Y/Z animável, balanço e sombra.",
+    props: ["depth", "layers", "shade", "rotateX", "rotateY", "rotateZ", "delay", "duration", "wobble", "perspective", "shadow", "gloss"],
+    example:
+      "<Extrude3D depth={60} rotateY={[-40, 12]} wobble={6}><MeuIcone /></Extrude3D>",
+  },
+  {
+    name: "ChatBubble",
+    kind: "componente",
+    file: "src/motion/object/ChatBubble.tsx",
+    description:
+      "Balão de mensagem/comentário (recebida/enviada) com rabicho, remetente, hora e confirmação de leitura.",
+    props: ["text", "side", "sender", "time", "ticks", "color", "textColor", "size", "icon"],
+    example:
+      "<ObjectEnter motion=\"pop\"><ChatBubble text=\"Já acabou?\" side=\"in\" time=\"00:32\" /></ObjectEnter>",
+  },
+  {
+    name: "TypingDots",
+    kind: "componente",
+    file: "src/motion/object/ChatBubble.tsx",
+    description:
+      "Três pontos \"digitando…\" pulsando em sequência.",
+    props: ["size", "color", "background", "period"],
+  },
+  {
+    name: "NotificationBadge",
+    kind: "componente",
+    file: "src/motion/object/ChatBubble.tsx",
+    description:
+      "Selo vermelho de notificações com pulso nos instantes dados.",
+    props: ["count", "size", "color", "pulseAt"],
+  },
+  {
+    name: "PhoneFrame",
+    kind: "componente",
+    file: "src/motion/object/PhoneFrame.tsx",
+    description:
+      "Celular genérico (sem marca) com tela para qualquer conteúdo e vibração em intervalos.",
+    props: ["width", "frameColor", "screenColor", "vibrate", "vibrateAmount"],
+    example:
+      "<PhoneFrame width={560} vibrate={[[1, 1.6]]}>…</PhoneFrame>",
+  },
+  {
+    name: "AnalogClock",
+    kind: "componente",
+    file: "src/motion/object/AnalogClock.tsx",
+    description:
+      "Relógio de ponteiros que acelera o tempo de `from` a `to` (horas), com arco do intervalo percorrido.",
+    props: ["size", "from", "to", "delay", "duration", "easing", "arc", "numerals"],
+    example:
+      "<AnalogClock from={15} to={19} duration={1.4} arc />",
+  },
+  {
+    name: "UnitGrid",
+    kind: "componente",
+    file: "src/motion/object/UnitGrid.tsx",
+    description:
+      "Grade de unidades que vai enchendo (lugares, vagas, pessoas): quantidade literal, em um único SVG.",
+    props: ["count","columns","width","gap","fill","order","colorOn","colorOff","shape","pop"],
+    example:
+      "<UnitGrid count={1000} columns={40} fill={[0.2, 1.4]} order=\"random\" />",
+  },
+  {
+    name: "CameraRig",
+    kind: "camada",
+    file: "src/motion/layers/CameraRig.tsx",
+    description:
+      "Câmera virtual: zooms de impacto (punches), tremores, movimentos e deriva, com desfoque de movimento.",
+    props: ["punches[{at, scale, duration, release, origin}]", "shakes[{at, amount, duration, rotate}]", "moves", "scale", "drift", "motionBlur"],
+    example:
+      "<CameraRig punches={[{ at: 1.2, scale: 1.3 }]} shakes={[{ at: 1.2, amount: 24 }]}>…</CameraRig>",
+  },
+  {
+    name: "Halftone",
+    kind: "camada",
+    file: "src/motion/layers/Halftone.tsx",
+    description:
+      "Retícula de pontos (meio-tom) em SVG com gradiente radial/linear, deriva e revelação.",
+    props: ["color", "spacing", "maxRadius", "gradient", "center", "opacity", "drift", "angle", "reveal"],
+  },
+  {
+    name: "Burst",
+    kind: "camada",
+    file: "src/motion/layers/Burst.tsx",
+    description:
+      "Explosão determinística de partículas (confete, pontos, anéis ou JSX) com gravidade e arrasto.",
+    props: ["at", "count", "origin", "power", "direction", "spread", "gravity", "life", "colors", "shape", "render"],
+    example:
+      "<Burst at={1.5} origin={[0.5, 0.4]} count={60} />",
+  },
+  {
+    name: "RayBurst",
+    kind: "camada",
+    file: "src/motion/layers/RayBurst.tsx",
+    description:
+      "Raios (sunburst) girando e abrindo a partir de um ponto.",
+    props: ["rays", "color", "fill", "origin", "spin", "open", "opacity"],
+  },
   // ------------------------------------------------------------ layout
   {
     name: "useLayout",

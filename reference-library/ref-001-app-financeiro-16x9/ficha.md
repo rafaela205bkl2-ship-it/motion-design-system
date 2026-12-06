@@ -47,7 +47,7 @@ Linguagem de interface calma e monocromática: textos que se constroem palavra p
 | dissolve / fade para branco | sim — `blurDissolve` (`dissolve`, `fade-branco`) | — |
 | profundidade por desfoque | sim — `Layer` | — |
 | ritmo calmo, monocromático | sim — tema `calmo` | — |
-| contador odômetro | **não** | candidato: `RollingNumber` |
+| contador odômetro | sim — `RollingNumber` | implementado (produção vigilia-umadsal) |
 | campo digitado com cursor | **não** | candidato: `TypeField` |
 | barras em onda | **não** | candidato: `BarChartGrow` |
 | logotipo em traço | parcial (demo `OndulaMark`) | candidato: `StrokeDraw` genérico |

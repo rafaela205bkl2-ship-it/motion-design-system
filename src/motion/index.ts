@@ -44,6 +44,16 @@ export type {
 } from "./text/TextReveal";
 export { TextSwap } from "./text/TextSwap";
 export type { TextSwapProps, TextSwapItem } from "./text/TextSwap";
+export { ExtrudedText } from "./text/ExtrudedText";
+export type { ExtrudedTextProps } from "./text/ExtrudedText";
+export { RollingNumber, formatNumber } from "./text/RollingNumber";
+export type { RollingNumberProps } from "./text/RollingNumber";
+export {
+  AccentedText,
+  capTopFromMetrics,
+  hasAccents,
+} from "./text/SyntheticAccents";
+export type { AccentConfig } from "./text/SyntheticAccents";
 
 // Objetos
 export { ObjectEnter } from "./object/ObjectEnter";
@@ -52,6 +62,16 @@ export type {
   ObjectMotion,
   EnterFrom,
 } from "./object/ObjectEnter";
+export { Extrude3D } from "./object/Extrude3D";
+export type { Extrude3DProps } from "./object/Extrude3D";
+export { ChatBubble, TypingDots, NotificationBadge } from "./object/ChatBubble";
+export type { ChatBubbleProps } from "./object/ChatBubble";
+export { PhoneFrame } from "./object/PhoneFrame";
+export type { PhoneFrameProps } from "./object/PhoneFrame";
+export { AnalogClock } from "./object/AnalogClock";
+export type { AnalogClockProps } from "./object/AnalogClock";
+export { UnitGrid } from "./object/UnitGrid";
+export type { UnitGridProps } from "./object/UnitGrid";
 
 // Transições
 export { radialReveal } from "./transitions/radialReveal";
@@ -69,6 +89,19 @@ export { KineticType } from "./layers/KineticType";
 export type { KineticTypeProps } from "./layers/KineticType";
 export { ColorBloom } from "./layers/ColorBloom";
 export type { ColorBloomProps, BloomStep } from "./layers/ColorBloom";
+export { CameraRig } from "./layers/CameraRig";
+export type {
+  CameraRigProps,
+  CameraPunch,
+  CameraShake,
+  CameraMove,
+} from "./layers/CameraRig";
+export { Halftone } from "./layers/Halftone";
+export type { HalftoneProps } from "./layers/Halftone";
+export { Burst } from "./layers/Burst";
+export type { BurstProps } from "./layers/Burst";
+export { RayBurst } from "./layers/RayBurst";
+export type { RayBurstProps } from "./layers/RayBurst";
 
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";

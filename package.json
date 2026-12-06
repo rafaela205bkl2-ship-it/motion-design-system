@@ -10,6 +10,7 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.544",
+    "@remotion/fonts": "4.0.544",
     "@remotion/google-fonts": "4.0.544",
     "@remotion/media": "4.0.544",
     "@remotion/transitions": "4.0.544",
@@ -38,7 +39,8 @@
     "catalogo": "tsx scripts/catalogo.ts",
     "validar": "eslint src && tsc && tsx scripts/catalogo.ts --validar",
     "trilha-demo": "python3 scripts/gerar-trilha.py",
-    "analisar-referencia": "python3 scripts/analisar-referencia.py"
+    "analisar-referencia": "python3 scripts/analisar-referencia.py",
+    "gerar-sfx": "python3 scripts/gerar-sfx.py"
   },
   "allowScripts": {
     "esbuild": false

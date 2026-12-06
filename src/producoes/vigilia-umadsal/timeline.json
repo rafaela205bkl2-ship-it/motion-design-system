@@ -1,0 +1,165 @@
+{
+  "titulo": "Vigilia UMADSAL — Vagas Esgotadas",
+  "slug": "vigilia-umadsal",
+  "fps": 30,
+  "estilo": "vibrante",
+  "trilha": null,
+  "cenas": [
+    {
+      "id": "cena-1",
+      "nome": "Abertura — Rapaz, paz no Senhor",
+      "duracao": 2.5,
+      "transicao": "corte",
+      "texto": "RAPAZ,",
+      "apoio": "paz no Senhor, né?",
+      "visual": "celular acende no escuro, palavra gigante"
+    },
+    {
+      "id": "cena-2",
+      "nome": "Meia-noite e trinta e dois",
+      "duracao": 3.0667,
+      "transicao": "corte",
+      "texto": "00:32",
+      "apoio": "Me desculpe o horário",
+      "visual": "relógio digital 3D vira 00:31→00:32, lua"
+    },
+    {
+      "id": "cena-3",
+      "nome": "Instagram da UMADSAL",
+      "duracao": 2.9,
+      "transicao": "corte",
+      "texto": "Instagram da *UMADSAL*",
+      "visual": "logotipo do Instagram 3D entra; celular com o perfil"
+    },
+    {
+      "id": "cena-4",
+      "nome": "Notificações pipocando",
+      "duracao": 4.8,
+      "transicao": "corte",
+      "texto": "Pipocando",
+      "apoio": "um monte de gente comentando",
+      "visual": "comentários, curtidas e badges explodem como pipoca"
+    },
+    {
+      "id": "cena-5",
+      "nome": "Vagas esgotadas",
+      "duracao": 1.5333,
+      "transicao": "corte",
+      "texto": "VAGAS *ESGOTADAS*",
+      "visual": "carimbo bate na tela com tremor"
+    },
+    {
+      "id": "cena-6",
+      "nome": "WhatsApp pessoal",
+      "duracao": 6.0667,
+      "transicao": "corte",
+      "texto": "Já acabou?",
+      "apoio": "WhatsApp pessoal",
+      "visual": "logotipo do WhatsApp 3D, balões se multiplicam"
+    },
+    {
+      "id": "cena-7",
+      "nome": "Como assim? Postou de tarde",
+      "duracao": 3.8,
+      "transicao": "corte",
+      "texto": "COMO ASSIM?",
+      "apoio": "A gente postou de tarde!",
+      "visual": "sol 3D, post publicado às 15h"
+    },
+    {
+      "id": "cena-8",
+      "nome": "Em quatro horas",
+      "duracao": 2.7333,
+      "transicao": "corte",
+      "texto": "4 HORAS",
+      "apoio": "o pessoal matou",
+      "visual": "4 monumental + relógio com ponteiros acelerados"
+    },
+    {
+      "id": "cena-9",
+      "nome": "Eu não entendi",
+      "duracao": 1.6,
+      "transicao": "corte",
+      "texto": "Eu não entendi",
+      "visual": "rosto em close, interrogações"
+    },
+    {
+      "id": "cena-10",
+      "nome": "Mil vagas",
+      "duracao": 3.9,
+      "transicao": "corte",
+      "texto": "1.000",
+      "apoio": "vagas",
+      "visual": "contador monumental, grade de 1.000 lugares enchendo"
+    },
+    {
+      "id": "cena-11",
+      "nome": "A galera",
+      "duracao": 3.2,
+      "transicao": "corte",
+      "texto": "O que é isso, galera?",
+      "visual": "vídeos da galera em cartões inclinados"
+    },
+    {
+      "id": "cena-12",
+      "nome": "Meu Deus do céu",
+      "duracao": 1.9667,
+      "transicao": "corte",
+      "texto": "MEU DEUS DO CÉU!",
+      "visual": "zoom dramático e quebra de composição"
+    },
+    {
+      "id": "cena-13",
+      "nome": "Botar mais gente? Como?",
+      "duracao": 3.4333,
+      "transicao": "corte",
+      "texto": "COMO?",
+      "apoio": "E vai botar mais gente ali?",
+      "visual": "grade lotada tenta caber mais gente e transborda"
+    },
+    {
+      "id": "cena-14",
+      "nome": "Pastor Rafael",
+      "duracao": 2.6667,
+      "transicao": "corte",
+      "texto": "Pastor Rafael",
+      "apoio": "chamando…",
+      "visual": "ligação e mensagem animadas"
+    },
+    {
+      "id": "cena-15",
+      "nome": "Tá complicado",
+      "duracao": 4.3667,
+      "transicao": "corte",
+      "texto": "Tá complicado",
+      "apoio": "a gente postar agora",
+      "visual": "visualizou e não respondeu; botão publicar travado"
+    },
+    {
+      "id": "cena-16",
+      "nome": "Incrível, maravilhoso",
+      "duracao": 3.3333,
+      "transicao": "corte",
+      "texto": "INCRÍVEL",
+      "apoio": "maravilhoso",
+      "visual": "raios, confete na paleta da identidade"
+    },
+    {
+      "id": "cena-17",
+      "nome": "Engajamento",
+      "duracao": 2.7333,
+      "transicao": "corte",
+      "texto": "Engajando",
+      "apoio": "as estratégias funcionando",
+      "visual": "gráfico subindo, curtidas"
+    },
+    {
+      "id": "cena-18",
+      "nome": "Encerramento",
+      "duracao": 5.3,
+      "texto": "4 horas pra 1.000 vagas?",
+      "apoio": "Vagas esgotadas",
+      "visual": "4H = 1.000 → carimbo; logotipo UMADSAL"
+    }
+  ]
+}

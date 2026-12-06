@@ -1,9 +1,6 @@
-import { loadFont } from "@remotion/google-fonts/Inter";
+import { loadLocalFont } from "./fonts";
 
-const { fontFamily } = loadFont("normal", {
-  weights: ["400", "600", "800"],
-  subsets: ["latin", "latin-ext"],
-});
+const { fontFamily } = loadLocalFont("Inter", ["400", "600", "800"]);
 
 /** Paleta e tipografia padrão. Troque aqui para mudar a identidade de todo o vídeo. */
 export const theme = {

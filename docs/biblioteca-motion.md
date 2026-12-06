@@ -219,6 +219,38 @@ Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `
 </AbsoluteFill>
 ```
 
+### Objetos, números e câmera (adicionados na produção Vigília UMADSAL)
+
+| Componente | Função |
+| --- | --- |
+| `Extrude3D` | dá volume a qualquer forma plana (ícone, logo, card, celular): fatias em profundidade, perspectiva, rotação X/Y/Z animável, balanço e sombra — sem WebGL |
+| `ExtrudedText` | tipografia com volume 3D (lateral por sombras empilhadas); a espessura pode crescer ao entrar |
+| `RollingNumber` / `formatNumber` | contador até o valor final (odômetro de ref-001), formato brasileiro (1.000) e visual próprio via `render` |
+| `UnitGrid` | grade de unidades que enche (1.000 vagas = 1.000 ícones), em um único SVG |
+| `ChatBubble`, `TypingDots`, `NotificationBadge` | balão de mensagem/comentário, "digitando…" e selo de notificações com pulso |
+| `PhoneFrame` | celular genérico (sem marca) com tela e vibração |
+| `AnalogClock` | relógio de ponteiros que acelera o tempo (`from` → `to` horas) com arco do intervalo |
+| `CameraRig` | câmera virtual: punches de zoom, tremores, movimentos e deriva, com desfoque de movimento |
+| `Halftone` | retícula de pontos (meio-tom) com gradiente e deriva |
+| `Burst` | explosão determinística de partículas (confete, pontos, anéis ou JSX) |
+| `RayBurst` | raios (sunburst) girando e abrindo |
+| `AccentedText` (+ prop `accents` em `TextReveal` e `ExtrudedText`) | acentos sintéticos para fontes de display sem diacríticos (Á, Ã, Ç…) |
+
+```tsx
+<CameraRig punches={[{ at: 1.2, scale: 1.25, duration: 0.15, release: 0.5 }]} shakes={[{ at: 1.2, amount: 30 }]}>
+  <Extrude3D depth={50} rotateY={[-50, -15]} wobble={6}><MeuIcone /></Extrude3D>
+  <RollingNumber to={1000} duration={1.1} render={(t) => <ExtrudedText text={t} size={320} />} />
+</CameraRig>
+```
+
+### Fontes sem rede
+
+As fontes do Google usadas pelos temas ficam em `public/fonts` (baixadas por `node scripts/baixar-fontes.mjs`) e são carregadas por `loadLocalFont` (`src/lib/fonts.ts`). O render não depende de acesso a fonts.gstatic.com.
+
+### Efeitos sonoros
+
+`npm run gerar-sfx` sintetiza efeitos curtos em `public/audio/sfx/` (pop, ding, bolha, whoosh, impacto, carimbo, tique, toque, digitando, subida, brilho, glitch, contador, vibrar), sem amostras de terceiros.
+
 ## Demonstração e trilha
 
 - **Linha do tempo única:** `src/demo/timeline.json` define cenas, transições e marcações. As cenas leem os tempos por `cue('energia', 'capsule')`, e `scripts/gerar-trilha.py` lê o mesmo arquivo para posicionar os efeitos sonoros.
