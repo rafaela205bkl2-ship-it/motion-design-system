@@ -8,6 +8,8 @@
  */
 
 export const duration = {
+  /** Flash de corte casado: 1–2 quadros em negativo (referência de transição da produção santa-ceia-calice, ~1,33 s). */
+  flash: 2 / 30,
   /** Saída em desfoque (2–4 quadros medidos). */
   micro: 3 / 30,
   /** Transição rápida de tela inteira (radial final de B: 5 q). */

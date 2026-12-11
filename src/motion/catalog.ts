@@ -39,7 +39,7 @@ export const catalog: CatalogEntry[] = [
     kind: "token",
     file: "src/motion/tokens.ts",
     description:
-      "Durações em segundos: micro 3q, fast 5q, swap 6q, base 7q, dissolve 9q, reveal 10q, enter 16q, hold 1s, scene 2.5s, outro 4s.",
+      "Durações em segundos: flash 2q, micro 3q, fast 5q, swap 6q, base 7q, dissolve 9q, reveal 10q, enter 16q, hold 1s, scene 2.5s, outro 4s.",
   },
   {
     name: "stagger",
@@ -372,6 +372,28 @@ export const catalog: CatalogEntry[] = [
     file: "src/motion/layers/ColorBloom.tsx",
     description: "Ciclo de cores dentro da cena por expansões radiais.",
     props: ["steps[{color, at}]", "origin", "duration", "easing", "softness"],
+  },
+  {
+    name: "MatchCut",
+    kind: "camada",
+    file: "src/motion/layers/MatchCut.tsx",
+    description:
+      "Metamorfose por corte casado: antes → depois na mesma pose, com flash em negativo (ciano, bordas brilhantes) ou dissolve com brilho quente.",
+    props: [
+      "before",
+      "after",
+      "at",
+      "variant",
+      "duration",
+      "tint",
+      "glow",
+      "veil",
+      "bloomColor",
+      "intensity",
+      "speed",
+    ],
+    example:
+      '<MatchCut at={1.1} before={<Real />} after={<Transformado />} variant="negativo" />',
   },
   // ------------------------------------------------------------ layout
   {

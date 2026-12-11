@@ -69,6 +69,8 @@ export { KineticType } from "./layers/KineticType";
 export type { KineticTypeProps } from "./layers/KineticType";
 export { ColorBloom } from "./layers/ColorBloom";
 export type { ColorBloomProps, BloomStep } from "./layers/ColorBloom";
+export { MatchCut } from "./layers/MatchCut";
+export type { MatchCutProps, MatchCutVariant } from "./layers/MatchCut";
 
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";
