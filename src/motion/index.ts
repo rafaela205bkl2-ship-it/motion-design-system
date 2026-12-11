@@ -72,6 +72,14 @@ export type { ColorBloomProps, BloomStep } from "./layers/ColorBloom";
 export { MatchCut } from "./layers/MatchCut";
 export type { MatchCutProps, MatchCutVariant } from "./layers/MatchCut";
 
+// Vida em imagens paradas
+export { Sway } from "./life/Sway";
+export type { SwayProps } from "./life/Sway";
+export { FlickerLights } from "./life/FlickerLights";
+export type { FlickerLightsProps, FlickerLight } from "./life/FlickerLights";
+export { DustMotes } from "./life/DustMotes";
+export type { DustMotesProps } from "./life/DustMotes";
+
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";
 export type { FormatName, PerFormat } from "../lib/layout";

@@ -1,7 +1,9 @@
 # Clipes de IA — Santa Ceia Cálice
 
-Hoje os três planos de Jesus usam a **imagem de referência** como provisória
-(`public/producoes/santa-ceia-calice/imagens/jesus-referencia.jpg`), com push-in e cintilação de vela.
+Hoje os três planos de Jesus usam a **imagem de referência animada em 2.5D** como provisória:
+a imagem foi separada em camadas (`imagens/jesus-fundo.jpg`, `jesus-figura.png`, `jesus-cabeca.png`,
+`jesus-mao.png`, geradas por `separar-camadas.py`) e ganha paralaxe, respiração, aceno leve de cabeça,
+cálice que sobe um pouco, velas tremulando e poeira na luz. Ele não fala nem gesticula: isso só com o clipe de IA.
 
 ## Como trocar pelo clipe gerado
 

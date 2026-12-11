@@ -395,6 +395,61 @@ export const catalog: CatalogEntry[] = [
     example:
       '<MatchCut at={1.1} before={<Real />} after={<Transformado />} variant="negativo" />',
   },
+  {
+    name: "Sway",
+    kind: "camada",
+    file: "src/motion/life/Sway.tsx",
+    description:
+      "Oscilação orgânica em torno de um pivô (respiração, aceno, mão que ergue): escala, rotação e deslocamento sutis para dar vida a imagens paradas.",
+    props: [
+      "pivot",
+      "period",
+      "phase",
+      "scale",
+      "vertical",
+      "rotate",
+      "x",
+      "y",
+      "delay",
+      "speed",
+      "intensity",
+    ],
+    example:
+      "<Sway pivot={[0.5, 1]} period={3.6} scale={0.006} vertical>…</Sway>",
+  },
+  {
+    name: "FlickerLights",
+    kind: "camada",
+    file: "src/motion/life/FlickerLights.tsx",
+    description:
+      "Halos de vela/lamparina que tremulam (mistura screen, ruído determinístico) em pontos dados.",
+    props: [
+      "lights[{x, y, size, color, strength}]",
+      "flicker",
+      "speed",
+      "intensity",
+      "seed",
+    ],
+    example: "<FlickerLights lights={[{ x: 0.2, y: 0.3, size: 70 }]} />",
+  },
+  {
+    name: "DustMotes",
+    kind: "camada",
+    file: "src/motion/life/DustMotes.tsx",
+    description:
+      "Poeira flutuando na luz: partículas pequenas e desfocadas que sobem e cintilam devagar.",
+    props: [
+      "count",
+      "area",
+      "size",
+      "rise",
+      "color",
+      "opacity",
+      "speed",
+      "seed",
+    ],
+    example: "<DustMotes area={[0, 0, 0.6, 0.7]} count={40} />",
+  },
   // ------------------------------------------------------------ layout
   {
     name: "useLayout",

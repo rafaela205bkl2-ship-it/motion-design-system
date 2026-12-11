@@ -17,8 +17,12 @@ import {
   useVideoConfig,
 } from "remotion";
 import {
+  DustMotes,
+  FlickerLights,
+  Layer,
   MatchCut,
   MotionProvider,
+  Sway,
   type MatchCutVariant,
 } from "../../../motion";
 import type { CenaProps } from "../../_runtime/ProducaoGenerica";
@@ -50,7 +54,83 @@ type Plano = {
   fadeOut?: number;
 };
 
-const REFERENCIA = "imagens/jesus-referencia.jpg";
+/** Proporção da imagem de referência (1357 × 736). */
+const PROPORCAO_REF = 1357 / 736;
+
+/** Caixa com a proporção da imagem, cobrindo o quadro: frações = frações da imagem. */
+const Placa: React.FC<{ readonly children: React.ReactNode }> = ({
+  children,
+}) => (
+  <AbsoluteFill style={{ alignItems: "center", overflow: "hidden" }}>
+    <div
+      style={{
+        position: "relative",
+        height: "100%",
+        aspectRatio: String(PROPORCAO_REF),
+        flexShrink: 0,
+      }}
+    >
+      {children}
+    </div>
+  </AbsoluteFill>
+);
+
+/**
+ * Jesus provisório "vivo": a imagem de referência separada em camadas
+ * (fundo reconstruído, figura, cabeça, mão com o cálice) e animada só com a
+ * biblioteca: paralaxe (Layer), respiração/aceno/mão (Sway), velas
+ * (FlickerLights) e poeira na luz (DustMotes). Não fala nem gesticula:
+ * para isso, use o clipe gerado por IA (`clipe`).
+ */
+const JesusVivo: React.FC<{ readonly slug: string }> = ({ slug }) => {
+  const img = (f: string) => (
+    <Img
+      src={staticFile(`producoes/${slug}/imagens/${f}`)}
+      style={{ ...cobre, position: "absolute", inset: 0 }}
+    />
+  );
+  return (
+    <Placa>
+      <Layer depth={0.5} blur={0} drift={10} driftAngle={180} driftPeriod={9}>
+        {img("jesus-fundo.jpg")}
+        <FlickerLights
+          lights={[
+            { x: 0.144, y: 0.288, size: 70, strength: 0.55 },
+            { x: 0.507, y: 0.31, size: 60, strength: 0.5 },
+            { x: 0.855, y: 0.258, size: 70, strength: 0.55 },
+            { x: 0.215, y: 0.614, size: 60, strength: 0.6 },
+            { x: 0.927, y: 0.584, size: 60, strength: 0.6 },
+            { x: 0.03, y: 0.3, size: 260, strength: 0.18, color: "#FFE0B0" },
+          ]}
+        />
+      </Layer>
+      <Layer depth={0} drift={10} driftAngle={180} driftPeriod={9}>
+        <Sway pivot={[0.66, 1]} period={3.6} scale={0.006} vertical>
+          {img("jesus-figura.png")}
+          <Sway
+            pivot={[0.634, 0.53]}
+            period={4.8}
+            phase={0.3}
+            rotate={0.9}
+            x={1.5}
+            delay={0.2}
+          >
+            {img("jesus-cabeca.png")}
+          </Sway>
+          <Sway pivot={[0.35, 0.6]} period={3} phase={0.6} y={-4} rotate={0.4}>
+            {img("jesus-mao.png")}
+          </Sway>
+        </Sway>
+      </Layer>
+      <DustMotes
+        area={[0, 0.05, 0.7, 0.75]}
+        count={45}
+        size={5}
+        opacity={0.5}
+      />
+    </Placa>
+  );
+};
 
 export const PLANOS: Record<string, Plano> = {
   // T1 — homem de terno escuro → Jesus A (plano médio, mesma pose)
@@ -195,10 +275,7 @@ const Jesus: React.FC<{
               style={cobre}
             />
           ) : (
-            <Img
-              src={staticFile(`producoes/${slug}/${REFERENCIA}`)}
-              style={{ ...cobre, objectFit: "cover" }}
-            />
+            <JesusVivo slug={slug} />
           )}
         </AbsoluteFill>
       </Enquadrado>
