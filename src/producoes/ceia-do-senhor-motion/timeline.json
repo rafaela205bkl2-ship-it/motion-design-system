@@ -1,0 +1,16 @@
+{
+  "titulo": "Ceia do Senhor Motion",
+  "slug": "ceia-do-senhor-motion",
+  "fps": 30,
+  "estilo": "calmo",
+  "trilha": "audio/voz.m4a",
+  "cenas": [
+    {
+      "id": "cena-1",
+      "nome": "Edição completa",
+      "duracao": 99,
+      "video": "videos/horizontal.mp4",
+      "visual": "entrevistas 16:9 + motion UI 3D dourado; legenda corrida nos trechos de entrevista"
+    }
+  ]
+}

@@ -90,6 +90,22 @@ export type {
 export { KenBurns } from "./layers/KenBurns";
 export type { KenBurnsProps, KenBurnsFrame } from "./layers/KenBurns";
 export { loadLocalFont } from "./fonts";
+
+// Motion de interface em 3D
+export { GlassCard } from "./ui/GlassCard";
+export type { GlassCardProps } from "./ui/GlassCard";
+export { Typewriter } from "./ui/Typewriter";
+export type { TypewriterProps } from "./ui/Typewriter";
+export { PillButton } from "./ui/PillButton";
+export type { PillButtonProps } from "./ui/PillButton";
+export { ParticleBurst } from "./ui/ParticleBurst";
+export type { ParticleBurstProps } from "./ui/ParticleBurst";
+export { CardStack3D } from "./ui/CardStack3D";
+export type { CardStack3DProps, StackRow } from "./ui/CardStack3D";
+export { AvatarGroup } from "./ui/AvatarGroup";
+export type { AvatarGroupProps } from "./ui/AvatarGroup";
+export { Thumb } from "./ui/Thumb";
+export type { ThumbSource } from "./ui/Thumb";
 export type { LocalFont } from "./fonts";
 
 // Layout responsivo (da base existente)

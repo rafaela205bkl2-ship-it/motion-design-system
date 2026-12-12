@@ -31,6 +31,11 @@ export type KenBurnsProps = {
   readonly duration: number;
   readonly delay?: number;
   readonly easing?: EasingInput;
+  /**
+   * Proporção (largura/altura) do contêiner. Padrão: a do vídeo. Informe ao
+   * usar a imagem dentro de um card, para o enquadramento valer no card.
+   */
+  readonly aspect?: number;
   readonly style?: React.CSSProperties;
 };
 
@@ -43,6 +48,7 @@ export const KenBurns: React.FC<KenBurnsProps> = ({
   duration,
   delay = 0,
   easing = "camera",
+  aspect,
   style,
 }) => {
   const frame = useCurrentFrame();
@@ -50,25 +56,27 @@ export const KenBurns: React.FC<KenBurnsProps> = ({
   const m = useMotion();
   const p = progressAt(frame, m.fps, delay, duration, easing);
   const lerp = (a: number, b: number) => a + (b - a) * p;
-  const cover = Math.max(W / iw, H / ih);
+  // unidades: largura do contêiner = 1, altura = 1 / A
+  const A = aspect ?? W / H;
+  const cover = Math.max(1 / iw, 1 / A / ih);
   const s = cover * lerp(from.zoom, to.zoom);
   const dw = iw * s;
-  const dh = ih * s;
+  const dh = ih * s * A; // em fração da altura do contêiner
   // foco no centro, sem deixar bordas aparecerem
   const fx = lerp(from.x, to.x) * dw;
   const fy = lerp(from.y, to.y) * dh;
-  const left = Math.min(0, Math.max(W - dw, W / 2 - fx));
-  const top = Math.min(0, Math.max(H - dh, H / 2 - fy));
+  const left = Math.min(0, Math.max(1 - dw, 0.5 - fx));
+  const top = Math.min(0, Math.max(1 - dh, 0.5 - fy));
   return (
     <AbsoluteFill style={{ overflow: "hidden", ...style }}>
       <Img
         src={src}
         style={{
           position: "absolute",
-          left,
-          top,
-          width: dw,
-          height: dh,
+          left: `${left * 100}%`,
+          top: `${top * 100}%`,
+          width: `${dw * 100}%`,
+          height: `${dh * 100}%`,
           maxWidth: "none",
         }}
       />
