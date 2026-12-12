@@ -1,0 +1,16 @@
+{
+  "titulo": "Ceia do Senhor Reels",
+  "slug": "ceia-do-senhor-reels",
+  "fps": 30,
+  "estilo": "calmo",
+  "trilha": "audio/voz.m4a",
+  "cenas": [
+    {
+      "id": "cena-1",
+      "nome": "Edição completa",
+      "duracao": 97.8,
+      "video": "videos/vertical.mp4",
+      "visual": "entrevistas em 9:16; pinturas entram nas palavras-chave; legenda corrida amarela + destaques em serifada itálica; encerramento com \"Fazei isto em memória de mim\" (Lc 22:19)"
+    }
+  ]
+}

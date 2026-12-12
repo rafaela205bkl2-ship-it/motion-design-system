@@ -450,6 +450,58 @@ export const catalog: CatalogEntry[] = [
     ],
     example: "<DustMotes area={[0, 0, 0.6, 0.7]} count={40} />",
   },
+  {
+    name: "WordCaptions",
+    kind: "componente",
+    file: "src/motion/text/WordCaptions.tsx",
+    description:
+      "Legenda corrida sincronizada com a fala: blocos curtos que trocam rápido, cada palavra nasce quando é dita; palavras-chave numa segunda fonte.",
+    props: [
+      "words[{w, s, e}]",
+      "font",
+      "emphasisFont",
+      "emphasis",
+      "maxWords",
+      "linger",
+      "y",
+      "maxWidth",
+      "duration",
+      "easing",
+      "rise",
+      "offset",
+      "speed",
+    ],
+    example:
+      '<WordCaptions words={palavras} font={{ family: "Archivo", weight: 900, stretch: 125, size: 72, color: "#F5E663", uppercase: true }} />',
+  },
+  {
+    name: "KenBurns",
+    kind: "camada",
+    file: "src/motion/layers/KenBurns.tsx",
+    description:
+      "Zoom e pan lentos sobre imagem parada (pintura/foto), de um ponto de foco a outro, sempre cobrindo o quadro.",
+    props: [
+      "src",
+      "width",
+      "height",
+      "from{x, y, zoom}",
+      "to",
+      "duration",
+      "delay",
+      "easing",
+    ],
+    example:
+      "<KenBurns src={img} width={5076} height={2645} from={{ x: 0.5, y: 0.45, zoom: 1 }} to={{ x: 0.5, y: 0.4, zoom: 1.2 }} duration={3} />",
+  },
+  {
+    name: "loadLocalFont",
+    kind: "utilitário",
+    file: "src/motion/fonts.ts",
+    description:
+      "Carrega uma fonte de public/ (woff2/ttf) com delayRender, para legendas renderizarem já na fonte certa.",
+    example:
+      'loadLocalFont({ family: "Archivo", url: staticFile("producoes/_fontes/archivo-900.woff2"), weight: "900", stretch: "125%" })',
+  },
   // ------------------------------------------------------------ layout
   {
     name: "useLayout",

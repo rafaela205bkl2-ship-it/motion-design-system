@@ -7,6 +7,7 @@ import React from "react";
 import { Composition, Folder } from "remotion";
 // <importacoes-producoes>
 import { DURACAO as DSantaCeiaCalice, Producao as PSantaCeiaCalice } from "./santa-ceia-calice/Producao";
+import { DURACAO as DCeiaDoSenhorReels, Producao as PCeiaDoSenhorReels } from "./ceia-do-senhor-reels/Producao";
 // </importacoes-producoes>
 
 export const Producoes: React.FC = () => {
@@ -14,6 +15,7 @@ export const Producoes: React.FC = () => {
     <Folder name="Producoes">
       {/* <composicoes-producoes> */}
       <Composition id="santa-ceia-calice-16x9" component={PSantaCeiaCalice} durationInFrames={DSantaCeiaCalice} fps={30} width={1920} height={1080} />
+      <Composition id="ceia-do-senhor-reels-9x16" component={PCeiaDoSenhorReels} durationInFrames={DCeiaDoSenhorReels} fps={30} width={1080} height={1920} />
       {/* </composicoes-producoes> */}
     </Folder>
   );

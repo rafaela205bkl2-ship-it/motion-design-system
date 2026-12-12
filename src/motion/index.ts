@@ -80,6 +80,18 @@ export type { FlickerLightsProps, FlickerLight } from "./life/FlickerLights";
 export { DustMotes } from "./life/DustMotes";
 export type { DustMotesProps } from "./life/DustMotes";
 
+// Legenda, imagens paradas e fontes locais
+export { WordCaptions } from "./text/WordCaptions";
+export type {
+  WordCaptionsProps,
+  CaptionWord,
+  CaptionFont,
+} from "./text/WordCaptions";
+export { KenBurns } from "./layers/KenBurns";
+export type { KenBurnsProps, KenBurnsFrame } from "./layers/KenBurns";
+export { loadLocalFont } from "./fonts";
+export type { LocalFont } from "./fonts";
+
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";
 export type { FormatName, PerFormat } from "../lib/layout";
