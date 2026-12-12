@@ -650,6 +650,69 @@ export const catalog: CatalogEntry[] = [
       "Recorte de imagem (foco + zoom) em quadro arredondado ou circular.",
     props: ["img{src, x, y, zoom}", "size", "radius", "border"],
   },
+  // ------------------------------------------------------------ 3D real
+  {
+    name: "Stage3D",
+    kind: "camada",
+    file: "src/motion/three/Stage3D.tsx",
+    description:
+      "Palco three.js transparente do tamanho do vídeo, com ambiente para metais, luz-chave quente e câmera por props. Anime a câmera mudando as props.",
+    props: ["camera", "lookAt", "fov", "keyColor", "intensity", "envIntensity"],
+    example:
+      "<Stage3D camera={[0, 0, 8]}><Chalice3D rotation={[0, t, 0]} /></Stage3D>",
+  },
+  {
+    name: "Chalice3D",
+    kind: "componente",
+    file: "src/motion/three/Chalice3D.tsx",
+    description:
+      "Cálice 3D de metal (torno) com vinho. Usar dentro de Stage3D.",
+    props: ["position", "rotation", "scale", "color", "roughness", "wine"],
+  },
+  {
+    name: "Cross3D",
+    kind: "componente",
+    file: "src/motion/three/Cross3D.tsx",
+    description:
+      "Cruz 3D extrudada com chanfro, madeira ou ouro, com brilho próprio opcional.",
+    props: ["position", "rotation", "scale", "material", "glow"],
+  },
+  {
+    name: "Bread3D",
+    kind: "componente",
+    file: "src/motion/three/Bread3D.tsx",
+    description: "Pão 3D procedural (esfera deformada com relevo e cortes).",
+    props: ["position", "rotation", "scale"],
+  },
+  {
+    name: "Tile3D",
+    kind: "componente",
+    file: "src/motion/three/Tile3D.tsx",
+    description:
+      "Bloco 3D arredondado e metálico com rótulo na face (ícones flutuantes, ref-001).",
+    props: [
+      "label",
+      "width",
+      "height",
+      "color",
+      "textColor",
+      "font",
+      "position",
+      "rotation",
+      "scale",
+    ],
+  },
+  // ------------------------------------------------------------ áudio
+  {
+    name: "SoundCues",
+    kind: "camada",
+    file: "src/motion/audio/SoundCues.tsx",
+    description:
+      "Trilha de efeitos sonoros: lista de deixas {src, at (s), volume, duration}.",
+    props: ["cues", "gain"],
+    example:
+      '<SoundCues cues={[{ src: staticFile("sfx/whoosh.wav"), at: 2.5 }]} />',
+  },
   // ------------------------------------------------------------ layout
   {
     name: "useLayout",

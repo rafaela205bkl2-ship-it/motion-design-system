@@ -29,6 +29,7 @@ import {
   ParticleBurst,
   PillButton,
   progressAt,
+  SoundCues,
   Typewriter,
   useLayout,
   WordCaptions,
@@ -46,6 +47,15 @@ import {
   type Imagem,
 } from "../edicao";
 import palavrasJson from "../palavras.json";
+import {
+  AberturaCalice,
+  Cabeca,
+  Cruz3D,
+  LogoCalice,
+  MesaOrdenanca,
+  SFX,
+  Virtudes3D,
+} from "./Cenas3D";
 
 const SLUG = "ceia-do-senhor-motion";
 const img = (n: Imagem) => staticFile(`producoes/${SLUG}/imagens/${n}.jpg`);
@@ -229,11 +239,12 @@ const Entrevistas: React.FC = () => {
 const Abertura: React.FC = () => (
   <Em a={0} b={3.65}>
     <Fundo />
+    <AberturaCalice />
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
       <div
         style={{
           position: "absolute",
-          top: "30%",
+          top: "12%",
           width: "100%",
           display: "flex",
           justifyContent: "center",
@@ -252,7 +263,7 @@ const Abertura: React.FC = () => (
     <PillButton
       label="Santa Ceia"
       icon={<Calice size={46} />}
-      y={0.52}
+      y={0.84}
       delay={2.5}
       pressAt={3.0}
       flood
@@ -441,6 +452,7 @@ const Ordenanca: React.FC = () => {
   return (
     <Em a={45.3} b={54.1}>
       <Fundo />
+      <MesaOrdenanca />
       <div
         style={{
           position: "absolute",
@@ -507,103 +519,21 @@ const Ordenanca: React.FC = () => {
   );
 };
 
-const SofreuMorreuVida: React.FC = () => {
-  const cartas: {
-    n: Imagem;
-    a: number;
-    b: number;
-    palavra: string;
-    x: number;
-    y: number;
-  }[] = [
-    {
-      n: "getsemani-bloch",
-      a: 54.1,
-      b: 57.25,
-      palavra: "sofreu",
-      x: 0.45,
-      y: 0.6,
-    },
-    {
-      n: "crucificado-velazquez",
-      a: 57.25,
-      b: 58.95,
-      palavra: "morreu",
-      x: 0.5,
-      y: 0.3,
-    },
-    {
-      n: "ressurreicao-bloch",
-      a: 58.95,
-      b: 60.5,
-      palavra: "vida.",
-      x: 0.5,
-      y: 0.3,
-    },
-  ];
-  return (
-    <Em a={54.1} b={60.5}>
-      <Fundo halo={[0.66, 0.5]} />
-      {cartas.map((c) => (
-        <Em key={c.n} a={c.a} b={c.b}>
-          <GlassCard
-            width={520}
-            height={700}
-            x={0.68}
-            y={0.5}
-            tiltY={-10}
-            delay={c.a}
-            fromRotate={0}
-            fromZ={-900}
-            style={{
-              filter:
-                c.n === "getsemani-bloch"
-                  ? "sepia(0.8) contrast(1.2)"
-                  : undefined,
-            }}
-          >
-            <Quadro
-              aspect={520 / 700}
-              n={c.n}
-              a={c.a}
-              b={c.b}
-              de={[c.x, c.y, c.n === "getsemani-bloch" ? 1.45 : 1.05]}
-              para={[c.x, c.y, c.n === "getsemani-bloch" ? 1.7 : 1.3]}
-            />
-          </GlassCard>
-          <div style={{ position: "absolute", left: "8%", top: "36%" }}>
-            <Rotulo>
-              {c.n === "getsemani-bloch"
-                ? "ELE"
-                : c.n === "crucificado-velazquez"
-                  ? "E"
-                  : "PARA NOS DAR A"}
-            </Rotulo>
-            <Typewriter
-              text={`*${c.palavra}*`}
-              delay={c.a + 0.1}
-              cps={14}
-              size={170}
-              font={SERIFA}
-              italic
-              weight={800}
-              caret={false}
-            />
-          </div>
-        </Em>
-      ))}
-      <ParticleBurst
-        at={59.15}
-        x={0.68}
-        y={0.5}
-        check={false}
-        count={100}
-        radius={700}
-        color={CREME}
-      />
-    </Em>
-  );
-};
+const SofreuMorreuVida: React.FC = () => (
+  <Em a={54.1} b={60.5}>
+    <Fundo halo={[0.66, 0.5]} />
+    <Cruz3D />
+    <ParticleBurst
+      at={59.0}
+      x={0.66}
+      y={0.48}
+      check={false}
+      count={120}
+      radius={760}
+      color={CREME}
+    />
+  </Em>
+);
 
 const Reunidos: React.FC = () => (
   <Em a={68.5} b={72.3}>
@@ -640,66 +570,13 @@ const Reunidos: React.FC = () => (
   </Em>
 );
 
-const Gratidao: React.FC = () => {
-  const { px } = useLayout();
-  return (
-    <Em a={90.5} b={FIM_FALA}>
-      <Quadro
-        n="ceia-brinde"
-        a={90.5}
-        b={FIM_FALA}
-        de={[0.62, 0.42, 1.05]}
-        para={[0.64, 0.38, 1.25]}
-      />
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(90deg, #0C0907EE 0%, #0C090799 40%, #0C090700 70%)",
-        }}
-      />
-      <div
-        style={{ position: "absolute", left: "6%", top: "34%", width: "50%" }}
-      >
-        <Typewriter
-          text="daquilo que Ele fez por nós,"
-          delay={90.5}
-          cps={26}
-          size={52}
-          caret={false}
-        />
-        <div style={{ height: px(18) }} />
-        <Typewriter
-          text="vivendo em"
-          delay={92.2}
-          cps={20}
-          size={92}
-          font={SERIFA}
-          italic
-          weight={800}
-          caret={false}
-        />
-        <Typewriter
-          text="*gratidão*."
-          delay={93.3}
-          cps={14}
-          size={130}
-          font={SERIFA}
-          italic
-          weight={800}
-        />
-      </div>
-    </Em>
-  );
-};
-
 const Encerramento: React.FC<{ fim: number }> = ({ fim }) => {
   const { px } = useLayout();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const a = FIM_FALA;
-  const logo = progressAt(frame, fps, a + 0.2, 0.5, "enterStrong");
-  const nome = progressAt(frame, fps, a + 0.9, 0.5, "enterStrong");
+  const nome = progressAt(frame, fps, a + 0.8, 0.7, "enterStrong");
   const fade = interpolate(t, [fim - 0.6, fim], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -707,56 +584,43 @@ const Encerramento: React.FC<{ fim: number }> = ({ fim }) => {
   return (
     <Em a={a} b={fim}>
       <AbsoluteFill style={{ opacity: fade }}>
-        <Fundo />
+        <Fundo halo={[0.5, 0.35]} />
         <ParticleBurst
           at={a + 0.15}
           x={0.5}
-          y={0.42}
+          y={0.32}
           check={false}
           count={110}
           radius={680}
         />
+      </AbsoluteFill>
+      <LogoCalice a={a} fim={fim} />
+      <AbsoluteFill style={{ opacity: fade }}>
         <div
           style={{
             position: "absolute",
             left: px(0),
             right: px(0),
-            top: "34%",
+            top: "54%",
             display: "flex",
             justifyContent: "center",
-            alignItems: "center",
-            gap: px(30),
           }}
         >
           <div
             style={{
-              width: px(130),
-              height: px(130),
-              borderRadius: px(9999),
-              background: OURO,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              boxShadow: `0 0 ${px(80)}px ${OURO}88`,
-              transform: `scale(${logo}) rotate(${(1 - logo) * -90}deg)`,
+              fontFamily: SERIFA,
+              fontStyle: "italic",
+              fontWeight: 800,
+              fontSize: px(124),
+              lineHeight: 1.1,
+              color: CREME,
+              whiteSpace: "nowrap",
+              clipPath: `inset(-20% ${(1 - nome) * 100}% -20% 0)`,
+              transform: `translateX(${px(-40 * (1 - nome))}px)`,
+              filter: `blur(${px(8 * (1 - nome))}px)`,
             }}
           >
-            <Calice size={84} />
-          </div>
-          <div style={{ overflow: "hidden", width: px(720 * nome) }}>
-            <div
-              style={{
-                fontFamily: SERIFA,
-                fontStyle: "italic",
-                fontWeight: 800,
-                fontSize: px(120),
-                color: CREME,
-                whiteSpace: "nowrap",
-                transform: `translateX(${-60 * (1 - nome)}px)`,
-              }}
-            >
-              Ceia do Senhor
-            </div>
+            Ceia do Senhor
           </div>
         </div>
         <div
@@ -764,7 +628,7 @@ const Encerramento: React.FC<{ fim: number }> = ({ fim }) => {
             position: "absolute",
             left: px(0),
             right: px(0),
-            top: "62%",
+            top: "73%",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -772,10 +636,10 @@ const Encerramento: React.FC<{ fim: number }> = ({ fim }) => {
           }}
         >
           <Typewriter
-            text="Fazei isto em *memória* de mim."
+            text="“Fazei isto em *memória* de mim.”"
             delay={a + 1.7}
             cps={26}
-            size={56}
+            size={52}
             align="center"
           />
           <div
@@ -838,45 +702,6 @@ const Lateral: React.FC = () => {
         </div>
       </GlassCard>
 
-      {/* 18,9–21,6: alegria e fortalecimento */}
-      <PillButton
-        label="Alegria"
-        outline
-        x={0.2}
-        y={0.36}
-        delay={18.85}
-        exitAt={21.8}
-        size={40}
-      />
-      <PillButton
-        label="Fortalecimento"
-        x={0.25}
-        y={0.5}
-        delay={19.45}
-        pressAt={20.0}
-        exitAt={21.8}
-        size={40}
-      />
-
-      {/* 22,9–26,0: o calor da Igreja, comunhão dos irmãos */}
-      <AvatarGroup
-        avatars={[1, 2, 3, 4, 5, 6, 7].map((k) => rosto(k))}
-        count="+ irmãos"
-        x={0.25}
-        y={0.42}
-        delay={22.9}
-        exitAt={26.0}
-      />
-      <PillButton
-        label="comunhão"
-        outline
-        x={0.25}
-        y={0.56}
-        delay={24.95}
-        exitAt={26.0}
-        size={34}
-      />
-
       {/* 28,4–31,7: visão futura, escatológica */}
       <div style={{ position: "absolute", left: "6%", top: "34%" }}>
         <Typewriter
@@ -900,108 +725,16 @@ const Lateral: React.FC = () => {
         />
       </div>
 
-      {/* 37,8–42,8: alegria, comunhão, intimidade */}
-      <PillButton
-        label="Alegria"
-        outline
-        x={0.2}
-        y={0.3}
-        delay={37.8}
-        exitAt={42.8}
-        size={38}
-      />
-      <PillButton
-        label="Comunhão"
-        outline
-        x={0.24}
-        y={0.43}
-        delay={38.55}
-        exitAt={42.8}
-        size={38}
-      />
-      <PillButton
-        label="Intimidade"
-        x={0.2}
-        y={0.56}
-        delay={40.5}
-        pressAt={40.9}
-        exitAt={42.8}
-        size={38}
-      />
-
-      {/* 43,1–45,2: Cristo, a cabeça da Igreja */}
-      <GlassCard
-        width={420}
-        height={520}
-        x={0.21}
-        y={0.46}
-        delay={43.1}
-        exitAt={45.1}
-        tiltY={14}
-      >
-        <div style={{ position: "absolute", inset: 0 }}>
-          <Quadro
-            aspect={420 / 520}
-            n="ceia-leonardo"
-            a={43.1}
-            b={45.3}
-            de={[0.5, 0.5, 1.5]}
-            para={[0.5, 0.48, 1.75]}
-          />
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            left: px(0),
-            right: px(0),
-            bottom: px(0),
-            padding: `${px(70)}px ${px(28)}px ${px(26)}px`,
-            background: "linear-gradient(0deg, #0C0907F2 20%, #0C090700 100%)",
-          }}
-        >
-          <Rotulo size={18}>CRISTO</Rotulo>
-          <div
-            style={{
-              fontFamily: SERIFA,
-              fontStyle: "italic",
-              fontWeight: 800,
-              fontSize: px(52),
-              color: CREME,
-            }}
-          >
-            a cabeça da Igreja
-          </div>
-        </div>
-      </GlassCard>
+      <Virtudes3D />
+      <Cabeca />
 
       {/* 61,4–66,0: como a palavra diz — lembrar do sacrifício */}
-      <GlassCard
-        width={660}
-        height={300}
-        x={0.25}
-        y={0.38}
-        delay={61.4}
-        exitAt={66.0}
-        tiltY={12}
-        tiltX={6}
-      >
-        <div style={{ position: "absolute", inset: 0 }}>
-          <Quadro
-            aspect={660 / 300}
-            n="biblia-lucas22"
-            a={61.4}
-            b={66}
-            de={[0.74, 0.5, 1.0]}
-            para={[0.76, 0.5, 1.12]}
-          />
-        </div>
-      </GlassCard>
-      <div style={{ position: "absolute", left: "6.5%", top: "58%" }}>
+      <div style={{ position: "absolute", left: "6.5%", top: "40%" }}>
         <Typewriter
-          text="lembrar do *sacrifício*"
+          text="“lembrar do *sacrifício*”"
           delay={62.75}
           cps={24}
-          size={56}
+          size={72}
           exitAt={66.0}
         />
       </div>
@@ -1027,118 +760,6 @@ const Lateral: React.FC = () => {
           />
         </Em>
       </div>
-
-      {/* 75,9–80,2: a nossa última Ceia do Ano */}
-      <GlassCard
-        width={600}
-        height={190}
-        x={0.25}
-        y={0.36}
-        delay={75.9}
-        exitAt={80.2}
-        tiltY={10}
-        fromRotate={-60}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: px(26),
-            padding: `${px(34)}px ${px(34)}px`,
-          }}
-        >
-          <div
-            style={{
-              width: px(110),
-              height: px(110),
-              borderRadius: px(26),
-              background: OURO,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              flexShrink: 0,
-            }}
-          >
-            <Calice size={70} />
-          </div>
-          <div>
-            <Rotulo size={18}>DEZEMBRO · 2026</Rotulo>
-            <div
-              style={{
-                fontFamily: SERIFA,
-                fontStyle: "italic",
-                fontWeight: 800,
-                fontSize: px(50),
-                color: CREME,
-                lineHeight: 1.05,
-              }}
-            >
-              Última Ceia do Ano
-            </div>
-          </div>
-        </div>
-      </GlassCard>
-      <PillButton
-        label="Não perca este momento"
-        x={0.25}
-        y={0.56}
-        delay={77.0}
-        pressAt={79.1}
-        exitAt={80.2}
-        size={34}
-      />
-      <ParticleBurst
-        at={79.2}
-        x={0.25}
-        y={0.56}
-        check={false}
-        count={40}
-        radius={260}
-      />
-
-      {/* 84,6–90,4: celebrar, agradecer, fazer memória */}
-      <div style={{ position: "absolute", left: "6%", top: "20%" }}>
-        <Typewriter
-          text="com propósitos *nítidos*:"
-          delay={84.5}
-          cps={26}
-          size={46}
-          caret={false}
-          exitAt={90.3}
-        />
-      </div>
-      <CardStack3D
-        x={0.25}
-        y={0.42}
-        width={560}
-        rowHeight={100}
-        rotateX={10}
-        rotateY={16}
-        rows={[
-          {
-            title: "Celebrar",
-            subtitle: "o Senhor",
-            img: { src: img("ressurreicao-bloch"), x: 0.5, y: 0.2, zoom: 1.5 },
-            tag: "✓",
-          },
-          {
-            title: "Agradecer",
-            subtitle: "o Senhor",
-            img: { src: img("emaus-rembrandt"), x: 0.42, y: 0.6, zoom: 2 },
-            tag: "✓",
-          },
-          {
-            title: "Fazer memória",
-            subtitle: "do que Ele fez",
-            img: { src: img("ceia-leonardo"), x: 0.5, y: 0.42, zoom: 3 },
-            tag: "✓",
-            active: true,
-          },
-        ]}
-        delay={86.6}
-        stagger={1.3}
-        exitAt={90.3}
-      />
     </>
   );
 };
@@ -1161,7 +782,6 @@ export const Edicao: React.FC<CenaProps> = ({ cena }) => {
         <Ordenanca />
         <SofreuMorreuVida />
         <Reunidos />
-        <Gratidao />
         <Encerramento fim={fim} />
         {!naTela(t) && t < FIM_FALA ? (
           <WordCaptions
@@ -1175,6 +795,7 @@ export const Edicao: React.FC<CenaProps> = ({ cena }) => {
             maxWidth={1500}
           />
         ) : null}
+        <SoundCues cues={SFX} />
         {/* vinheta geral */}
         <AbsoluteFill
           style={{

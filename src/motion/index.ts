@@ -111,3 +111,18 @@ export type { LocalFont } from "./fonts";
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";
 export type { FormatName, PerFormat } from "../lib/layout";
+
+// 3D real (three.js) — palco, objetos
+export { Stage3D } from "./three/Stage3D";
+export type { Stage3DProps } from "./three/Stage3D";
+export { Chalice3D } from "./three/Chalice3D";
+export type { Chalice3DProps, Object3DProps } from "./three/Chalice3D";
+export { Cross3D } from "./three/Cross3D";
+export type { Cross3DProps } from "./three/Cross3D";
+export { Bread3D } from "./three/Bread3D";
+export { Tile3D } from "./three/Tile3D";
+export type { Tile3DProps } from "./three/Tile3D";
+
+// áudio
+export { SoundCues } from "./audio/SoundCues";
+export type { SoundCue } from "./audio/SoundCues";

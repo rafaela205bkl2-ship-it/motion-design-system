@@ -11,7 +11,6 @@ export const TELAS: [number, number][] = [
   [45.3, 54.1], // não é um evento → ordenança
   [54.1, 60.5], // sofreu / morreu / vida
   [68.5, 72.3], // nos reunimos
-  [90.5, FIM_FALA], // gratidão
 ];
 
 export const naTela = (t: number) => TELAS.some(([a, b]) => t >= a && t < b);
@@ -47,5 +46,6 @@ export const ROSTOS: [number, number][] = [
 
 /** Palavras (índice em palavras.json) destacadas na legenda corrida. */
 export const DESTAQUES = [
-  14, 25, 65, 67, 80, 86, 97, 117, 125, 129, 176, 186, 211, 218, 242, 246, 252,
+  14, 25, 54, 58, 65, 67, 80, 84, 86, 97, 114, 117, 125, 129, 176, 181, 186,
+  210, 211, 218, 237, 240, 242, 246, 248, 252, 266,
 ];
