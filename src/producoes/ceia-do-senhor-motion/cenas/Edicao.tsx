@@ -9,7 +9,6 @@
  * Todos os tempos são absolutos, em segundos do áudio (edicao.ts / palavras.json).
  */
 import { Video } from "@remotion/media";
-import { CameraMotionBlur } from "@remotion/motion-blur";
 import React from "react";
 import {
   AbsoluteFill,
@@ -19,15 +18,10 @@ import {
   useVideoConfig,
 } from "remotion";
 import {
-  AvatarGroup,
-  CardStack3D,
   DustMotes,
   GlassCard,
-  KenBurns,
   loadLocalFont,
   MotionProvider,
-  ParticleBurst,
-  PillButton,
   progressAt,
   SoundCues,
   Typewriter,
@@ -35,30 +29,13 @@ import {
   WordCaptions,
   type CaptionFont,
   type CaptionWord,
-  type ThumbSource,
 } from "../../../motion";
 import type { CenaProps } from "../../_runtime/ProducaoGenerica";
-import {
-  DESTAQUES,
-  FIM_FALA,
-  IMAGENS,
-  naTela,
-  ROSTOS,
-  type Imagem,
-} from "../edicao";
+import { DESTAQUES, FIM_FALA, naTela } from "../edicao";
 import palavrasJson from "../palavras.json";
-import {
-  AberturaCalice,
-  Cabeca,
-  Cruz3D,
-  LogoCalice,
-  MesaOrdenanca,
-  SFX,
-  Virtudes3D,
-} from "./Cenas3D";
+import { SFX } from "./Sfx";
 
 const SLUG = "ceia-do-senhor-motion";
-const img = (n: Imagem) => staticFile(`producoes/${SLUG}/imagens/${n}.jpg`);
 
 loadLocalFont({
   family: "Archivo Expanded",
@@ -111,21 +88,6 @@ const Em: React.FC<{ a: number; b: number; children: React.ReactNode }> = ({
   return t >= a && t < b ? <>{children}</> : null;
 };
 
-const Calice: React.FC<{ size: number; color?: string }> = ({
-  size,
-  color = "#1A120A",
-}) => {
-  const { px } = useLayout();
-  return (
-    <svg width={px(size)} height={px(size)} viewBox="0 0 64 64">
-      <path
-        d="M14 8 H50 C50 26 42 34 32 35 C22 34 14 26 14 8 Z M30 35 H34 V50 H30 Z M20 56 C20 51 26 50 32 50 C38 50 44 51 44 56 Z"
-        fill={color}
-      />
-    </svg>
-  );
-};
-
 /** Fundo das telas de motion: preto quente, halo dourado, poeira. */
 const Fundo: React.FC<{ halo?: [number, number] }> = ({
   halo = [0.5, 0.45],
@@ -141,43 +103,6 @@ const Fundo: React.FC<{ halo?: [number, number] }> = ({
     </AbsoluteFill>
   );
 };
-
-/** Imagem cobrindo um card ou a tela, com zoom lento. */
-const Quadro: React.FC<{
-  n: Imagem;
-  a: number;
-  b: number;
-  de?: [number, number, number];
-  para?: [number, number, number];
-  /** Proporção do card (largura/altura); padrão: tela cheia. */
-  aspect?: number;
-}> = ({ n, a, b, de = [0.5, 0.5, 1], para = [0.5, 0.5, 1.12], aspect }) => {
-  const [w, h] = IMAGENS[n];
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const p = Math.min(1, Math.max(0, (frame / fps - a) / (b - a)));
-  return (
-    <KenBurns
-      src={img(n)}
-      width={w}
-      height={h}
-      from={{
-        x: de[0] + (para[0] - de[0]) * p,
-        y: de[1] + (para[1] - de[1]) * p,
-        zoom: de[2] + (para[2] - de[2]) * p,
-      }}
-      duration={1}
-      aspect={aspect}
-    />
-  );
-};
-
-const rosto = (k: number, zoom = 4.2): ThumbSource => ({
-  src: img("ceia-brinde"),
-  x: ROSTOS[k][0],
-  y: ROSTOS[k][1],
-  zoom,
-});
 
 const Rotulo: React.FC<{
   children: React.ReactNode;
@@ -236,340 +161,6 @@ const Entrevistas: React.FC = () => {
 
 // ------------------------------------------------------------------ telas cheias
 
-const Abertura: React.FC = () => (
-  <Em a={0} b={3.65}>
-    <Fundo />
-    <AberturaCalice />
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-      <div
-        style={{
-          position: "absolute",
-          top: "12%",
-          width: "100%",
-          display: "flex",
-          justifyContent: "center",
-        }}
-      >
-        <Typewriter
-          text="Todas as vezes que é o dia da"
-          delay={0.05}
-          cps={13}
-          size={64}
-          align="center"
-          exitAt={2.45}
-        />
-      </div>
-    </AbsoluteFill>
-    <PillButton
-      label="Santa Ceia"
-      icon={<Calice size={46} />}
-      y={0.84}
-      delay={2.5}
-      pressAt={3.0}
-      flood
-      size={52}
-      color={OURO}
-    />
-  </Em>
-);
-
-const ListaLembrar: React.FC = () => {
-  const { px } = useLayout();
-  return (
-    <Em a={10.2} b={14.1}>
-      <Fundo halo={[0.6, 0.5]} />
-      <div style={{ position: "absolute", left: "7%", top: "40%" }}>
-        <Typewriter
-          text="o dia de *lembrar*"
-          delay={10.3}
-          cps={24}
-          size={58}
-          exitAt={13.9}
-        />
-        <div style={{ height: px(14) }} />
-        <Typewriter
-          text="e de estar em *comunhão*"
-          delay={12.6}
-          cps={26}
-          size={58}
-          caret={false}
-          exitAt={13.9}
-        />
-      </div>
-      <CameraMotionBlur shutterAngle={200} samples={6}>
-        <AbsoluteFill>
-          <CardStack3D
-            x={0.66}
-            y={0.48}
-            width={760}
-            rows={[
-              {
-                title: "Lembrar",
-                subtitle: "de Sua morte",
-                img: {
-                  src: img("crucificado-velazquez"),
-                  x: 0.5,
-                  y: 0.2,
-                  zoom: 1.6,
-                },
-                tag: "1 Co 11:26",
-              },
-              {
-                title: "Comunhão",
-                subtitle: "com a Igreja",
-                img: { src: img("ceia-brinde"), x: 0.55, y: 0.45, zoom: 1.2 },
-                tag: "At 2:42",
-              },
-              {
-                title: "O pão",
-                subtitle: "o corpo dado por vós",
-                img: { src: img("ceia-pov"), x: 0.6, y: 0.75, zoom: 1.6 },
-                tag: "Lc 22:19",
-              },
-              {
-                title: "O cálice",
-                subtitle: "a nova aliança",
-                img: { src: img("ceia-pov"), x: 0.28, y: 0.6, zoom: 1.8 },
-                tag: "Lc 22:20",
-              },
-              {
-                title: "Memória",
-                subtitle: "fazei isto",
-                img: { src: img("ceia-leonardo"), x: 0.5, y: 0.42, zoom: 3 },
-                tag: "Lc 22:19",
-              },
-              {
-                title: "Promessa",
-                subtitle: "até que Ele venha",
-                img: { src: img("ceu-martin"), x: 0.5, y: 0.4, zoom: 1.2 },
-                tag: "1 Co 11:26",
-              },
-            ]}
-            delay={10.25}
-            stagger={0.06}
-            scrollFrom={-0.4}
-            scrollTo={1}
-            scrollAt={[12.3, 12.9]}
-            exitAt={13.85}
-          />
-        </AbsoluteFill>
-      </CameraMotionBlur>
-    </Em>
-  );
-};
-
-const Promessa: React.FC = () => {
-  const { px } = useLayout();
-  return (
-    <Em a={31.8} b={37.7}>
-      <AbsoluteFill style={{ background: "#0C0907" }} />
-      <AbsoluteFill style={{ opacity: 0.35, filter: `blur(${px(6)}px)` }}>
-        <Quadro
-          n="ceu-martin"
-          a={31.8}
-          b={37.7}
-          de={[0.3, 0.45, 1.05]}
-          para={[0.6, 0.45, 1.15]}
-        />
-      </AbsoluteFill>
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(90deg, #0C0907F2 0%, #0C0907AA 45%, #0C090755 100%)",
-        }}
-      />
-      <DustMotes count={60} size={6} opacity={0.5} />
-      <GlassCard
-        width={780}
-        height={439}
-        x={0.71}
-        y={0.5}
-        tiltY={-14}
-        tiltX={4}
-        delay={31.9}
-        fromRotate={75}
-        exitAt={37.5}
-        radius={34}
-      >
-        <Quadro
-          aspect={780 / 439}
-          n="ceia-brinde"
-          a={31.9}
-          b={37.7}
-          de={[0.6, 0.45, 1.05]}
-          para={[0.64, 0.4, 1.25]}
-        />
-      </GlassCard>
-      <div
-        style={{ position: "absolute", left: "6%", top: "28%", width: "44%" }}
-      >
-        <Rotulo>UMA PROMESSA GLORIOSA</Rotulo>
-        <div style={{ height: px(22) }} />
-        <Typewriter
-          text="um dia"
-          delay={34.0}
-          cps={20}
-          size={56}
-          caret={false}
-          exitAt={37.5}
-        />
-        <Typewriter
-          text="cearemos com Ele"
-          delay={34.6}
-          cps={22}
-          size={96}
-          font={SERIFA}
-          italic
-          weight={800}
-          caret={false}
-          exitAt={37.5}
-        />
-        <Typewriter
-          text="na *eternidade*."
-          delay={36.1}
-          cps={24}
-          size={96}
-          font={SERIFA}
-          italic
-          weight={800}
-          exitAt={37.5}
-        />
-      </div>
-      <ParticleBurst
-        at={36.5}
-        x={0.66}
-        y={0.5}
-        check={false}
-        count={90}
-        radius={620}
-      />
-    </Em>
-  );
-};
-
-const Ordenanca: React.FC = () => {
-  const { px } = useLayout();
-  return (
-    <Em a={45.3} b={54.1}>
-      <Fundo />
-      <MesaOrdenanca />
-      <div
-        style={{
-          position: "absolute",
-          left: px(0),
-          right: px(0),
-          top: "26%",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: px(18),
-        }}
-      >
-        <Typewriter
-          text="A Ceia do Senhor não é um ~evento~"
-          delay={45.3}
-          cps={26}
-          size={72}
-          align="center"
-          caret={false}
-          strikeAt={46.95}
-          exitAt={51.1}
-          maxWidth={1600}
-        />
-        <Typewriter
-          text="é uma *ordenança*"
-          delay={47.5}
-          cps={14}
-          size={140}
-          font={SERIFA}
-          italic
-          weight={800}
-          align="center"
-          exitAt={51.1}
-          maxWidth={1600}
-        />
-        <Typewriter
-          text="que Cristo deixou."
-          delay={49.9}
-          cps={22}
-          size={52}
-          align="center"
-          caret={false}
-          exitAt={51.1}
-        />
-      </div>
-      <ParticleBurst
-        at={51.3}
-        x={0.5}
-        y={0.46}
-        label="praticada pela Igreja"
-        count={80}
-        radius={520}
-      />
-      <PillButton
-        label="de maneira regular"
-        outline
-        y={0.7}
-        delay={53.0}
-        exitAt={54.0}
-        size={36}
-        color={OURO}
-      />
-    </Em>
-  );
-};
-
-const SofreuMorreuVida: React.FC = () => (
-  <Em a={54.1} b={60.5}>
-    <Fundo halo={[0.66, 0.5]} />
-    <Cruz3D />
-    <ParticleBurst
-      at={59.0}
-      x={0.66}
-      y={0.48}
-      check={false}
-      count={120}
-      radius={760}
-      color={CREME}
-    />
-  </Em>
-);
-
-const Reunidos: React.FC = () => (
-  <Em a={68.5} b={72.3}>
-    <AbsoluteFill style={{ filter: "brightness(0.8)" }}>
-      <Quadro
-        n="ceia-pov"
-        a={68.5}
-        b={72.3}
-        de={[0.5, 0.45, 1.02]}
-        para={[0.5, 0.35, 1.25]}
-      />
-    </AbsoluteFill>
-    <AbsoluteFill
-      style={{
-        background: "linear-gradient(0deg, #0C0907E6 0%, #0C090700 55%)",
-      }}
-    />
-    <AvatarGroup
-      avatars={[0, 1, 2, 3, 4, 5].map((k) => rosto(k))}
-      count="todas as vezes"
-      x={0.27}
-      y={0.62}
-      size={70}
-      delay={69.0}
-    />
-    <div style={{ position: "absolute", left: "6%", top: "72%" }}>
-      <Typewriter
-        text="nos reunimos para *congratularmos* com Ele."
-        delay={69.9}
-        cps={30}
-        size={54}
-      />
-    </div>
-  </Em>
-);
-
 const Encerramento: React.FC<{ fim: number }> = ({ fim }) => {
   const { px } = useLayout();
   const frame = useCurrentFrame();
@@ -585,23 +176,14 @@ const Encerramento: React.FC<{ fim: number }> = ({ fim }) => {
     <Em a={a} b={fim}>
       <AbsoluteFill style={{ opacity: fade }}>
         <Fundo halo={[0.5, 0.35]} />
-        <ParticleBurst
-          at={a + 0.15}
-          x={0.5}
-          y={0.32}
-          check={false}
-          count={110}
-          radius={680}
-        />
       </AbsoluteFill>
-      <LogoCalice a={a} fim={fim} />
       <AbsoluteFill style={{ opacity: fade }}>
         <div
           style={{
             position: "absolute",
             left: px(0),
             right: px(0),
-            top: "54%",
+            top: "38%",
             display: "flex",
             justifyContent: "center",
           }}
@@ -628,7 +210,7 @@ const Encerramento: React.FC<{ fim: number }> = ({ fim }) => {
             position: "absolute",
             left: px(0),
             right: px(0),
-            top: "73%",
+            top: "58%",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -702,6 +284,26 @@ const Lateral: React.FC = () => {
         </div>
       </GlassCard>
 
+      {/* 10,2–14,1: o dia de lembrar e de estar em comunhão */}
+      <div style={{ position: "absolute", left: "6.5%", top: "36%" }}>
+        <Typewriter
+          text="o dia de *lembrar*"
+          delay={10.3}
+          cps={24}
+          size={64}
+          exitAt={13.95}
+        />
+        <div style={{ height: px(10) }} />
+        <Typewriter
+          text="e de estar em *comunhão*"
+          delay={12.6}
+          cps={26}
+          size={64}
+          caret={false}
+          exitAt={13.95}
+        />
+      </div>
+
       {/* 28,4–31,7: visão futura, escatológica */}
       <div style={{ position: "absolute", left: "6%", top: "34%" }}>
         <Typewriter
@@ -725,8 +327,136 @@ const Lateral: React.FC = () => {
         />
       </div>
 
-      <Virtudes3D />
-      <Cabeca />
+      {/* 31,9–37,6: promessa — cearemos com Ele na eternidade */}
+      <div style={{ position: "absolute", left: "6%", top: "28%" }}>
+        <Em a={31.9} b={37.6}>
+          <Rotulo>UMA PROMESSA GLORIOSA</Rotulo>
+        </Em>
+        <div style={{ height: px(20) }} />
+        <Typewriter
+          text="um dia"
+          delay={34.0}
+          cps={20}
+          size={56}
+          caret={false}
+          exitAt={37.6}
+        />
+        <Typewriter
+          text="cearemos com Ele"
+          delay={34.6}
+          cps={22}
+          size={96}
+          font={SERIFA}
+          italic
+          weight={800}
+          caret={false}
+          exitAt={37.6}
+        />
+        <Typewriter
+          text="na *eternidade*."
+          delay={36.1}
+          cps={24}
+          size={96}
+          font={SERIFA}
+          italic
+          weight={800}
+          exitAt={37.6}
+        />
+      </div>
+
+      {/* 37,8–42,8: alegria, comunhão, intimidade */}
+      <div style={{ position: "absolute", left: "6.5%", top: "30%" }}>
+        <Typewriter
+          text="*alegria*,"
+          delay={37.8}
+          cps={20}
+          size={84}
+          font={SERIFA}
+          italic
+          weight={800}
+          caret={false}
+          exitAt={42.8}
+        />
+        <Typewriter
+          text="*comunhão*,"
+          delay={38.55}
+          cps={20}
+          size={84}
+          font={SERIFA}
+          italic
+          weight={800}
+          caret={false}
+          exitAt={42.8}
+        />
+        <Typewriter
+          text="*intimidade*."
+          delay={40.5}
+          cps={20}
+          size={84}
+          font={SERIFA}
+          italic
+          weight={800}
+          exitAt={42.8}
+        />
+      </div>
+
+      {/* 43,1–45,2: Cristo, a cabeça da Igreja */}
+      <div style={{ position: "absolute", left: "6.5%", top: "36%" }}>
+        <Typewriter
+          text="Cristo,"
+          delay={43.15}
+          cps={18}
+          size={56}
+          caret={false}
+          exitAt={45.1}
+        />
+        <Typewriter
+          text="a *cabeça* da Igreja"
+          delay={43.6}
+          cps={24}
+          size={96}
+          font={SERIFA}
+          italic
+          weight={800}
+          exitAt={45.1}
+        />
+      </div>
+
+      {/* 54,4–60,5: Ele sofreu, morreu, para nos dar a vida */}
+      <div style={{ position: "absolute", left: "6.5%", top: "26%" }}>
+        <Typewriter
+          text="Ele *sofreu*,"
+          delay={54.85}
+          cps={16}
+          size={96}
+          font={SERIFA}
+          italic
+          weight={800}
+          caret={false}
+          exitAt={60.5}
+        />
+        <Typewriter
+          text="e *morreu*,"
+          delay={57.25}
+          cps={16}
+          size={96}
+          font={SERIFA}
+          italic
+          weight={800}
+          caret={false}
+          exitAt={60.5}
+        />
+        <Typewriter
+          text="para nos dar a *vida*."
+          delay={58.95}
+          cps={22}
+          size={96}
+          font={SERIFA}
+          italic
+          weight={800}
+          exitAt={60.5}
+        />
+      </div>
 
       {/* 61,4–66,0: como a palavra diz — lembrar do sacrifício */}
       <div style={{ position: "absolute", left: "6.5%", top: "40%" }}>
@@ -738,14 +468,6 @@ const Lateral: React.FC = () => {
           exitAt={66.0}
         />
       </div>
-      <ParticleBurst
-        at={67.6}
-        x={0.22}
-        y={0.45}
-        check={false}
-        count={50}
-        radius={300}
-      />
       <div style={{ position: "absolute", left: "8%", top: "40%" }}>
         <Em a={67.3} b={68.5}>
           <Typewriter
@@ -759,6 +481,39 @@ const Lateral: React.FC = () => {
             caret={false}
           />
         </Em>
+      </div>
+
+      {/* 69,9–72,2: nos reunimos para congratularmos com Ele */}
+      <div style={{ position: "absolute", left: "6.5%", top: "38%" }}>
+        <Typewriter
+          text="nos reunimos para"
+          delay={69.9}
+          cps={26}
+          size={56}
+          caret={false}
+          exitAt={72.2}
+        />
+        <Typewriter
+          text="*congratularmos*"
+          delay={70.7}
+          cps={24}
+          size={80}
+          font={SERIFA}
+          italic
+          weight={800}
+          caret={false}
+          exitAt={72.2}
+        />
+        <Typewriter
+          text="com Ele."
+          delay={71.4}
+          cps={20}
+          size={80}
+          font={SERIFA}
+          italic
+          weight={800}
+          exitAt={72.2}
+        />
       </div>
     </>
   );
@@ -775,13 +530,7 @@ export const Edicao: React.FC<CenaProps> = ({ cena }) => {
     <MotionProvider theme="base">
       <AbsoluteFill style={{ background: "#000" }}>
         {t < FIM_FALA ? <Entrevistas /> : null}
-        {!naTela(t) && t < FIM_FALA ? <Lateral /> : null}
-        <Abertura />
-        <ListaLembrar />
-        <Promessa />
-        <Ordenanca />
-        <SofreuMorreuVida />
-        <Reunidos />
+        {t < FIM_FALA ? <Lateral /> : null}
         <Encerramento fim={fim} />
         {!naTela(t) && t < FIM_FALA ? (
           <WordCaptions

@@ -4,14 +4,8 @@
  */
 export const FIM_FALA = 94.3;
 
-export const TELAS: [number, number][] = [
-  [0, 3.65], // abertura: botão "Santa Ceia" inunda a tela
-  [10.2, 14.1], // lista 3D: lembrar / comunhão
-  [31.8, 37.7], // promessa: cearemos com Ele na eternidade
-  [45.3, 54.1], // não é um evento → ordenança
-  [54.1, 60.5], // sofreu / morreu / vida
-  [68.5, 72.3], // nos reunimos
-];
+/** Sem telas cheias: a pessoa fica sempre na tela (pedido da revisão 3). */
+export const TELAS: [number, number][] = [];
 
 export const naTela = (t: number) => TELAS.some(([a, b]) => t >= a && t < b);
 
