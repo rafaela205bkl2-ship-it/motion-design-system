@@ -2,9 +2,9 @@ import bpy,numpy as np,struct,time,sys
 from alvo import *
 import os
 SEG=int(sys.argv[1]); TAG=sys.argv[2]
-a0,a1=[(-20,132),(80,232),(204,330),(302,450)][SEG]
+a0,a1=[(-20,84),(48,200),(162,286),(248,450),(366,450)][SEG]
 tot=a1-a0
-F=np.stack([alvo(max((i+a0)/FPS, 3.55 if SEG==1 else -9)) for i in range(tot)])
+F=np.stack([alvo((i+a0)/FPS) for i in range(tot)])
 PC=os.getcwd()+f'/alvo{TAG}{SEG}.pc2'
 with open(PC,'wb') as f: f.write(struct.pack('<12siiffi',b'POINTCACHE2\0',1,len(v0),1.,1.,tot)); f.write(F.tobytes())
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
@@ -12,14 +12,14 @@ me=bpy.data.meshes.new('b'); me.from_pydata(F[0].tolist(),[],m['f'].tolist()); o
 # comprimento de repouso = pose heroi
 ob.shape_key_add(name='Basis'); 
 rk=ob.shape_key_add(name='rest'); rk.data.foreach_set('co',v0.astype(np.float32).ravel()); rk.value=0
-top=np.clip((v0[:,2]-.25)/.35,0,1); w=(.10 if SEG else .16)+.75*top**1.5
+top=np.clip((v0[:,2]-.25)/.35,0,1); w=(.13 if SEG==4 else .04)+.80*top**1.4
 vg=ob.vertex_groups.new(name='pin')
 for i,a in enumerate(w): vg.add([i],float(a),'REPLACE')
 mc=ob.modifiers.new('mc','MESH_CACHE'); mc.cache_format='PC2'; mc.filepath=PC; mc.frame_start=1; mc.interpolation='NONE'; mc.forward_axis='POS_Y';mc.up_axis='POS_Z'
 cl=ob.modifiers.new('cl','CLOTH'); s=cl.settings
-s.quality=6; s.mass=.15; s.tension_stiffness=s.compression_stiffness=12; s.shear_stiffness=4; s.bending_stiffness=.25; s.tension_damping=s.compression_damping=4; s.bending_damping=.4; s.air_damping=1.2
-s.vertex_group_mass='pin'; s.pin_stiffness=6 if SEG else 22; s.rest_shape_key=rk
-s.effector_weights.gravity=.12
+s.quality=6; s.mass=.15; s.tension_stiffness=s.compression_stiffness=12; s.shear_stiffness=4; s.bending_stiffness=.12; s.tension_damping=s.compression_damping=4; s.bending_damping=.4; s.air_damping=.8
+s.vertex_group_mass='pin'; s.pin_stiffness=6; s.rest_shape_key=rk
+s.effector_weights.gravity=.16
 c=cl.collision_settings; c.use_self_collision=True; c.self_distance_min=.005; c.self_friction=0; c.collision_quality=3; c.use_collision=False
 sc.frame_start=1; sc.frame_end=tot; cl.point_cache.frame_start=1; cl.point_cache.frame_end=tot
 out=np.zeros((tot,len(v0),3),np.float32); T=time.time(); b=np.zeros(len(v0)*3,np.float32)

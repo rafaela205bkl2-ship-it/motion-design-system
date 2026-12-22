@@ -2,6 +2,7 @@
 import cam as CM
 import bpy,numpy as np,sys,math,os,time
 from mathutils import Vector
+ABRE=bool(os.environ.get('ABRE'))
 sim,mesh,od,RW,spp=sys.argv[1:4]+[int(sys.argv[4]),int(sys.argv[5])]
 fr=[]
 for a in sys.argv[6:]:
@@ -76,6 +77,7 @@ bwm=g.M('MULTIPLY',g.M('MULTIPLY',bw.outputs[0],met),.0035)
 h=g.M('ADD',g.M('ADD',g.M('ADD',g.M('MULTIPLY',hA,g.M('SUBTRACT',1.,new)),hB),bwm),g.M('MULTIPLY',edge,.004))
 bp=g.a('Bump'); bp.inputs['Distance'].default_value=1.; bp.inputs['Strength'].default_value=.8; g.l.new(h,bp.inputs['Height']); g.l.new(bp.outputs[0],P.inputs['Normal'])
 me.materials.append(M); P_T=P
+if ABRE: P.inputs['Emission Color'].default_value=(1,.62,.20,1); g.l.new(g.M('MULTIPLY',gold,.16),P.inputs['Emission Strength'])
 # parede de reboco
 def plane(n,w,h,loc,rz,mt):
     p=bpy.data.meshes.new(n); p.from_pydata([(-w/2,0,-h/2),(w/2,0,-h/2),(w/2,0,h/2),(-w/2,0,h/2)],[],[(0,1,2,3)]); o=bpy.data.objects.new(n,p); o.location=loc; o.rotation_euler=(0,0,rz); sc.collection.objects.link(o); p.materials.append(mt); return o
@@ -95,25 +97,44 @@ def area(loc,tgt,size,E,c):
     l=bpy.data.lights.new('l','AREA'); l.size=size; l.energy=E; l.color=c; o=bpy.data.objects.new('l',l); o.location=loc; o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(o); return o
 FR=[area((2.6,-2.6,2.2),(0,0,0),.7,165,(1,.92,.82)),area((-2.8,-2.6,.6),(0,0,0),2.2,40,(.92,1,.96))]
 RI=[area((-1.7,.75,1.3),(0,0,.1),.8,34,(1,.74,.45)),area((1.7,.8,.6),(0,0,.1),.8,26,(.70,1,.88))]
-HA=[area((0,.35,-.15),(0,1.15,-.05),.5,40,(.72,1,.86)),area((0,.3,1.9),(0,1.15,1.1),.6,12,(1,.86,.62))]
+HA=[area((0,.72,-1.45),(0,1.15,-.1),.7,46,(.72,1,.86)),area((0,.3,1.9),(0,1.15,1.1),.6,12,(1,.86,.62))]
 for o in FR+RI+HA: o.visible_camera=False
 E0={o.name:o.data.energy for o in FR+RI+HA}
 wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; wd.node_tree.nodes['Background'].inputs[0].default_value=(.95,.95,.92,1); wd.node_tree.nodes['Background'].inputs[1].default_value=.32
 # cameras: aberto / close (corte seco) / aberto
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); sc.collection.objects.link(co); sc.camera=co; cam.sensor_fit='VERTICAL'; cam.sensor_height=36
+if ABRE:   # cena de abertura: manequim, luz de teto e fundo transparente (a fumaca entra em pos.py)
+    bpy.data.objects['parede'].hide_render=True; sc.render.film_transparent=True
+    for o in FR+RI+HA: o.hide_render=True
+    def lathe(n,prof,cor,rough,metal,dy=.03):
+        vs,fs=[],[]; k=64
+        for z,rx,ry in prof:
+            for i in range(k): a=2*math.pi*i/k; vs.append((rx*math.cos(a),dy+ry*math.sin(a),z))
+        for j in range(len(prof)-1):
+            for i in range(k): fs.append((j*k+i,j*k+(i+1)%k,(j+1)*k+(i+1)%k,(j+1)*k+i))
+        fs.append(tuple(range(k))[::-1]); fs.append(tuple((len(prof)-1)*k+i for i in range(k)))
+        q=bpy.data.meshes.new(n); q.from_pydata(vs,[],fs); q.shade_smooth(); o=bpy.data.objects.new(n,q); sc.collection.objects.link(o)
+        mm=bpy.data.materials.new(n); mm.use_nodes=True; b=mm.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(*cor,1); b.inputs['Roughness'].default_value=rough; b.inputs['Metallic'].default_value=metal; q.materials.append(mm); o.modifiers.new('e','EDGE_SPLIT').split_angle=.7
+    lin=(.62,.45,.35)
+    lathe('pescoco',[(.60,.125,.085),(.66,.118,.085),(.69,.104,.080),(.73,.092,.074),(.80,.085,.070)],lin,.9,0)
+    lathe('tampa',[(.800,.086,.071),(.803,.088,.073),(.831,.088,.073),(.835,.085,.070)],(.62,.50,.38),.28,.9)
+    lathe('quadril',[(-.535,.255,.05),(-.525,.268,.055),(-.46,.278,.055),(-.38,.272,.05),(-.25,.24,.04)],lin,.9,0)
+    lathe('haste',[(-.82,.0195,.0195),(-.50,.0195,.0195)],(.62,.42,.22),.3,.9); lathe('madeira',[(-1.4,.034,.034),(-.815,.034,.034),(-.81,.030,.030)],(.10,.05,.025),.5,0)
+    AB=[area((0,.55,2.6),(0,.02,.5),.35,150,(1,.80,.55)),area((-1.5,1.3,.7),(0,0,.1),1.4,34,(1,.76,.50)),area((1.5,1.3,.7),(0,0,.1),1.4,34,(1,.76,.50)),area((.5,-3.2,1.6),(0,0,.1),2.0,7.5,(.80,1,.86))]
+    for o in AB: o.visible_camera=False
 def camera(f):
-    t=f/30; loc,tgt,cam.lens,close=CM.camera(f)
+    t=f/30; loc,tgt,cam.lens,close=(CM.cam_abre if ABRE else CM.camera)(f)
     co.location=loc; co.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
     cam.dof.use_dof=close; cam.dof.focus_distance=3.3; cam.dof.aperture_fstop=1.1
-    T.outputs[0].default_value=CM.troca(t) if t>8.0 else -1.
+    T.outputs[0].default_value=2.
     k=CM.revela(t); SIL.outputs[0].default_value=.05+.95*k; P_T.inputs['Sheen Weight'].default_value=.12*k; P_T.inputs['Specular IOR Level'].default_value=.3*k+.02
     for o in FR: o.data.energy=E0[o.name]*k
     for o in RI: o.data.energy=E0[o.name]*(.12+.88*k)
     for o in HA: o.data.energy=E0[o.name]*(1-.62*k)
-    wd.node_tree.nodes['Background'].inputs[1].default_value=.015+.27*k
+    wd.node_tree.nodes['Background'].inputs[1].default_value=.035 if ABRE else .015+.27*k
 r=sc.render; r.engine='CYCLES'; r.resolution_x=RW; r.resolution_y=RW*16//9; r.resolution_percentage=100; r.use_persistent_data=True
 cy=sc.cycles; cy.samples=spp; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.08; cy.adaptive_min_samples=4; cy.denoising_prefilter='FAST'; cy.denoising_quality='BALANCED'; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.max_bounces=2; cy.diffuse_bounces=1; cy.glossy_bounces=1; cy.caustics_reflective=cy.caustics_refractive=False
-sc.view_settings.view_transform='Standard'; r.image_settings.file_format='PNG'; r.image_settings.compression=20
+sc.view_settings.view_transform='Standard'; r.image_settings.file_format='PNG'; r.image_settings.compression=20; r.image_settings.color_mode='RGBA' if ABRE else 'RGB'
 if os.environ.get('THR'): r.threads_mode='FIXED'; r.threads=int(os.environ['THR'])
 def pos(f): 
     f=float(f); i=int(math.floor(f)); w=f-i; a=S[max(0,min(449,i))]; return a if w==0 else a*(1-w)+S[min(449,i+1)]*w
