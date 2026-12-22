@@ -1,0 +1,18 @@
+{
+  "titulo": "Andrade Imports Fim de Ano",
+  "slug": "andrade-imports-fim-de-ano",
+  "fps": 30,
+  "estilo": "vibrante",
+  "trilha": null,
+  "cenas": [
+    {
+      "id": "cena-1",
+      "nome": "Oferta com giro 360",
+      "duracao": 12,
+      "rotulo": "Rio de Janeiro",
+      "texto": "Promoção de *fim de ano*",
+      "apoio": "Camisa Chelsea 26/27 por R$ 149,00",
+      "visual": "0–2,8 s a arte se monta com luz e letras; na virada da música a camisa pousa; 3,2–9 s giro 360 lento com textos parados; 9–12 s arte final parada"
+    }
+  ]
+}

@@ -219,6 +219,15 @@ Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `
 </AbsoluteFill>
 ```
 
+### 3D e efeitos de luz
+
+- **`Garment3D`**: camisa em 3D a partir de uma foto frontal. Recebe `shape` (bordas e volumes medidos na arte) e cinco `textures`. De frente é igual à foto; ao girar, usa a versão neutra iluminada em tempo real. Exemplo completo em `src/producoes/andrade-imports-fim-de-ano/`.
+- **`turntableAngle(p)`**: ângulo de um giro 360 que demora de frente e de costas.
+- **`SliceReveal`**: título em imagem revelado letra a letra (`cuts` marca os cortes).
+- **`LightSweep`**, **`LightBeam`**, **`Embers`**: cortina de luz na virada, feixe entre dois pontos e fagulhas determinísticas.
+
+`Garment3D` precisa de WebGL: em máquina sem GPU, renderize com `--gl=swangle`.
+
 ## Demonstração e trilha
 
 - **Linha do tempo única:** `src/demo/timeline.json` define cenas, transições e marcações. As cenas leem os tempos por `cue('energia', 'capsule')`, e `scripts/gerar-trilha.py` lê o mesmo arquivo para posicionar os efeitos sonoros.
@@ -260,7 +269,7 @@ python3 scripts/gerar-trilha.py
   - a biblioteca e o animatic de produção funcionam em 9:16, 16:9 e 1:1;
   - a **demonstração** só tem acabamento em 9:16. Em 16:9 e 1:1 ela é prévia, e na cena "Energia" a cápsula cobre o título, porque o espaço entre os dois é uma fração da altura;
   - a tabela completa está no PRODUCTION_WORKFLOW §8.
-- **Componentes candidatos** (observados nas referências, ainda não implementados): contador odômetro, campo digitado com cursor, barras em onda, lista com item ativo, anéis concêntricos do contorno, partículas, wipe em pinceladas e transformação de formas.
+- **Componentes candidatos** (observados nas referências, ainda não implementados): contador odômetro, campo digitado com cursor, barras em onda, lista com item ativo, anéis concêntricos do contorno, wipe em pinceladas e transformação de formas.
 - **Trilha:** `scripts/gerar-trilha.py` é específico da demonstração; ainda não há gerador de trilha para produções.
 - **Tempo de render:** ~330 s para 20 s de vídeo neste ambiente (4 CPUs, sem GPU), por causa dos filtros de desfoque e da granulação. Use `--concurrency` adequado à máquina e, se precisar, `grain={0}`.
 - **Edição no Studio:** os componentes são React tipado, com props editáveis no código. Ainda não estão registrados como `Interactive` para edição visual no Studio.

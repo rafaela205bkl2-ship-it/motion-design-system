@@ -373,6 +373,88 @@ export const catalog: CatalogEntry[] = [
     description: "Ciclo de cores dentro da cena por expansões radiais.",
     props: ["steps[{color, at}]", "origin", "duration", "easing", "softness"],
   },
+  // ------------------------------------------------------------ 3D e luz
+  {
+    name: "Garment3D",
+    kind: "componente",
+    file: "src/motion/object/Garment3D.tsx",
+    description:
+      "Camisa em 3D a partir de foto frontal: tronco e mangas com volume, giro 360, contraluz. De frente é idêntica à foto.",
+    props: [
+      "shape",
+      "textures{front, frontNeutral, back, backNeutral, inside}",
+      "angle",
+      "tilt",
+      "scale",
+      "offset",
+      "exposure",
+      "rim",
+      "rimColor",
+      "quality",
+    ],
+    example:
+      "<Garment3D shape={malha} textures={tex} angle={turntableAngle(p)} />",
+  },
+  {
+    name: "turntableAngle",
+    kind: "utilitário",
+    file: "src/motion/object/Garment3D.tsx",
+    description:
+      "Ângulo de um giro 360 que demora de frente e de costas e passa rápido pelas laterais.",
+    props: ["progress", "linger"],
+  },
+  {
+    name: "SliceReveal",
+    kind: "componente",
+    file: "src/motion/object/SliceReveal.tsx",
+    description:
+      "Título em imagem revelado em fatias (letras) que sobem de uma máscara.",
+    props: [
+      "src",
+      "width",
+      "height",
+      "cuts",
+      "delay",
+      "stagger",
+      "from",
+      "order",
+      "blur",
+    ],
+    example:
+      '<SliceReveal src={staticFile("titulo.png")} width={740} height={116} cuts={[0, 0.5, 1]} />',
+  },
+  {
+    name: "LightSweep",
+    kind: "camada",
+    file: "src/motion/effects/LightSweep.tsx",
+    description:
+      "Cortina de luz que cruza a tela com clarão no pico; use na virada da música.",
+    props: ["at", "attack", "release", "color", "angle", "strength"],
+    example: '<LightSweep at={2.8} color="#F2E53A" />',
+  },
+  {
+    name: "LightBeam",
+    kind: "camada",
+    file: "src/motion/effects/LightBeam.tsx",
+    description: "Feixe de luz que percorre uma linha entre dois pontos.",
+    props: [
+      "from",
+      "to",
+      "at",
+      "duration",
+      "color",
+      "thickness",
+      "trail",
+      "opacity",
+    ],
+  },
+  {
+    name: "Embers",
+    kind: "camada",
+    file: "src/motion/effects/Embers.tsx",
+    description: "Fagulhas subindo devagar, determinísticas (por semente).",
+    props: ["count", "color", "seed", "size", "speed", "opacity"],
+  },
   // ------------------------------------------------------------ layout
   {
     name: "useLayout",

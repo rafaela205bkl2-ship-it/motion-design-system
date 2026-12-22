@@ -53,6 +53,23 @@ export type {
   EnterFrom,
 } from "./object/ObjectEnter";
 
+export { SliceReveal } from "./object/SliceReveal";
+export type { SliceRevealProps } from "./object/SliceReveal";
+export { Garment3D, turntableAngle } from "./object/Garment3D";
+export type {
+  Garment3DProps,
+  GarmentShape,
+  GarmentTextures,
+} from "./object/Garment3D";
+
+// Efeitos de luz
+export { LightSweep } from "./effects/LightSweep";
+export type { LightSweepProps } from "./effects/LightSweep";
+export { LightBeam } from "./effects/LightBeam";
+export type { LightBeamProps } from "./effects/LightBeam";
+export { Embers } from "./effects/Embers";
+export type { EmbersProps } from "./effects/Embers";
+
 // Transições
 export { radialReveal } from "./transitions/radialReveal";
 export type { RadialRevealProps } from "./transitions/radialReveal";
