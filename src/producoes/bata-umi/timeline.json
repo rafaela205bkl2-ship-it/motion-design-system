@@ -1,0 +1,16 @@
+{
+  "titulo": "Bata UMI",
+  "slug": "bata-umi",
+  "fps": 30,
+  "estilo": "calmo",
+  "trilha": "audio/trilha.mp3",
+  "cenas": [
+    {
+      "id": "cena-1",
+      "nome": "Bata em movimento",
+      "duracao": 15,
+      "video": "videos/bata-3d.mp4",
+      "visual": "bata sobe amassada, abre, gira, troca de tecido em close e termina na pose da foto"
+    }
+  ]
+}
