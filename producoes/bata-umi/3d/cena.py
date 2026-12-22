@@ -1,4 +1,5 @@
 # uso: cena.py SIM MESH OUTDIR W SPP frames...
+import cam as CM
 import bpy,numpy as np,sys,math,os,time
 from mathutils import Vector
 sim,mesh,od,RW,spp=sys.argv[1:4]+[int(sys.argv[4]),int(sys.argv[5])]
@@ -60,9 +61,8 @@ edge=g.M('MULTIPLY',edge,g.M('MULTIPLY',g.M('GREATER_THAN',T.outputs[0],.01),g.M
 edge=g.M('MULTIPLY',edge,g.M('SUBTRACT',1.,Vm))
 # tecido A: preto da propria bata, canelado
 bw=g.a('RGBToBW'); g.l.new(col,bw.inputs[0])
-lum=g.M('MULTIPLY_ADD',bw.outputs[0],.03,.006); dk=g.a('CombineColor'); [g.l.new(lum,dk.inputs[i]) for i in range(3)]
-bodyA=g.mix(1.,dk.outputs[0],(1.0,1.0,1.08,1),'MULTIPLY')
-oldc=g.mix(Vm,bodyA,col); c=g.mix(new,oldc,col); c=g.mix(g.M('MULTIPLY',edge,.35),c,(.62,.70,.60,1)); g.l.new(c,P.inputs['Base Color'])
+bodyA=g.mix(1.,bw.outputs[0],(1.18,.80,.44,1),'MULTIPLY')
+oldc=g.mix(Vm,bodyA,col); c=g.mix(new,oldc,col); c=g.mix(g.M('MULTIPLY',edge,.35),c,(.80,.78,.60,1)); SIL=g.a('Value'); SIL.outputs[0].default_value=1.; scc=g.a('CombineColor'); [g.l.new(SIL.outputs[0],scc.inputs[i]) for i in range(3)]; c=g.mix(1.,c,scc.outputs[0],'MULTIPLY'); g.l.new(c,P.inputs['Base Color'])
 met=g.M('ADD',g.M('MULTIPLY',trim,.55),g.M('MULTIPLY',gold,.6),clamp=True); g.l.new(met,P.inputs['Metallic'])
 g.l.new(g.M('MULTIPLY_ADD',met,-.62,.82),P.inputs['Roughness'])
 P.inputs['Sheen Weight'].default_value=.12; P.inputs['Sheen Roughness'].default_value=.45; P.inputs['Specular IOR Level'].default_value=.3
@@ -75,35 +75,42 @@ hA=g.M('MULTIPLY',g.M('MULTIPLY',rib,.0008),body); hB=g.M('MULTIPLY',weave,.0002
 bwm=g.M('MULTIPLY',g.M('MULTIPLY',bw.outputs[0],met),.0035)
 h=g.M('ADD',g.M('ADD',g.M('ADD',g.M('MULTIPLY',hA,g.M('SUBTRACT',1.,new)),hB),bwm),g.M('MULTIPLY',edge,.004))
 bp=g.a('Bump'); bp.inputs['Distance'].default_value=1.; bp.inputs['Strength'].default_value=.8; g.l.new(h,bp.inputs['Height']); g.l.new(bp.outputs[0],P.inputs['Normal'])
-me.materials.append(M)
+me.materials.append(M); P_T=P
 # parede de reboco
 def plane(n,w,h,loc,rz,mt):
     p=bpy.data.meshes.new(n); p.from_pydata([(-w/2,0,-h/2),(w/2,0,-h/2),(w/2,0,h/2),(-w/2,0,h/2)],[],[(0,1,2,3)]); o=bpy.data.objects.new(n,p); o.location=loc; o.rotation_euler=(0,0,rz); sc.collection.objects.link(o); p.materials.append(mt); return o
-WM,q=mat('parede'); P=q.n['Principled BSDF']; g_=g; g=q; I=img('parede.png'); g=g_
-TEAL=q.a('Value'); TEAL.outputs[0].default_value=0.
-tc=q.a('TexCoord').outputs['Object']; sx=q.a('SeparateXYZ'); q.l.new(tc,sx.inputs[0])
-cu=q.a('CombineXYZ'); q.l.new(q.M('MULTIPLY_ADD',sx.outputs[0],1/6,.5),cu.inputs[0]); q.l.new(q.M('MULTIPLY_ADD',sx.outputs[2],1/6,.5),cu.inputs[1]); q.l.new(cu.outputs[0],I.inputs[0])
-xx=sx.outputs[0]; s_=q.a('MapRange',interpolation_type='SMOOTHSTEP'); q.l.new(xx,s_.inputs[0]); s_.inputs[1].default_value=.24; s_.inputs[2].default_value=.40
-tea=q.mix(1.,I.outputs[0],(.62,1.32,1.72,1),'MULTIPLY')
-q.l.new(q.mix(q.M('MULTIPLY',s_.outputs[0],TEAL.outputs[0]),I.outputs[0],tea),P.inputs['Base Color']); P.inputs['Roughness'].default_value=.9; P.inputs['Specular IOR Level'].default_value=.1
+WM,q=mat('parede'); P=q.n['Principled BSDF']; g_=g; g=q; I=img('parede.png'); LG=img('logo.png',True); g=g_
+tc=q.a('TexCoord').outputs['Object']; sx=q.a('SeparateXYZ'); q.l.new(tc,sx.inputs[0]); X_,Z_=sx.outputs[0],sx.outputs[2]
+cu=q.a('CombineXYZ'); q.l.new(q.M('MULTIPLY_ADD',X_,1/6,.5),cu.inputs[0]); q.l.new(q.M('MULTIPLY_ADD',Z_,1/6,.5),cu.inputs[1]); q.l.new(cu.outputs[0],I.inputs[0])
+LW=1.12; LH=LW*1155/1610; LZ=1.185; cx=(1610/2-790)/1610*LW   # logo em relevo atras da bata
+cl=q.a('CombineXYZ'); q.l.new(q.M('MULTIPLY_ADD',X_,1/LW,.5-cx/LW),cl.inputs[0]); q.l.new(q.M('MULTIPLY_ADD',Z_,1/LH,.5-LZ/LH),cl.inputs[1]); q.l.new(cl.outputs[0],LG.inputs[0]); LG.extension='CLIP'
+bb=q.a('RGBToBW'); q.l.new(LG.outputs[0],bb.inputs[0]); lg=bb.outputs[0]
+base=q.mix(1.,I.outputs[0],(.040,.185,.170,1),'MULTIPLY'); q.l.new(q.mix(lg,base,(.86,.56,.20,1)),P.inputs['Base Color'])
+q.l.new(q.M('MULTIPLY',lg,.65),P.inputs['Metallic']); q.l.new(q.M('MULTIPLY_ADD',lg,-.40,.80),P.inputs['Roughness'])
+P.inputs['Emission Color'].default_value=(1,.62,.22,1); q.l.new(q.M('MULTIPLY',lg,.16),P.inputs['Emission Strength'])
+bu=q.a('Bump'); bu.inputs['Distance'].default_value=.02; bu.inputs['Strength'].default_value=.9; q.l.new(lg,bu.inputs['Height']); q.l.new(bu.outputs[0],P.inputs['Normal'])
 plane('parede',9,8,(0,1.15,0),0,WM)
 # luz
 def area(loc,tgt,size,E,c):
     l=bpy.data.lights.new('l','AREA'); l.size=size; l.energy=E; l.color=c; o=bpy.data.objects.new('l',l); o.location=loc; o.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(o); return o
-area((2.6,-2.6,2.2),(0,0,0),.7,150,(1,.90,.78)); area((-2.8,-2.6,.6),(0,0,0),2.2,38,(1,.985,.93)); area((-1.7,.75,1.3),(0,0,.1),.8,26,(1,.72,.52)); area((1.7,.8,.6),(0,0,.1),.8,16,(1,.8,.62))
+FR=[area((2.6,-2.6,2.2),(0,0,0),.7,165,(1,.92,.82)),area((-2.8,-2.6,.6),(0,0,0),2.2,40,(.92,1,.96))]
+RI=[area((-1.7,.75,1.3),(0,0,.1),.8,34,(1,.74,.45)),area((1.7,.8,.6),(0,0,.1),.8,26,(.70,1,.88))]
+HA=[area((0,.35,-.15),(0,1.15,-.05),.5,40,(.72,1,.86)),area((0,.3,1.9),(0,1.15,1.1),.6,12,(1,.86,.62))]
+for o in FR+RI+HA: o.visible_camera=False
+E0={o.name:o.data.energy for o in FR+RI+HA}
 wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; wd.node_tree.nodes['Background'].inputs[0].default_value=(.95,.95,.92,1); wd.node_tree.nodes['Background'].inputs[1].default_value=.32
 # cameras: aberto / close (corte seco) / aberto
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); sc.collection.objects.link(co); sc.camera=co; cam.sensor_fit='VERTICAL'; cam.sensor_height=36
-CUT1,CUT2=int(9.6*30),int(12.0*30)
-thr=K((8.0,-.15),(8.3,.06),(9.55,.46),(10.6,.65),(11.2,.82),(11.55,1.12),(11.8,1.3))
 def camera(f):
-    t=f/30
-    if CUT1<=f<CUT2:
-        u=(t-9.6)/2.4; loc=(-.62+.10*u,-3.35,.22+.05*u); tgt=(-.02+.02*u,0,.24+.03*u); cam.lens=100+5*u; TEAL.outputs[0].default_value=1.
-    else:
-        z=K((0,0),(4,0),(9.6,.10),(12,.02),(15,.14))(t); loc=(0,-5.6+z,.02); tgt=(0,0,-.03); cam.lens=102; TEAL.outputs[0].default_value=0.
+    t=f/30; loc,tgt,cam.lens,close=CM.camera(f)
     co.location=loc; co.rotation_euler=(Vector(tgt)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
-    T.outputs[0].default_value=thr(t) if t>8.0 else -1.
+    cam.dof.use_dof=close; cam.dof.focus_distance=3.3; cam.dof.aperture_fstop=1.1
+    T.outputs[0].default_value=CM.troca(t) if t>8.0 else -1.
+    k=CM.revela(t); SIL.outputs[0].default_value=.05+.95*k; P_T.inputs['Sheen Weight'].default_value=.12*k; P_T.inputs['Specular IOR Level'].default_value=.3*k+.02
+    for o in FR: o.data.energy=E0[o.name]*k
+    for o in RI: o.data.energy=E0[o.name]*(.12+.88*k)
+    for o in HA: o.data.energy=E0[o.name]*(1-.62*k)
+    wd.node_tree.nodes['Background'].inputs[1].default_value=.015+.27*k
 r=sc.render; r.engine='CYCLES'; r.resolution_x=RW; r.resolution_y=RW*16//9; r.resolution_percentage=100; r.use_persistent_data=True
 cy=sc.cycles; cy.samples=spp; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.08; cy.adaptive_min_samples=4; cy.denoising_prefilter='FAST'; cy.denoising_quality='BALANCED'; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.max_bounces=2; cy.diffuse_bounces=1; cy.glossy_bounces=1; cy.caustics_reflective=cy.caustics_refractive=False
 sc.view_settings.view_transform='Standard'; r.image_settings.file_format='PNG'; r.image_settings.compression=20
@@ -113,5 +120,5 @@ def pos(f):
 for f in fr:
     p=f'{od}/{f:04d}.png'
     if os.path.exists(p): continue
-    T0=time.time(); me.vertices.foreach_set('co',np.asarray(S[f],np.float32).ravel()); me.update(); sc.frame_set(f+1); camera(f)
+    T0=time.time(); me.vertices.foreach_set('co',np.asarray(pos(CM.fonte(f/30)*30),np.float32).ravel()); me.update(); sc.frame_set(f+1); camera(f)
     r.filepath=os.path.abspath(p); bpy.ops.render.render(write_still=True); print('Q',f,round(time.time()-T0,1),flush=True)
