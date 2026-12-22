@@ -68,7 +68,7 @@ def cenario(f):
     luz=.45+.55*halo; im=im*(1-a1)+bgr(.66,.76,.62)*luz*a1; return im*(1-a2)+bgr(.74,.80,.68)*(.62+.38*halo)*a2
 for f in fr:
     t=f/30; im=abertura(f) if f<CORTE else cenario(f)
-    c=float(ss(2.72,3.24,t)*(1-ss(3.30,4.35,t)))
+    c=float(ss(2.35,3.26,t)*(1-ss(3.30,4.35,t)))
     if c>0:   # sopro que cobre o quadro e troca de cenário
         mx,my=cheio(lp[(f-60)%P_]); z=.95/(1+1.5*max(t-2.6,0)); s=.5*dens(mx,my,z,560,560)+.7*dens(mx,my,z*.6,1500,520)*(.6+.8*np.exp(-(u/.5)**2-((v-.55)/.4)**2))
         lo=1.0-1.65*c; al=ss(lo,lo+.6,s)[...,None]; k=float(ss(3.1,3.9,t)); cor=bgr(.95,.78,.56)*(1-k)+bgr(.72,.82,.66)*k
