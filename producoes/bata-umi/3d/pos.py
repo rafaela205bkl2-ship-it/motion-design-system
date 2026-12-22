@@ -45,5 +45,4 @@ for f in fr:
     b=np.clip(im-.62,0,1); g=cv2.resize(cv2.GaussianBlur(cv2.resize(b,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),11),(W,H)); im=1-(1-np.clip(im,0,1))*(1-np.clip(g*.55,0,1))
     im=im*vin; im=im+.10*im*(1-im)*(2*im-1)*4*.6      # contraste
     im+=np.random.default_rng(f).standard_normal((H,W,1)).astype(np.float32)*.011
-    im*=ss(0,.35,t) if t<.35 else 1
     cv2.imwrite(f'{sai}/{f:04d}.jpg',(np.clip(im,0,1)*255+.5).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,96])
