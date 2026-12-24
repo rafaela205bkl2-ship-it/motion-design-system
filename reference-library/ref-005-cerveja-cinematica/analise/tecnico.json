@@ -1,0 +1,23 @@
+{
+  "arquivo": "refC.mp4",
+  "conteiner": "mov,mp4,m4a,3gp,3g2,mj2",
+  "duracao_s": 16.048,
+  "tamanho_bytes": 30296714,
+  "video": {
+    "codec": "hevc",
+    "perfil": "Main",
+    "largura": 1640,
+    "altura": 2360,
+    "fps": 59.446,
+    "pix_fmt": "yuvj420p",
+    "bitrate": "14953218"
+  },
+  "audio": {
+    "codec": "aac",
+    "perfil": "LC",
+    "taxa": "44100",
+    "canais": 2,
+    "bitrate": "124602"
+  },
+  "decodificacao_ok": true
+}

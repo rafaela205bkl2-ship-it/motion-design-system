@@ -44,6 +44,10 @@ export type {
 } from "./text/TextReveal";
 export { TextSwap } from "./text/TextSwap";
 export type { TextSwapProps, TextSwapItem } from "./text/TextSwap";
+export { PosterType } from "./text/PosterType";
+export type { PosterTypeProps, PosterLine } from "./text/PosterType";
+export { RollingNumber } from "./text/RollingNumber";
+export type { RollingNumberProps } from "./text/RollingNumber";
 
 // Objetos
 export { ObjectEnter } from "./object/ObjectEnter";
@@ -58,6 +62,8 @@ export { radialReveal } from "./transitions/radialReveal";
 export type { RadialRevealProps } from "./transitions/radialReveal";
 export { blurDissolve } from "./transitions/blurDissolve";
 export type { BlurDissolveProps } from "./transitions/blurDissolve";
+export { zoomBlur } from "./transitions/zoomBlur";
+export type { ZoomBlurProps } from "./transitions/zoomBlur";
 export { motionTiming, transitionFrames } from "./transitions/timing";
 
 // Camadas
@@ -73,3 +79,13 @@ export type { ColorBloomProps, BloomStep } from "./layers/ColorBloom";
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";
 export type { FormatName, PerFormat } from "../lib/layout";
+
+// WebGL e efeitos de bebida
+export { ShaderCanvas, hexToVec3 } from "./gl/ShaderCanvas";
+export type { ShaderCanvasProps, ShaderUniforms } from "./gl/ShaderCanvas";
+export { SparklingLiquid } from "./layers/SparklingLiquid";
+export type { SparklingLiquidProps } from "./layers/SparklingLiquid";
+export { Condensation } from "./layers/Condensation";
+export type { CondensationProps } from "./layers/Condensation";
+export { Splash } from "./layers/Splash";
+export type { SplashProps } from "./layers/Splash";

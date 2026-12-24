@@ -373,6 +373,110 @@ export const catalog: CatalogEntry[] = [
     description: "Ciclo de cores dentro da cena por expansões radiais.",
     props: ["steps[{color, at}]", "origin", "duration", "easing", "softness"],
   },
+  {
+    name: "PosterType",
+    kind: "componente",
+    file: "src/motion/text/PosterType.tsx",
+    description:
+      "Título de pôster em bloco, com extrusão dura; entra por máscara (letra a letra), chicote direcional ou batida (ref-003, ref-005).",
+    props: [
+      "lines[{text, size, color, at}]",
+      "enter",
+      "delay",
+      "duration",
+      "stagger",
+      "whipFrom",
+      "extrude",
+      "extrudeColor",
+      "align",
+      "exitAt",
+    ],
+    example: `<PosterType enter="slam" extrude={14} lines={[{ text: "OI.", size: 400 }]} />`,
+  },
+  {
+    name: "RollingNumber",
+    kind: "componente",
+    file: "src/motion/text/RollingNumber.tsx",
+    description:
+      "Número em rolos (hodômetro) que trava da esquerda para a direita (ref-001, ref-004).",
+    props: ["value", "delay", "duration", "stagger", "turns", "size", "color"],
+    example: `<RollingNumber value="(75) 0000-0000" delay={0.5} />`,
+  },
+  {
+    name: "zoomBlur",
+    kind: "transição",
+    file: "src/motion/transitions/zoomBlur.tsx",
+    description:
+      "Mergulho com desfoque radial: sai acelerando para um ponto, entra ampliada e recua (ref-005).",
+    props: ["origin", "exitScale", "enterScale", "streak", "samples"],
+  },
+  {
+    name: "SparklingLiquid",
+    kind: "camada",
+    file: "src/motion/layers/SparklingLiquid.tsx",
+    description:
+      "Líquido com gás e colarinho de espuma em WebGL; animar level enche a tela.",
+    props: [
+      "level",
+      "foam",
+      "deep",
+      "mid",
+      "light",
+      "bubbles",
+      "turbulence",
+      "speed",
+      "resolution",
+    ],
+  },
+  {
+    name: "Condensation",
+    kind: "camada",
+    file: "src/motion/layers/Condensation.tsx",
+    description:
+      "Imagem vista por vidro suado: gotas que refratam, névoa e escorridos; amount 1→0 limpa o vidro (ref-005).",
+    props: [
+      "src",
+      "amount",
+      "zoom",
+      "focus",
+      "dropScale",
+      "refraction",
+      "speed",
+      "resolution",
+    ],
+  },
+  {
+    name: "Splash",
+    kind: "camada",
+    file: "src/motion/layers/Splash.tsx",
+    description:
+      "Respingo com balística e gotas de espuma, determinístico por semente.",
+    props: [
+      "at",
+      "origin",
+      "count",
+      "power",
+      "gravity",
+      "spread",
+      "size",
+      "foam",
+      "seed",
+    ],
+  },
+  {
+    name: "ShaderCanvas",
+    kind: "camada",
+    file: "src/motion/gl/ShaderCanvas.tsx",
+    description:
+      "Base para shaders WebGL no quadro atual, com contexto compartilhado e textura opcional.",
+    props: ["fragment", "uniforms", "src", "resolution"],
+  },
+  {
+    name: "hexToVec3",
+    kind: "utilitário",
+    file: "src/motion/gl/ShaderCanvas.tsx",
+    description: 'Converte "#RRGGBB" em [r, g, b] de 0 a 1, para uniforms.',
+  },
   // ------------------------------------------------------------ layout
   {
     name: "useLayout",

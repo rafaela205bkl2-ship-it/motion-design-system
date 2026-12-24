@@ -1,0 +1,57 @@
+{
+  "titulo": "JJ Distribuidora Story",
+  "slug": "jj-distribuidora-story",
+  "fps": 30,
+  "estilo": "vibrante",
+  "trilha": null,
+  "cenas": [
+    {
+      "id": "cena-1",
+      "nome": "Tem depósito",
+      "duracao": 1.9333,
+      "transicao": "radial-suave",
+      "texto": "Tem depósito.",
+      "visual": "papel creme, tipografia repetida e sem graça; âmbar recolhe e vira o ponto final; o ponto explode"
+    },
+    {
+      "id": "cena-2",
+      "nome": "E tem a JJ",
+      "duracao": 1.9667,
+      "transicao": "radial-rapido",
+      "texto": "E tem a *JJ*.",
+      "visual": "mergulho na cerveja (WebGL), bolhas, JJ no letreiro da logo"
+    },
+    {
+      "id": "cena-3",
+      "nome": "Brinde",
+      "duracao": 1.9333,
+      "transicao": "radial-rapido",
+      "texto": "Não é só bebida.",
+      "visual": "\"Joga a mão em cima\": copos se chocam na batida, respingo"
+    },
+    {
+      "id": "cena-4",
+      "nome": "Padrão JJ",
+      "duracao": 3.1333,
+      "transicao": "radial-rapido",
+      "texto": "É padrão JJ.",
+      "visual": "\"Sente a paz\": recuo de câmera na tábua, vista por vidro suado que limpa"
+    },
+    {
+      "id": "cena-5",
+      "nome": "Rolê",
+      "duracao": 1.9,
+      "transicao": "radial-suave",
+      "texto": "Rolê bom começa aqui.",
+      "visual": "\"Parará\": um corte por batida, chicote vertical, cerveja sobe e cobre"
+    },
+    {
+      "id": "cena-6",
+      "nome": "Marca e WhatsApp",
+      "duracao": 6.5333,
+      "texto": "Pede no zap.",
+      "apoio": "(75) 98180-0028",
+      "visual": "garrafas da logo orbitam e montam o emblema; cápsula, número rolando, endereço"
+    }
+  ]
+}

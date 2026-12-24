@@ -199,6 +199,7 @@ Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `
 
 - `radialReveal`: círculo a partir de um ponto, com borda suave, anel opcional correndo à frente, zoom de entrada e leve recuo da cena que sai.
 - `blurDissolve`: a cena que sai desfoca e cresce, a que entra nasce desfocada. Com `through`, passa por uma cor (o fade para branco das referências).
+- `zoomBlur({origin, exitScale, enterScale, streak, samples})`: mergulho com borrão radial. Use com tempo linear (~10 quadros): as curvas já estão dentro. Evite `<Video>` nas cenas vizinhas, porque a cena é desenhada várias vezes; prefira sequência de quadros.
 - `transitionFrames(fps, token)`: quadros da transição, para calcular a duração total.
 
 ### Camadas
@@ -218,6 +219,18 @@ Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `
   <Layer depth={0}>…foco…</Layer>
 </AbsoluteFill>
 ```
+
+### Líquido, vidro e letreiro
+
+| Componente | Função |
+| --- | --- |
+| `SparklingLiquid` | cerveja procedural em WebGL: `level` (0–1), `foam`, `bubbles`, `turbulence` |
+| `Condensation` | imagem vista por vidro suado, com gotas que refratam; `amount` limpa ou embaça |
+| `Splash` | respingo com gravidade a partir de um ponto e de um instante |
+| `PosterType` | título em bloco com extrusão; entra por `mask`, `whip` ou `slam` |
+| `RollingNumber` | dígitos rolando até o valor; aceita máscara de telefone |
+
+`SparklingLiquid` e `Condensation` precisam de WebGL no render: `--gl=angle`, ou `--gl=swangle` sem placa de vídeo, com `--timeout=120000`.
 
 ## Demonstração e trilha
 
@@ -260,7 +273,7 @@ python3 scripts/gerar-trilha.py
   - a biblioteca e o animatic de produção funcionam em 9:16, 16:9 e 1:1;
   - a **demonstração** só tem acabamento em 9:16. Em 16:9 e 1:1 ela é prévia, e na cena "Energia" a cápsula cobre o título, porque o espaço entre os dois é uma fração da altura;
   - a tabela completa está no PRODUCTION_WORKFLOW §8.
-- **Componentes candidatos** (observados nas referências, ainda não implementados): contador odômetro, campo digitado com cursor, barras em onda, lista com item ativo, anéis concêntricos do contorno, partículas, wipe em pinceladas e transformação de formas.
+- **Componentes candidatos** (observados nas referências, ainda não implementados): campo digitado com cursor, barras em onda, lista com item ativo, anéis concêntricos do contorno, wipe em pinceladas e transformação de formas.
 - **Trilha:** `scripts/gerar-trilha.py` é específico da demonstração; ainda não há gerador de trilha para produções.
 - **Tempo de render:** ~330 s para 20 s de vídeo neste ambiente (4 CPUs, sem GPU), por causa dos filtros de desfoque e da granulação. Use `--concurrency` adequado à máquina e, se precisar, `grain={0}`.
 - **Edição no Studio:** os componentes são React tipado, com props editáveis no código. Ainda não estão registrados como `Interactive` para edição visual no Studio.
