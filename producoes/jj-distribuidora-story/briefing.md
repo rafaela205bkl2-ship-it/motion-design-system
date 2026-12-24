@@ -27,6 +27,6 @@
 
 ## Materiais e direitos
 - Tudo em [PACOTE.md](PACOTE.md), §4.
-- [ ] Licença comercial da música: **a confirmar com a cliente**.
+- [x] Licença da música: informada pela cliente em 24/12/2026.
 - [ ] Direito de uso das fotos fornecidas: **a confirmar com a cliente**.
 - [x] Nenhuma marca das referências é reproduzida.

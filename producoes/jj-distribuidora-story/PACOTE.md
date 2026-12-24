@@ -128,7 +128,7 @@ Os efeitos sonoros foram sintetizados (`ferramentas/sfx.py`), sem amostras de te
 
 ## 5. Antes de publicar
 
-- [ ] **Música:** confirmar a licença para uso comercial. Sem ela, exportar sem trilha e aplicar a faixa pela biblioteca do Instagram, se a conta tiver acesso.
+- [x] **Música:** a dona do projeto informou ter a licença de uso (24/12/2026). Guardar o comprovante.
 - [ ] **Aviso "Beba com moderação…":** foi acrescentado, não estava no pedido. Confirmar.
 - [x] **"Barril dobrado":** gíria baiana de rua, aprovada pela dona do projeto.
 - [ ] Conferir o número tocando no link ou figurinha de WhatsApp: o vídeo em si não é clicável.
