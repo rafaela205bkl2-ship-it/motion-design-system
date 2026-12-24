@@ -142,7 +142,7 @@ const Sol: React.FC = () => {
   const frame = useCurrentFrame();
   const m = useMotion();
   const p = overshootProgress({
-    frame: Math.max(0, frame - local("c6", 326) * FPS),
+    frame: Math.max(0, frame - local("c6", 332) * FPS),
     fps: FPS,
     durationInFrames: 14,
     amount: 0.05,

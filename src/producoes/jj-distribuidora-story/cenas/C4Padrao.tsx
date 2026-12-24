@@ -127,7 +127,7 @@ const Conteudo: React.FC = () => {
         <Em y={236}>
           <PosterType
             enter="mask"
-            delay={local("c4", 168)}
+            delay={local("c4", 160)}
             duration={0.36}
             color={COR.espuma}
             extrude={12}
