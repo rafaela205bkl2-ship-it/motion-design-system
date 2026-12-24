@@ -30,7 +30,8 @@ for i in range(7):put(47+i*2.6+i*i*.12,clink(3600-i*160)[:int(.09*sr)]*np.linspa
 put(54,whoosh(.5,150,6000),.22,center=True);put(68,thump(),.4);put(68,clink(2100),.16)
 put(101,whoosh(.4,200,8000),.20,center=True);put(107,whoosh(.25,300,6000),.10,center=True)
 put(116,clink(),.30,.2);put(116,clink(3300),.14,-.4);put(116,thump(),.35);put(117,fizz(.9),.13)
-put(152,whoosh(.5,120,5000),.20,center=True);put(184,thump(),.2)
+put(152,whoosh(.5,120,5000),.20,center=True);put(188,thump(),.24)
+for i in range(12):put(158+i*1.7+(i%3)*.4,clink(2300+(i*577)%1900)[:int(.12*sr)]*np.linspace(1,0,int(.12*sr)),.045,(-1)**i*.6)  # gelo no balde
 put(225,whoosh(.4,200,5000),.14,center=True)
 for i in range(9):put(222+i*1.1,madeira()[:int(.08*sr)]*np.linspace(1,0,int(.08*sr)),.10,(-1)**i*.6)
 put(243,whoosh(.45,150,7000),.22,center=True);put(248,thump(),.36);put(248,madeira(),.18)
@@ -40,10 +41,10 @@ for i in range(13):put(284+i*.9,tick(1300+i*90),.05,(-1)**i*.6)
 put(297,pop(),.2);put(303,whoosh(.35,200,4000),.12,center=True);put(308,clink(2900),.26);put(308,thump(),.34)
 put(332,whoosh(.35,200,6000),.14,center=True);put(332,thump(),.28);put(341,pop(),.22)
 for i in range(11):put(346+i*1.1,tick(2100),.05)
-put(359,clink(3500),.10)
+put(347,whoosh(.35,150,4000),.12,center=True);put(356,thump(),.32);put(356,clink(2700),.12,-.3);put(357,clink(3300),.10,.3)
 # musica abre espaco para o impacto
 duck=np.ones(N)
-for f in(44,68,116,260,308):
+for f in(44,68,116,260,308,356):
     i=int(f/30*sr);n=int(.22*sr);duck[i:i+n]*=1-.28*np.linspace(1,0,n)
 out=mus*2.0*duck[:,None]+fx
 n=int(.9*sr);out[-n:]*=np.linspace(1,0,n)[:,None]**1.3

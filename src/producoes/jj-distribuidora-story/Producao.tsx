@@ -66,9 +66,9 @@ export const Producao: React.FC = () => (
       <TransitionSeries.Sequence durationInFrames={quadros[2]}>
         <C3Brinde />
       </TransitionSeries.Sequence>
-      {/* mergulho no copo */}
+      {/* mergulho no copo da direita: do quente ao gelado */}
       <TransitionSeries.Transition
-        presentation={zoomBlur({ origin: [0.62, 0.62], enterScale: 1.5 })}
+        presentation={zoomBlur({ origin: [0.68, 0.68], enterScale: 1.5 })}
         timing={mergulho}
       />
       <TransitionSeries.Sequence durationInFrames={quadros[3]}>

@@ -303,14 +303,17 @@ const Conteudo: React.FC = () => {
         ordem={5}
         src="cordel/geometrico.svg"
       />
-      <Peca
-        x={368}
-        y={1418}
-        w={344}
-        h={352}
-        ordem={3}
-        src="quadros/chope-12.jpg"
-      />
+      <Peca x={368} y={1418} w={344} h={352} ordem={3} fundo={COR.amarelo}>
+        <Img
+          src={arquivo("imagens/copo.webp")}
+          style={{
+            position: "absolute",
+            width: "118%",
+            top: "-22%",
+            rotate: "6deg",
+          }}
+        />
+      </Peca>
       <Peca
         x={726}
         y={1418}

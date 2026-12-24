@@ -1,7 +1,8 @@
 /**
- * O filme inteiro recua para dentro de um celular (ref-007, 10,3–11,5 s). As
+ * O filme inteiro recua para dentro de um celular (ref-007, 11,8–12,3 s). As
  * garrafas da logo orbitam o aparelho; ele cai, e a pílula da câmera fica e vira
- * o botão do WhatsApp.
+ * o botão do WhatsApp. O fecho é uma peça de campanha: sol de cordel, letra gigante,
+ * balde e copos 3D na frente da letra, e a pílula por cima de tudo.
  */
 import React from "react";
 import {
@@ -136,6 +137,100 @@ const Celular: React.FC = () => {
   );
 };
 
+/** Sol de cordel atrás da letra. */
+const Sol: React.FC = () => {
+  const frame = useCurrentFrame();
+  const m = useMotion();
+  const p = overshootProgress({
+    frame: Math.max(0, frame - local("c6", 326) * FPS),
+    fps: FPS,
+    durationInFrames: 14,
+    amount: 0.05,
+  });
+  if (p <= 0) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: m.px(540),
+        top: m.px(992),
+        scale: String(p),
+      }}
+    >
+      <Img
+        src={arquivo("cordel/raios.svg")}
+        style={{
+          position: "absolute",
+          width: m.px(1330),
+          left: m.px(-665),
+          top: m.px(-665),
+          rotate: `${frame * 0.35}deg`,
+          opacity: 0.75,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          width: m.px(860),
+          height: m.px(860),
+          left: m.px(-430),
+          top: m.px(-430),
+          borderRadius: "50%",
+          background: `radial-gradient(circle at 50% 35%, #C93A12, #9C260A 55%, #741804)`,
+        }}
+      />
+    </div>
+  );
+};
+
+/** Balde e copos 3D: entram na batida 356, na frente da letra. */
+const Produtos: React.FC = () => {
+  const frame = useCurrentFrame();
+  const m = useMotion();
+  const chega = (q: number) =>
+    overshootProgress({
+      frame: Math.max(0, frame - local("c6", q) * FPS),
+      fps: FPS,
+      durationInFrames: 11,
+      amount: 0.05,
+    });
+  const balde = chega(346);
+  const copos = chega(349);
+  const vivo = Math.sin(frame / 16);
+  const sombra = `drop-shadow(0 ${m.px(20)}px ${m.px(20)}px rgba(60,12,0,.5))`;
+  const copo = (lado: -1 | 1) => (
+    <Img
+      src={arquivo(`imagens/${lado < 0 ? "copo" : "copo2"}.webp`)}
+      style={{
+        position: "absolute",
+        width: m.px(400),
+        left: m.px(540 - 200 + lado * (318 + (1 - copos) * 620)),
+        top: m.px(752),
+        transformOrigin: "50% 85%",
+        rotate: `${lado * (5 + (1 - copos) * 30 + vivo * 0.5)}deg`,
+        filter: sombra,
+      }}
+    />
+  );
+  if (balde <= 0) return null;
+  return (
+    <>
+      {copo(-1)}
+      {copo(1)}
+      <Img
+        src={arquivo("imagens/balde.webp")}
+        style={{
+          position: "absolute",
+          width: m.px(446),
+          left: m.px(317),
+          top: m.px(786 + (1 - balde) * 1300),
+          filter: sombra,
+        }}
+      />
+    </>
+  );
+};
+
 const Conteudo: React.FC = () => {
   const frame = useCurrentFrame();
   const m = useMotion();
@@ -171,27 +266,32 @@ const Conteudo: React.FC = () => {
   const g = frame + INICIO.c6 - 8;
   const fase = ((g % 24) + 24) % 24;
   const pulso = g > 372 - 8 ? Math.exp(-fase / 5) * 0.022 : 0;
+  const brilho = interpolate((g - 372) % 48, [0, 16], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
   const largura =
-    interpolate(surge, [0, 1], [30, 92]) + 88 * solta + 16 * nasce + 724 * abre;
+    interpolate(surge, [0, 1], [30, 92]) + 88 * solta + 16 * nasce + 744 * abre;
   const altura = 28 + 24 * solta + 144 * nasce;
-  const yPilula = interpolate(solta, [0, 1], [670, 1262]) - 138 * nasce;
+  const yPilula = interpolate(solta, [0, 1], [670, 1262]) + 68 * nasce;
   return (
     <>
       <Backdrop
         color={COR.ambar}
         glows={[
-          { x: 0.5, y: 0.36, size: 1500, color: "#FFC44A", opacity: 0.75 },
+          { x: 0.5, y: 0.2, size: 1500, color: "#FFC44A", opacity: 0.85 },
         ]}
-        vignette={0.12}
+        vignette={0.2}
         grain={0.16}
       >
         <Bolhas />
       </Backdrop>
+      <Sol />
       {(
         [
-          ["mandacaru", 250, -64, 1512],
-          ["mandacaru2", 250, 880, 1512],
-          ["casario", 1180, -50, 1436],
+          ["mandacaru", 220, -64, 1590],
+          ["mandacaru2", 220, 912, 1590],
+          ["casario", 1180, -50, 1470],
         ] as const
       ).map(([nome, largo, x, y]) => (
         <Img
@@ -230,7 +330,8 @@ const Conteudo: React.FC = () => {
       />
       <AbsoluteFill
         style={{
-          translate: `0 ${m.px(interpolate(sobe, [0, 1], [0, -440]))}px`,
+          translate: `0 ${m.px(interpolate(sobe, [0, 1], [0, -604]))}px`,
+          scale: String(1 - 0.24 * sobe),
           justifyContent: "center",
           alignItems: "center",
         }}
@@ -257,12 +358,12 @@ const Conteudo: React.FC = () => {
         foam={0.7}
         seed="emblema"
       />
-      <Em y={700}>
+      <Em y={488}>
         <div style={{ display: "flex", alignItems: "center", rotate: "-3deg" }}>
           <ScriptType
             text="Tem depósito. E tem a"
             font={MANUSCRITA}
-            size={100}
+            size={92}
             thicken={0.022}
             color={COR.tinta}
             shadow={0}
@@ -270,20 +371,25 @@ const Conteudo: React.FC = () => {
             delay={local("c6", 335)}
             duration={0.5}
           />
-          <div style={{ marginLeft: m.px(20), translate: `0 ${m.px(10)}px` }}>
-            <GlifoJJ largura={112} cor={COR.tinta} extrusao={0} p={[jj, jj]} />
+          <div style={{ marginLeft: m.px(18), translate: `0 ${m.px(8)}px` }}>
+            <GlifoJJ largura={102} cor={COR.tinta} extrusao={0} p={[jj, jj]} />
           </div>
         </div>
       </Em>
-      <Em y={790}>
+      <Em y={606}>
         <PosterType
           enter="mask"
           delay={local("c6", 331)}
           duration={0.36}
-          leading={1.3}
-          lines={[{ text: "PEDE NO ZAP", size: 190 }]}
+          color={COR.espuma}
+          extrude={13}
+          extrudeColor={COR.sombra}
+          leading={1}
+          style={{ transform: "scaleY(1.56)", transformOrigin: "50% 0" }}
+          lines={[{ text: "PEDE NO ZAP", size: 206 }]}
         />
       </Em>
+      <Produtos />
       <Em y={yPilula - altura / 2}>
         <div
           style={{
@@ -296,7 +402,8 @@ const Conteudo: React.FC = () => {
             display: "flex",
             alignItems: "center",
             overflow: "hidden",
-            boxShadow: `0 ${m.px(18 * nasce)}px ${m.px(40 * nasce)}px rgba(120,50,0,.35)`,
+            position: "relative",
+            boxShadow: `0 0 0 ${m.px(7 * nasce)}px ${COR.espuma}, 0 ${m.px(24 * nasce)}px ${m.px(44 * nasce)}px rgba(70,20,0,.55)`,
           }}
         >
           <div
@@ -320,23 +427,37 @@ const Conteudo: React.FC = () => {
           </div>
           <RollingNumber
             value={DADOS.whatsapp}
-            size={104}
+            size={107}
             font={m.theme.fonts.display}
             color={COR.espuma}
             delay={local("c6", 346)}
             duration={0.62}
             stagger={0.024}
           />
+          {/* reflexo que cruza o botão */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              width: m.px(150),
+              left: m.px(-260 + 1360 * brilho),
+              rotate: "18deg",
+              scale: "1 1.6",
+              background:
+                "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0))",
+            }}
+          />
         </div>
       </Em>
-      <Em y={1282} style={{ gap: m.px(8) }}>
+      <Em y={1450} style={{ gap: m.px(4) }}>
         {DADOS.endereco.map((linha, i) => (
           <TextReveal
             key={linha}
             text={linha}
             by="word"
-            size={42}
-            weight={500}
+            size={43}
+            weight={600}
             font="body"
             stagger={0.03}
             delay={local("c6", 358 + i * 4)}
@@ -344,7 +465,7 @@ const Conteudo: React.FC = () => {
           />
         ))}
       </Em>
-      <Em y={1452}>
+      <Em y={1562}>
         <div
           style={{
             fontFamily: m.theme.fonts.body,
