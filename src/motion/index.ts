@@ -53,11 +53,18 @@ export type {
   EnterFrom,
 } from "./object/ObjectEnter";
 
+export { PillReveal } from "./object/PillReveal";
+export type { PillRevealProps } from "./object/PillReveal";
+
 // Transições
 export { radialReveal } from "./transitions/radialReveal";
 export type { RadialRevealProps } from "./transitions/radialReveal";
 export { blurDissolve } from "./transitions/blurDissolve";
 export type { BlurDissolveProps } from "./transitions/blurDissolve";
+export { frostReveal } from "./transitions/frostReveal";
+export type { FrostRevealProps } from "./transitions/frostReveal";
+export { liquidRise } from "./transitions/liquidRise";
+export type { LiquidRiseProps } from "./transitions/liquidRise";
 export { motionTiming, transitionFrames } from "./transitions/timing";
 
 // Camadas
@@ -67,6 +74,8 @@ export { Backdrop } from "./layers/Backdrop";
 export type { BackdropProps, Glow } from "./layers/Backdrop";
 export { KineticType } from "./layers/KineticType";
 export type { KineticTypeProps } from "./layers/KineticType";
+export { Bubbles } from "./layers/Bubbles";
+export type { BubblesProps } from "./layers/Bubbles";
 export { ColorBloom } from "./layers/ColorBloom";
 export type { ColorBloomProps, BloomStep } from "./layers/ColorBloom";
 

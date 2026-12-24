@@ -184,6 +184,13 @@ Entrada de objeto com peso.
 
 Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `duration`, `easing`, `scaleFrom`, `rotateFrom`/`rotate`, `stretch` (esticamento proporcional à velocidade, que simula desfoque de movimento no eixo da tela), `blurFrom`, `float`/`floatPeriod` (flutuação em repouso), `exitAt`/`exitTo`, `intensity` e `speed`.
 
+### Transições com matéria, bolhas e botão
+
+- `frostReveal` (preset `gelo`): o gelo cobre a cena e derrete na próxima. Textura gerada por `scripts/gerar-geada.py`.
+- `liquidRise` (preset `espuma`): líquido com espuma enche a tela de baixo para cima.
+- `Bubbles`: bolhas de gás para fundos líquidos.
+- `PillReveal`: botão que nasce de um círculo. Confira se o texto cabe em `width − 1,3 × height`.
+
 ### Transições
 
 ```tsx

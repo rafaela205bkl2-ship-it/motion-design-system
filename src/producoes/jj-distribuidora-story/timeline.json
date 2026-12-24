@@ -1,0 +1,44 @@
+{
+  "titulo": "JJ Distribuidora Story",
+  "slug": "jj-distribuidora-story",
+  "fps": 30,
+  "estilo": "vibrante",
+  "trilha": "audio/trilha.mp3",
+  "cenas": [
+    {
+      "id": "cena-1",
+      "nome": "Todo canto",
+      "duracao": 3.2,
+      "transicao": "gelo",
+      "texto": "Depósito tem\nem todo canto.",
+      "visual": "esteira de garrafas iguais, em barro fosco, andando no compasso da música; tudo na mesma cor"
+    },
+    {
+      "id": "cena-2",
+      "nome": "Só aqui",
+      "duracao": 4,
+      "transicao": "radial-rapido",
+      "texto": "*JJ,*\nsó aqui.",
+      "imagem": "imagens/garrafa.webp",
+      "visual": "o gelo derrete e revela a garrafa gelada pousando sobre o âmbar da marca; cubos de gelo em profundidade"
+    },
+    {
+      "id": "cena-3",
+      "nome": "Gelada",
+      "duracao": 3.4,
+      "transicao": "espuma",
+      "texto": "Gelada\né o mínimo.",
+      "imagem": "imagens/macro.webp",
+      "visual": "macro da condensação, câmera desce do gargalo ao rótulo; texto sobre o preto do rótulo"
+    },
+    {
+      "id": "cena-4",
+      "nome": "Pede no WhatsApp",
+      "duracao": 5.6,
+      "texto": "Pede no\nWhatsApp.",
+      "apoio": "(75) 98180-0028",
+      "rotulo": "Rua Papa João XXIII, 2633 – Tomba, Feira de Santana – BA, 44090-652",
+      "visual": "a cerveja enche a tela, a tampinha com o emblema pousa, o botão nasce de um círculo; final parado"
+    }
+  ]
+}

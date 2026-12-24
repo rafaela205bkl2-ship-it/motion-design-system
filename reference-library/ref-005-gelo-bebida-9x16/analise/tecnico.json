@@ -1,0 +1,23 @@
+{
+  "arquivo": "ScreenRecording_12-24-2026 12-35-19_1.mp4",
+  "conteiner": "mov,mp4,m4a,3gp,3g2,mj2",
+  "duracao_s": 19.58,
+  "tamanho_bytes": 34156480,
+  "video": {
+    "codec": "hevc",
+    "perfil": "Main",
+    "largura": 1640,
+    "altura": 2360,
+    "fps": 48.979,
+    "pix_fmt": "yuvj420p",
+    "bitrate": "14004173"
+  },
+  "audio": {
+    "codec": "aac",
+    "perfil": "LC",
+    "taxa": "44100",
+    "canais": 2,
+    "bitrate": "2067"
+  },
+  "decodificacao_ok": true
+}

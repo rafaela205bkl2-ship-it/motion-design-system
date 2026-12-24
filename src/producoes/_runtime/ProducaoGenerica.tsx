@@ -37,6 +37,8 @@ const FRAMES_TRANSICAO: Record<string, string> = {
   "radial-suave": "base",
   dissolve: "dissolve",
   "fade-branco": "dissolve",
+  gelo: "cover",
+  espuma: "cover",
 };
 
 /** Duração total em quadros (cenas − sobreposição das transições). */

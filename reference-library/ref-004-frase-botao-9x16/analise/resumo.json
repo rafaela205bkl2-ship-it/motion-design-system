@@ -1,0 +1,24 @@
+{
+  "aviso": "Métricas automáticas — confirme nos quadros antes de usar como padrão.",
+  "duracao_s": 8.1,
+  "mudancas_bruscas_s": [
+    1.38
+  ],
+  "mudancas_bruscas_nota": "Inclui cortes secos E transições muito rápidas (≤ 5 quadros, ex.: radiais). Confirme nos quadros.",
+  "eventos_visuais_s": [
+    1.38,
+    2.26
+  ],
+  "intervalo_mediano_eventos_s": 0.88,
+  "brilho_medio": 112.7,
+  "saturacao_media": 21.4,
+  "saturacao_desvio": 9.7,
+  "bpm_estimado": 123.0,
+  "bpm_confianca": "baixa",
+  "sincronia": {
+    "eventos_a_100ms_da_batida_pct": 50,
+    "aleatorio_pct": 42,
+    "leitura": "sem sincronia sistemática"
+  },
+  "loudness_lufs": -14.5
+}

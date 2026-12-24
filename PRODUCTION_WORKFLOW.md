@@ -52,7 +52,7 @@ trilha: audio/trilha.mp3   # opcional
 
 ## Cena 1 — Abertura
 duração: 3
-transição: radial-rapido   # radial-rapido | radial-suave | dissolve | fade-branco | corte
+transição: radial-rapido   # radial-rapido | radial-suave | dissolve | fade-branco | gelo | espuma | corte
 rótulo: Novidade
 texto: Seu dinheiro, *no ritmo certo*
 apoio: Uma linha de apoio curta.

@@ -16,6 +16,8 @@ import type {
 import type { ObjectEnterProps } from "./object/ObjectEnter";
 import type { TextRevealProps } from "./text/TextReveal";
 import { blurDissolve } from "./transitions/blurDissolve";
+import { frostReveal } from "./transitions/frostReveal";
+import { liquidRise } from "./transitions/liquidRise";
 import { radialReveal } from "./transitions/radialReveal";
 import { motionTiming } from "./transitions/timing";
 
@@ -53,6 +55,12 @@ export const textPresets = {
   },
   /** Revelação da direita para a esquerda. */
   reverso: { by: "char", direction: "end", from: { x: 40, y: 0, blur: 18 } },
+  /** Chicote: palavras chegam rápidas da lateral, com desfoque forte (ref-003). */
+  chicote: {
+    by: "word",
+    easing: "enterStrong",
+    from: { x: 190, y: 0, blur: 30 },
+  },
 } satisfies Record<string, TextPreset>;
 
 export const objectPresets = {
@@ -78,6 +86,8 @@ export const TRANSITION_PRESETS = [
   "radial-suave",
   "dissolve",
   "fade-branco",
+  "gelo",
+  "espuma",
 ] as const;
 export type TransitionPresetName = (typeof TRANSITION_PRESETS)[number];
 
@@ -93,6 +103,8 @@ export type PresetTransition = {
  * - radial-suave:  7 q, acelera e desacelera (radial de A)
  * - dissolve:      9 q, dissolve com desfoque
  * - fade-branco:   9 q, dissolve passando pelo branco
+ * - gelo:         24 q, congela a tela e derrete na próxima cena
+ * - espuma:       24 q, líquido com espuma enche a tela
  */
 export const transitionPreset = (
   name: TransitionPresetName,
@@ -140,6 +152,16 @@ export const transitionPreset = (
           duration: "dissolve",
           easing: "wipeSmooth",
         }),
+      );
+    case "gelo":
+      return out(
+        frostReveal(),
+        motionTiming({ fps, duration: "cover", easing: "linear" }),
+      );
+    case "espuma":
+      return out(
+        liquidRise(),
+        motionTiming({ fps, duration: "cover", easing: "wipeSmooth" }),
       );
     case "fade-branco":
       return out(

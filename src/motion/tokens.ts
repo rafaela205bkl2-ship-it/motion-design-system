@@ -22,6 +22,8 @@ export const duration = {
   reveal: 10 / 30,
   /** Entrada de objeto (queda e barras: 16 q). */
   enter: 16 / 30,
+  /** Transição que cobre a tela com matéria: gelo, líquido (~0,6–0,8 s em ref-005). */
+  cover: 24 / 30,
   /** Pausa mínima de leitura (~1 evento por segundo). */
   hold: 1,
   /** Duração típica de cena. */

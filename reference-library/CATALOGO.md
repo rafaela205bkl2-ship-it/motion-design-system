@@ -6,6 +6,9 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ref-001-app-financeiro-16x9 | 16:9 | 35,6 s | ~105 (baixa confiança) | calmo | gravação de tela | interface, monocromático, trocas com desfoque, contador, logotipo em traço | [ficha](ref-001-app-financeiro-16x9/ficha.md) |
 | ref-002-produto-vibrante-9x16 | 9:16 | 26,5 s | ~131 | vibrante | gravação de tela | produto herói, ciclos de cor radiais, padrão tipográfico, texto atrás do objeto | [ficha](ref-002-produto-vibrante-9x16/ficha.md) |
+| ref-003-banco-app-9x16 | 9:16 | 8,3 s | não medido com segurança | vibrante | gravação de tela | ponto que vira fundo, palavras com desfoque, cor subindo na vertical | [ficha](ref-003-banco-app-9x16/ficha.md) |
+| ref-004-frase-botao-9x16 | 9:16 | 8,1 s | não medido com segurança | vibrante | gravação de tela | linha pequena + palavra enorme, círculo que vira botão | [ficha](ref-004-frase-botao-9x16/ficha.md) |
+| ref-005-gelo-bebida-9x16 | 9:16 | 19,6 s | — | vibrante | gravação de tela | geada como transição, garrafa herói, tampinha como selo | [ficha](ref-005-gelo-bebida-9x16/ficha.md) |
 
 ## Padrões recorrentes consolidados
 

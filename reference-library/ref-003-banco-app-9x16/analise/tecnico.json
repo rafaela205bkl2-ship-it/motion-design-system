@@ -1,0 +1,23 @@
+{
+  "arquivo": "ba17708d-ScreenRecording_12-24-2026_12-37-46_1.mp4",
+  "conteiner": "mov,mp4,m4a,3gp,3g2,mj2",
+  "duracao_s": 8.307,
+  "tamanho_bytes": 12067143,
+  "video": {
+    "codec": "hevc",
+    "perfil": "Main",
+    "largura": 1284,
+    "altura": 2778,
+    "fps": 51.187,
+    "pix_fmt": "yuvj420p",
+    "bitrate": "11515983"
+  },
+  "audio": {
+    "codec": "aac",
+    "perfil": "LC",
+    "taxa": "44100",
+    "canais": 2,
+    "bitrate": "128736"
+  },
+  "decodificacao_ok": true
+}

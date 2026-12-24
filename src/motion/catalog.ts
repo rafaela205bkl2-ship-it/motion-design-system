@@ -181,7 +181,7 @@ export const catalog: CatalogEntry[] = [
     name: "textPresets",
     kind: "preset",
     file: "src/motion/presets.ts",
-    description: "titulo, impacto, frase, suave, rotulo, reverso.",
+    description: "titulo, impacto, frase, suave, rotulo, reverso, chicote.",
     example: '<TextReveal {...textPresets.impacto} text="Olá" />',
   },
   {
@@ -197,7 +197,7 @@ export const catalog: CatalogEntry[] = [
     kind: "preset",
     file: "src/motion/presets.ts",
     description:
-      "Transição pronta por nome: radial-rapido, radial-suave, dissolve, fade-branco.",
+      "Transição pronta por nome: radial-rapido, radial-suave, dissolve, fade-branco, gelo, espuma.",
     example:
       'const t = transitionPreset("radial-rapido", { fps, origin: [0.5, 0.6] })',
   },
@@ -287,6 +287,27 @@ export const catalog: CatalogEntry[] = [
     example:
       '<ObjectEnter motion="fall" delay={0.4}><MeuObjeto /></ObjectEnter>',
   },
+  {
+    name: "PillReveal",
+    kind: "componente",
+    file: "src/motion/object/PillReveal.tsx",
+    description:
+      "Botão de CTA que nasce de um círculo e se abre em pílula, com pulsos (ref-004).",
+    props: [
+      "icon",
+      "width",
+      "height",
+      "delay",
+      "hold",
+      "duration",
+      "overshoot",
+      "color",
+      "pulses",
+      "speed",
+    ],
+    example:
+      "<PillReveal icon={<Icone />} delay={1} pulses={[3]}>Peça agora</PillReveal>",
+  },
   // ------------------------------------------------------------ transições
   {
     name: "radialReveal",
@@ -310,6 +331,22 @@ export const catalog: CatalogEntry[] = [
     description:
       "Dissolve com desfoque; com `through`, passa por uma cor (fade para branco).",
     props: ["blur", "scale", "through", "throughStrength"],
+  },
+  {
+    name: "frostReveal",
+    kind: "transição",
+    file: "src/motion/transitions/frostReveal.tsx",
+    description:
+      "Gelo cresce das bordas, cobre a cena e derrete revelando a próxima (ref-005).",
+    props: ["texture", "peak", "softness", "blur"],
+  },
+  {
+    name: "liquidRise",
+    kind: "transição",
+    file: "src/motion/transitions/liquidRise.tsx",
+    description:
+      "A próxima cena enche a tela de baixo para cima, com espuma na borda.",
+    props: ["foam", "foamHeight", "wave", "push"],
   },
   {
     name: "motionTiming",
@@ -365,6 +402,13 @@ export const catalog: CatalogEntry[] = [
       "color",
       "opacity",
     ],
+  },
+  {
+    name: "Bubbles",
+    kind: "camada",
+    file: "src/motion/layers/Bubbles.tsx",
+    description: "Bolhas de gás subindo, para fundos líquidos.",
+    props: ["count", "size", "speed", "color", "opacity", "seed"],
   },
   {
     name: "ColorBloom",

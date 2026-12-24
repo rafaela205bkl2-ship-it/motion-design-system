@@ -16,7 +16,7 @@ COMO PREENCHER
 - Campos da cena (todos opcionais, exceto duração recomendada):
     duração:   segundos (ex.: 3 ou 2,5)
     estilo:    base | calmo | vibrante | misto  (sobrescreve o da produção)
-    transição: radial-rapido | radial-suave | dissolve | fade-branco | corte   (para a PRÓXIMA cena)
+    transição: radial-rapido | radial-suave | dissolve | fade-branco | gelo | espuma | corte   (para a PRÓXIMA cena)
     rótulo:    texto pequeno em caixa alta acima do título
     texto:     texto principal — *palavras* entre asteriscos ficam em destaque; \n quebra linha
     apoio:     linha secundária
