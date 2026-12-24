@@ -8,34 +8,34 @@ formatos: 9x16
 duração: 1.9333
 transição: radial-suave
 texto: Tem depósito.
-visual: papel creme, tipografia repetida e sem graça; âmbar recolhe e vira o ponto final; o ponto explode
+visual: letra gigante em papel cru; garrafa sobe na frente; a tampinha estoura na batida
 
 ## Cena 2 — E tem a JJ
-duração: 1.9667
+duração: 1.9
 transição: radial-rapido
 texto: E tem a *JJ*.
-visual: mergulho na cerveja (WebGL), bolhas, JJ no letreiro da logo
+visual: fitas disparam; a tampinha gira até encher a tela
 
 ## Cena 3 — Brinde
 duração: 1.9333
 transição: radial-rapido
-texto: Não é só bebida.
-visual: "Joga a mão em cima": copos se chocam na batida, respingo
+texto: Oxe, não é só bebida.
+visual: tampinha vira o sol; casario sobe; copos se chocam na batida
 
 ## Cena 4 — Padrão JJ
-duração: 3.1333
-transição: radial-rapido
-texto: É padrão JJ.
-visual: "Sente a paz": recuo de câmera na tábua, vista por vidro suado que limpa
+duração: 2.4667
+transição: corte
+texto: É padrão JJ, na moral.
+visual: recuo de dentro do copo até o fim de tarde; letra atrás dos copos
 
-## Cena 5 — Rolê
-duração: 1.9
-transição: radial-suave
-texto: Rolê bom começa aqui.
-visual: "Parará": um corte por batida, chicote vertical, cerveja sobe e cobre
+## Cena 5 — Barril dobrado
+duração: 1.9667
+transição: corte
+texto: Rolê na JJ é barril dobrado!
+visual: a cena vira peça de mosaico; mergulho no barril, que dobra na batida
 
 ## Cena 6 — Marca e WhatsApp
 duração: 6.5333
 texto: Pede no zap.
 apoio: (75) 98180-0028
-visual: garrafas da logo orbitam e montam o emblema; cápsula, número rolando, endereço
+visual: tudo cabe num celular; a pílula vira o botão do WhatsApp

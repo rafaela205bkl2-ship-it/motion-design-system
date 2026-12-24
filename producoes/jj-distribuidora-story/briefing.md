@@ -11,6 +11,7 @@
 
 ## Estilo
 - Vibrante, premium, com humor de rua. Cores da logo: âmbar, creme e preto.
+- Baianidade: casario de platibanda, mandacaru, bandeirolas, fitas, cordel, fala local.
 - Evitar: fundo escuro genérico com brilho, fonte estourada, "cara de Canva".
 
 ## Dados oficiais
@@ -22,7 +23,7 @@
 
 ## Áudio
 - Trilha fornecida, 150 BPM (medido). Sem locução. Efeitos sintetizados.
-- Acentos: explosão do ponto, brinde, três trocas na batida, brinde das garrafas da logo.
+- Acentos: tampinha, brinde dos copos, letra do barril, queda do segundo barril, brinde das garrafas da logo.
 
 ## Materiais e direitos
 - Tudo em [PACOTE.md](PACOTE.md), §4.

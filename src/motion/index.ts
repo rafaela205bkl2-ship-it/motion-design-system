@@ -46,6 +46,8 @@ export { TextSwap } from "./text/TextSwap";
 export type { TextSwapProps, TextSwapItem } from "./text/TextSwap";
 export { PosterType } from "./text/PosterType";
 export type { PosterTypeProps, PosterLine } from "./text/PosterType";
+export { ScriptType } from "./text/ScriptType";
+export type { ScriptTypeProps } from "./text/ScriptType";
 export { RollingNumber } from "./text/RollingNumber";
 export type { RollingNumberProps } from "./text/RollingNumber";
 
@@ -89,3 +91,7 @@ export { Condensation } from "./layers/Condensation";
 export type { CondensationProps } from "./layers/Condensation";
 export { Splash } from "./layers/Splash";
 export type { SplashProps } from "./layers/Splash";
+export { Ribbons } from "./layers/Ribbons";
+export type { RibbonsProps } from "./layers/Ribbons";
+export { Bunting } from "./layers/Bunting";
+export type { BuntingProps } from "./layers/Bunting";

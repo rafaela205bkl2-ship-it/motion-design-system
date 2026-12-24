@@ -11,3 +11,6 @@ Guardados como registro do que foi feito. Rodam a partir de uma pasta de trabalh
 | `cut.py` | separa os dois copos do brinde, corrige bordas e espuma |
 | `vec.py` | redesenha a logo em curvas (potrace), em 31 peças |
 | `sfx.py` | música + efeitos sintetizados → `trilha.m4a` (argumento: pasta pública da produção) |
+| `objetos3d.py` | modela e renderiza tampinha, garrafa e barril (`python objetos3d.py tampa PASTA 26`, `garrafa 1 SAIDA`, `garrafa 0 SAIDA`, `barril SAIDA`); requer `bpy` 5.2 e as texturas `cap.png` e `brasa.png` |
+| `cordel.py` | desenha casario, mandacaru, morros, raios e padrão geométrico (rodar na raiz do repositório) |
+| `placa.py` | monta a cena 4: copos da foto sobre o fim de tarde, com e sem recorte |

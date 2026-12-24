@@ -19,22 +19,31 @@ def thump():
     n=int(.35*sr);t=np.arange(n)/sr;return np.sin(2*np.pi*(48*t+26*(1-np.exp(-t*28))/28*4))*np.exp(-t*13)
 def tick(f=1900):
     n=int(.04*sr);t=np.arange(n)/sr;return np.sin(2*np.pi*f*t)*np.exp(-t*140)
-put(4,whoosh(.35,300,5000),.10,center=True)
-for f in(8,20):put(f,thump(),.30)
-put(54,whoosh(.5,150,6000),.22,center=True);put(56,fizz(1.6),.20);put(56,thump(),.4)
-put(104,whoosh(.45,200,8000),.24,center=True)
+def pop():
+    n=int(.09*sr);t=np.arange(n)/sr;y=np.sin(2*np.pi*(180*t+520*(1-np.exp(-t*60))/60))*np.exp(-t*55)+rg.normal(size=n)*np.exp(-t*160)*.5;return y/np.abs(y).max()
+def madeira():
+    n=int(.3*sr);t=np.arange(n)/sr;return (np.sin(2*np.pi*172*t)*np.exp(-t*24)+.6*np.sin(2*np.pi*391*t)*np.exp(-t*38)+.25*np.sin(2*np.pi*810*t)*np.exp(-t*60))/1.5
+put(2,whoosh(.3,300,5000),.08,center=True);put(10,whoosh(.4,120,2500),.12,center=True)
+for f in(8,20):put(f,thump(),.28)
+put(44,pop(),.5);put(44,clink(4300),.13,.3);put(44.5,fizz(1.5),.24);put(44,thump(),.3)
+for i in range(7):put(47+i*2.6+i*i*.12,clink(3600-i*160)[:int(.09*sr)]*np.linspace(1,0,int(.09*sr)),.05,(-1)**i*.5)
+put(54,whoosh(.5,150,6000),.22,center=True);put(68,thump(),.4);put(68,clink(2100),.16)
+put(101,whoosh(.4,200,8000),.20,center=True);put(107,whoosh(.25,300,6000),.10,center=True)
 put(116,clink(),.30,.2);put(116,clink(3300),.14,-.4);put(116,thump(),.35);put(117,fizz(.9),.13)
-put(152,whoosh(.5,120,5000),.20,center=True)
-for f in(236,248,260):put(f-1,whoosh(.28,250,7000),.17,center=True);put(f,thump(),.26)
-put(262,fizz(1.0),.16)
-for i in range(13):put(284+i*.9,tick(1300+i*90),.07,(-1)**i*.6)
-put(300,whoosh(.4,300,6000),.13,center=True);put(308,clink(2900),.26);put(308,thump(),.34)
-put(332,whoosh(.35,200,6000),.14,center=True);put(332,thump(),.28)
+put(152,whoosh(.5,120,5000),.20,center=True);put(184,thump(),.2)
+put(225,whoosh(.4,200,5000),.14,center=True)
+for i in range(9):put(222+i*1.1,madeira()[:int(.08*sr)]*np.linspace(1,0,int(.08*sr)),.10,(-1)**i*.6)
+put(243,whoosh(.45,150,7000),.22,center=True);put(248,thump(),.36);put(248,madeira(),.18)
+put(257,whoosh(.25,500,3000),.10,center=True);put(260,thump(),.5);put(260,madeira(),.42);put(262,madeira(),.12,.3)
+put(287,whoosh(.45,200,6000),.16,center=True)
+for i in range(13):put(284+i*.9,tick(1300+i*90),.05,(-1)**i*.6)
+put(297,pop(),.2);put(303,whoosh(.35,200,4000),.12,center=True);put(308,clink(2900),.26);put(308,thump(),.34)
+put(332,whoosh(.35,200,6000),.14,center=True);put(332,thump(),.28);put(341,pop(),.22)
 for i in range(11):put(346+i*1.1,tick(2100),.05)
 put(359,clink(3500),.10)
 # musica abre espaco para o impacto
 duck=np.ones(N)
-for f in(56,116,308):
+for f in(44,68,116,260,308):
     i=int(f/30*sr);n=int(.22*sr);duck[i:i+n]*=1-.28*np.linspace(1,0,n)
 out=mus*2.0*duck[:,None]+fx
 n=int(.9*sr);out[-n:]*=np.linspace(1,0,n)[:,None]**1.3

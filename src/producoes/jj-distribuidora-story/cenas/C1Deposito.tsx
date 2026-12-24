@@ -1,90 +1,95 @@
 /**
- * "Tem depósito." — uma pilha de DEPÓSITO, todos iguais.
- * A tela âmbar recolhe e vira o ponto final; o ponto cresce na batida e explode
- * (a explosão é a transição para a cena 2).
+ * "Tem depósito." — letra gigante, papel cru. A garrafa sobe na frente da letra
+ * e a tampinha salta na batida; a explosão de cor é a transição para a cena 2.
  */
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Backdrop, PosterType, progressAt, useMotion } from "../../../motion";
+import { Img, useCurrentFrame } from "remotion";
+import {
+  Backdrop,
+  PosterType,
+  progressAt,
+  Splash,
+  useMotion,
+} from "../../../motion";
 import { COR, FPS } from "../marca";
-import { Palco } from "./comum";
+import { arquivo, Em, Palco } from "./comum";
 
-const LINHA = 216;
-const TOPO = 44;
-const CORPO = 234;
-/** Centro do ponto final, em px de design. */
-export const PONTO = { x: 966, y: 1066, r: 30 };
+/** Quadro em que a tampinha salta (batida em 44). */
+export const SALTO = 44;
+/** Boca da garrafa, em px de design. */
+export const BOCA = { x: 540, y: 1028 };
 
 const Conteudo: React.FC = () => {
   const frame = useCurrentFrame();
   const m = useMotion();
-  const recolhe = progressAt(frame, FPS, 0, 9 / FPS, "enterStrong");
-  const pulso =
-    progressAt(frame, FPS, 32 / FPS, 3 / FPS) -
-    progressAt(frame, FPS, 35 / FPS, 7 / FPS);
-  const tensao = progressAt(frame, FPS, 42 / FPS, 8 / FPS, "exit");
-  const raio =
-    PONTO.r * (1 + 0.45 * pulso + 0.9 * tensao) + (1 - recolhe) * 2000;
+  const sobe = progressAt(frame, FPS, 5 / FPS, 15 / FPS, "enterStrong");
+  // a garrafa treme antes de estourar e afunda com o recuo
+  const pressao = progressAt(frame, FPS, 32 / FPS, 12 / FPS, "exit");
+  const treme = frame < SALTO ? pressao * Math.sin(frame * 2.7) : 0;
+  const recuo = frame >= SALTO ? Math.exp(-(frame - SALTO) / 4) : 0;
+  const camera = 1 + 0.0012 * frame + 0.05 * pressao;
   return (
-    <>
-      <Backdrop color={COR.creme} glows={[]} vignette={0.1} grain={0.22} />
-      {Array.from({ length: 9 }, (_, i) => {
-        const destaque = i === 3 || i === 4;
-        const lado = i % 2 ? 1 : -1;
-        const entra = progressAt(
-          frame,
-          FPS,
-          (destaque ? 99 : 2 + Math.abs(i - 3.5) * 1.6) / FPS,
-          12 / FPS,
-          "enterStrong",
-        );
-        return destaque ? null : (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: m.px(70),
-              top: m.px(TOPO + i * LINHA),
-              fontFamily: m.theme.fonts.display,
-              fontWeight: 900,
-              fontSize: m.px(CORPO),
-              lineHeight: 0.86,
-              letterSpacing: "-0.01em",
-              color: COR.cremeApagado,
-              translate: `${m.px(lado * ((1 - entra) * 1100 + tensao * 60 - frame * 0.5))}px 0`,
-              whiteSpace: "pre",
-            }}
-          >
-            DEPÓSITO
-          </div>
-        );
-      })}
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        scale: String(camera),
+        transformOrigin: `50% ${(BOCA.y / 1920) * 100}%`,
+      }}
+    >
+      <Backdrop color={COR.creme} glows={[]} vignette={0.16} grain={0.3} />
+      <Em y={176}>
+        <PosterType
+          enter="mask"
+          delay={-2 / FPS}
+          duration={0.34}
+          stagger={0.04}
+          color={COR.tinta}
+          leading={1}
+          style={{ transform: "scaleY(1.16)", transformOrigin: "50% 0" }}
+          lines={[{ text: "TEM", size: 500 }]}
+        />
+      </Em>
+      <Em y={786}>
+        <PosterType
+          enter="mask"
+          delay={8 / FPS}
+          duration={0.34}
+          color={COR.tinta}
+          leading={1}
+          style={{ transform: "scaleY(1.42)", transformOrigin: "50% 0" }}
+          lines={[{ text: "DEPÓSITO", size: 264 }]}
+        />
+      </Em>
       <div
         style={{
           position: "absolute",
-          left: m.px(70),
-          top: m.px(TOPO + 3 * LINHA),
+          left: m.px(treme * 5),
+          top: m.px(1018 + (1 - sobe) * 1050 + recuo * 34),
+          width: m.px(1080),
+          rotate: `${treme * 0.5}deg`,
+          transformOrigin: "50% 100%",
+          filter: `drop-shadow(${m.px(26)}px ${m.px(20)}px ${m.px(26)}px rgba(60,24,4,.38))`,
         }}
       >
-        <PosterType
-          enter="mask"
-          align="left"
-          delay={5 / FPS}
-          duration={0.36}
-          leading={0.864}
-          lines={[
-            { text: "TEM", size: CORPO },
-            { text: "DEPÓSITO", size: CORPO, at: 9 / FPS },
-          ]}
+        <Img
+          src={arquivo(
+            `imagens/${frame < SALTO ? "garrafa" : "garrafa-aberta"}.webp`,
+          )}
+          style={{ width: "100%", display: "block" }}
         />
       </div>
-      <AbsoluteFill
-        style={{
-          background: COR.ambar,
-          clipPath: `circle(${m.px(raio)}px at ${m.px(PONTO.x)}px ${m.px(PONTO.y)}px)`,
-        }}
+      <Splash
+        at={(SALTO - 1) / FPS}
+        origin={[0.5, BOCA.y / 1920]}
+        count={56}
+        power={2500}
+        spread={74}
+        size={50}
+        foam={0.75}
+        seed="espuma"
       />
-    </>
+    </div>
   );
 };
 

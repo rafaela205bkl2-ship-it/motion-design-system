@@ -1,0 +1,23 @@
+{
+  "arquivo": "4e594ef9-ScreenRecording_12-24-2026_14-46-42_1.mp4",
+  "conteiner": "mov,mp4,m4a,3gp,3g2,mj2",
+  "duracao_s": 13.865,
+  "tamanho_bytes": 22518154,
+  "video": {
+    "codec": "hevc",
+    "perfil": "Main",
+    "largura": 1640,
+    "altura": 2360,
+    "fps": 60.007,
+    "pix_fmt": "yuvj420p",
+    "bitrate": "12965999"
+  },
+  "audio": {
+    "codec": "aac",
+    "perfil": "LC",
+    "taxa": "44100",
+    "canais": 2,
+    "bitrate": "2067"
+  },
+  "decodificacao_ok": true
+}

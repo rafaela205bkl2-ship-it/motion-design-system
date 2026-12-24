@@ -1,0 +1,14 @@
+{
+  "aviso": "Métricas automáticas — confirme nos quadros antes de usar como padrão.",
+  "duracao_s": 10.52,
+  "mudancas_bruscas_s": [],
+  "mudancas_bruscas_nota": "Inclui cortes secos E transições muito rápidas (≤ 5 quadros, ex.: radiais). Confirme nos quadros.",
+  "eventos_visuais_s": [
+    3.87
+  ],
+  "intervalo_mediano_eventos_s": null,
+  "brilho_medio": 29.2,
+  "saturacao_media": 5.2,
+  "saturacao_desvio": 0.7,
+  "loudness_lufs": -70.0
+}

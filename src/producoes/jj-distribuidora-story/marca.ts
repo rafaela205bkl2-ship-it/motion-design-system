@@ -1,16 +1,24 @@
 /** Identidade da JJ Distribuidora: dados oficiais, paleta e tema. */
-import { loadFont as loadBigShoulders } from "@remotion/google-fonts/BigShoulders";
-import { loadFont as loadGabarito } from "@remotion/google-fonts/Gabarito";
+import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
+import { loadFont as loadOswald } from "@remotion/google-fonts/Oswald";
+import { loadFont as loadYellowtail } from "@remotion/google-fonts/Yellowtail";
 import { createTheme } from "../../motion";
 
-const titulo = loadBigShoulders("normal", {
-  weights: ["900"],
+const titulo = loadAnton("normal", {
+  weights: ["400"],
   subsets: ["latin", "latin-ext"],
 });
-const apoio = loadGabarito("normal", {
-  weights: ["500", "800"],
+const apoio = loadOswald("normal", {
+  weights: ["500", "600"],
   subsets: ["latin", "latin-ext"],
 });
+
+const manuscrita = loadYellowtail("normal", {
+  weights: ["400"],
+  subsets: ["latin", "latin-ext"],
+});
+/** Manuscrita de pincel: a fala, sempre por cima da letra condensada. */
+export const MANUSCRITA = manuscrita.fontFamily;
 
 export const DADOS = {
   whatsapp: "(75) 98180-0028",
@@ -31,7 +39,25 @@ export const COR = {
   queimado: "#B43F07",
   espuma: "#FFF4DC",
   whatsapp: "#25D366",
+  sombra: "#5E1A04",
+  rosa: "#E2557A",
+  turquesa: "#17A398",
+  turquesaEscuro: "#0C6E69",
+  amarelo: "#F6B21B",
+  azul: "#2459A8",
+  verde: "#3B8F4A",
+  vermelho: "#CF3A17",
 } as const;
+
+/** Cores do casario e das fitas. */
+export const FESTA = [
+  COR.rosa,
+  COR.turquesa,
+  COR.amarelo,
+  COR.azul,
+  COR.vermelho,
+  COR.verde,
+] as const;
 
 export const temaJJ = createTheme("vibrante", {
   palette: {
@@ -44,7 +70,7 @@ export const temaJJ = createTheme("vibrante", {
     glow: "#FFC74A",
   },
   fonts: { display: titulo.fontFamily, body: apoio.fontFamily },
-  weights: { display: 900, body: 800 },
+  weights: { display: 400, body: 600 },
   // os tempos das cenas já estão na grade da música
   motion: { speed: 1, intensity: 1 },
 });
@@ -54,7 +80,7 @@ export const FPS = 30;
 export const batida = (n: number) => (8 + 12 * n) / FPS;
 
 /** Início de cada cena na linha do tempo (já descontadas as transições). */
-export const INICIO = { c1: 0, c2: 50, c3: 99, c4: 147, c5: 231, c6: 280 };
+export const INICIO = { c1: 0, c2: 50, c3: 99, c4: 147, c5: 221, c6: 280 };
 /** Converte quadro global em segundos locais da cena. */
 export const local = (cena: keyof typeof INICIO, quadro: number) =>
   (quadro - INICIO[cena]) / FPS;

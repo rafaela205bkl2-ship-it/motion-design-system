@@ -25,11 +25,17 @@ export type CondensationProps = {
   /** Velocidade dos escorridos. */
   readonly speed?: number;
   readonly resolution?: number;
+  /**
+   * Desenha só o recorte: usa o alfa da imagem (WebP/PNG com alfa mínimo de 25%,
+   * para a cor de fundo sobreviver). Serve para pôr um texto atrás do objeto:
+   * a mesma cena sem `cutout`, o texto, e a cena de novo com `cutout`.
+   */
+  readonly cutout?: boolean;
 };
 
 const FRAGMENT = `
 precision highp float;
-uniform vec2 uRes,uImgRes,uFocus;uniform sampler2D uImg;uniform float uT,uAmt,uZoom,uDrop,uRef;
+uniform vec2 uRes,uImgRes,uFocus;uniform sampler2D uImg;uniform float uT,uAmt,uZoom,uDrop,uRef,uCut;
 float h1(vec2 p){p=fract(p*vec2(234.34,435.35));p+=dot(p,p+34.23);return fract(p.x*p.y);}
 vec2 h2(vec2 p){float n=h1(p);return vec2(n,h1(p+n+11.));}
 vec2 S;
@@ -66,7 +72,7 @@ void main(){
   rf+=vec3(1.,.98,.92)*smoothstep(.27,.1,length(d-vec2(-.34,.42)))*.95;
   c=mix(c,rf,smoothstep(0.,.12,n.z));
  }
- gl_FragColor=vec4(c,1.);
+ float k=uCut>.5?smoothstep(.3,.95,texture2D(uImg,uFocus+(uv-.5)*S).a):1.;gl_FragColor=vec4(c*k,k);
 }`;
 
 export const Condensation: React.FC<CondensationProps> = ({
@@ -78,6 +84,7 @@ export const Condensation: React.FC<CondensationProps> = ({
   refraction = 0.16,
   speed = 1,
   resolution = 1,
+  cutout = false,
 }) => {
   const frame = useCurrentFrame();
   const m = useMotion();
@@ -93,6 +100,7 @@ export const Condensation: React.FC<CondensationProps> = ({
         uFocus: [focus[0], 1 - focus[1]],
         uDrop: dropScale,
         uRef: refraction,
+        uCut: cutout ? 1 : 0,
       }}
     />
   );

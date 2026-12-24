@@ -1,75 +1,82 @@
-/** "E tem a JJ." — dentro da cerveja, com o JJ no letreiro da própria marca. */
+/** "E tem a JJ." — a cor explode, as fitas disparam e a tampinha assina o JJ. */
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
 import {
-  overshootProgress,
-  PosterType,
-  SparklingLiquid,
+  Backdrop,
+  Bunting,
+  Ribbons,
+  ScriptType,
   useMotion,
 } from "../../../motion";
-import { COR, FPS, local } from "../marca";
-import { GlifoJJ } from "../Logo";
-import { Em, Palco } from "./comum";
+import { COR, FESTA, FPS, local, MANUSCRITA } from "../marca";
+import { arquivo, Em, Palco } from "./comum";
 
 const Conteudo: React.FC = () => {
   const frame = useCurrentFrame();
   const m = useMotion();
-  const bate = (q: number) =>
-    overshootProgress({
-      frame: Math.max(0, frame - q),
-      fps: FPS,
-      durationInFrames: 9,
-      amount: 0.065,
-    });
-  const camera = interpolate(frame, [0, 59], [1, 1.07]);
+  const raios = m.px(2700);
   return (
     <>
-      <SparklingLiquid
-        level={interpolate(frame, [0, 22], [0.7, 0.885], {
-          extrapolateRight: "clamp",
-          easing: (t) => 1 - (1 - t) ** 3,
-        })}
-        foam={0.075}
-        bubbles={1}
-        turbulence={interpolate(frame, [0, 26], [1, 0.35], {
-          extrapolateRight: "clamp",
-        })}
-        speed={1.5}
-        timeOffset={3}
-      />
-      <div style={{ position: "absolute", inset: 0, scale: String(camera) }}>
-        <Em y={520}>
-          <PosterType
-            enter="mask"
-            delay={local("c2", 55)}
-            duration={0.34}
-            color={COR.espuma}
-            extrude={13}
-            extrudeColor="#6E2703"
-            lines={[{ text: "E TEM A", size: 288 }]}
-          />
-        </Em>
-        <Em y={840}>
-          <div
+      <Backdrop
+        color="#C2310C"
+        glows={[
+          { x: 0.5, y: 0.52, size: 1700, color: "#F07A12", opacity: 0.95 },
+        ]}
+        vignette={0.2}
+        grain={0.26}
+      >
+        <AbsoluteFill
+          style={{ alignItems: "center", justifyContent: "center" }}
+        >
+          <Img
+            src={arquivo("cordel/raios.svg")}
             style={{
-              filter: `drop-shadow(0 ${m.px(26)}px ${m.px(30)}px rgba(90,30,0,.45))`,
+              width: raios,
+              height: raios,
+              flexShrink: 0,
+              translate: `0 ${m.px(50)}px`,
+              rotate: `${frame * 0.35}deg`,
+              scale: String(0.7 + 0.3 * (1 - Math.exp(-frame / 5))),
             }}
-          >
-            <GlifoJJ
-              largura={840}
-              extrusao={16}
-              sombra="#6E2703"
-              p={[bate(15), bate(18)]}
-            />
-          </div>
-        </Em>
-      </div>
+          />
+        </AbsoluteFill>
+      </Backdrop>
+      <Ribbons
+        at={0.02}
+        origin={[0.5, 0.525]}
+        colors={FESTA}
+        text="ROLÊ BOM DA BAHIA"
+        count={11}
+        width={74}
+        length={1900}
+        speed={1500}
+      />
+      <Bunting
+        colors={FESTA}
+        at={local("c2", 58)}
+        from={20}
+        to={-30}
+        sag={70}
+      />
+      <Em y={318}>
+        <ScriptType
+          text={"E  tem  a"}
+          font={MANUSCRITA}
+          size={300}
+          color={COR.espuma}
+          shadow={14}
+          shadowColor={COR.sombra}
+          rotate={-7}
+          delay={local("c2", 60)}
+          duration={11 / FPS}
+        />
+      </Em>
     </>
   );
 };
 
 export const C2TemJJ: React.FC = () => (
-  <Palco fundo={COR.creme}>
+  <Palco fundo="#C2310C">
     <Conteudo />
   </Palco>
 );

@@ -225,9 +225,12 @@ Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `
 | Componente | Função |
 | --- | --- |
 | `SparklingLiquid` | cerveja procedural em WebGL: `level` (0–1), `foam`, `bubbles`, `turbulence` |
-| `Condensation` | imagem vista por vidro suado, com gotas que refratam; `amount` limpa ou embaça |
+| `Condensation` | imagem vista por vidro suado, com gotas que refratam; `amount` limpa ou embaça; `cutout` desenha só o objeto, para pôr letra atrás dele |
 | `Splash` | respingo com gravidade a partir de um ponto e de um instante |
 | `PosterType` | título em bloco com extrusão; entra por `mask`, `whip` ou `slam` |
+| `ScriptType` | palavra manuscrita que se escreve; cruza por cima do título condensado |
+| `Ribbons` | fitas com texto impresso que disparam de um ponto |
+| `Bunting` | varal de bandeirolas |
 | `RollingNumber` | dígitos rolando até o valor; aceita máscara de telefone |
 
 `SparklingLiquid` e `Condensation` precisam de WebGL no render: `--gl=angle`, ou `--gl=swangle` sem placa de vídeo, com `--timeout=120000`.
