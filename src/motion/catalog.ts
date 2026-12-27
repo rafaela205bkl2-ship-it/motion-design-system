@@ -373,6 +373,49 @@ export const catalog: CatalogEntry[] = [
     description: "Ciclo de cores dentro da cena por expansões radiais.",
     props: ["steps[{color, at}]", "origin", "duration", "easing", "softness"],
   },
+  {
+    name: "LivingSky",
+    kind: "camada",
+    file: "src/motion/layers/LivingSky.tsx",
+    description:
+      "Anima uma foto de céu: nuvens fluem a partir de um ponto e raios de luz tremulam (WebGL).",
+    props: ["src", "flow", "period", "origin", "rays", "intensity", "speed"],
+    example: '<LivingSky src={staticFile("ceu.jpg")} origin={[0.5, 0]} />',
+  },
+  {
+    name: "Mist",
+    kind: "camada",
+    file: "src/motion/layers/Mist.tsx",
+    description:
+      "Névoa procedural em faixa, para passar na frente de um objeto (WebGL).",
+    props: ["y", "spread", "color", "opacity", "drift", "size", "speed"],
+  },
+  {
+    name: "Sway",
+    kind: "componente",
+    file: "src/motion/object/Sway.tsx",
+    description:
+      "Balanço lento de um lado para o outro em torno de um pivô, sem deformar o objeto.",
+    props: [
+      "angle",
+      "shift",
+      "period",
+      "pivot",
+      "delay",
+      "easeIn",
+      "intensity",
+      "speed",
+    ],
+    example: "<Sway angle={1.4} period={5}><Retrato /></Sway>",
+  },
+  {
+    name: "WipeReveal",
+    kind: "componente",
+    file: "src/motion/object/WipeReveal.tsx",
+    description:
+      "Revela da esquerda para a direita com borda suave, como escrita à mão (imagem/SVG).",
+    props: ["delay", "duration", "easing", "softness", "speed"],
+  },
   // ------------------------------------------------------------ layout
   {
     name: "useLayout",

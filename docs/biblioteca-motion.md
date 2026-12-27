@@ -38,9 +38,9 @@ src/motion/
   catalog.ts           catálogo consultável (validado contra index.ts)
   MotionProvider.tsx   contexto de tema + useMotion() + useProgress()
   text/                TextReveal, TextSwap
-  object/              ObjectEnter
+  object/              ObjectEnter, Sway, WipeReveal
   transitions/         radialReveal, blurDissolve, motionTiming
-  layers/              Layer, Backdrop, KineticType, ColorBloom
+  layers/              Layer, Backdrop, KineticType, ColorBloom, LivingSky, Mist
   index.ts             ponto único de importação
 src/producoes/          produções: _runtime/ (roteiro → animatic) + uma pasta por produção
 src/demo/               demonstração (objetos originais, cenas, timeline.json)
@@ -184,6 +184,11 @@ Entrada de objeto com peso.
 
 Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `duration`, `easing`, `scaleFrom`, `rotateFrom`/`rotate`, `stretch` (esticamento proporcional à velocidade, que simula desfoque de movimento no eixo da tela), `blurFrom`, `float`/`floatPeriod` (flutuação em repouso), `exitAt`/`exitTo`, `intensity` e `speed`.
 
+### `Sway` e `WipeReveal`
+
+- `Sway`: balanço lento de um lado para o outro em torno de um pivô. O objeto se move inteiro, sem deformar (`angle`, `shift`, `period`, `pivot`).
+- `WipeReveal`: revela da esquerda para a direita com borda suave, para assinaturas em imagem ou SVG (`delay`, `duration`, `softness`).
+
 ### Transições
 
 ```tsx
@@ -207,6 +212,8 @@ Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `
 | --- | --- |
 | `Layer` | plano de profundidade: `depth` 0 (foco) a 1 (fundo) controla desfoque, deriva com paralaxe e empilhamento |
 | `Backdrop` | fundo: cor, brilhos radiais em movimento lento, vinheta e granulação procedural |
+| `LivingSky` | anima uma foto de céu: nuvens fluem e raios de luz tremulam (WebGL; renderize com `--gl=swangle` sem GPU) |
+| `Mist` | névoa em faixa, na frente de um objeto (WebGL) |
 | `KineticType` | padrão tipográfico em fileiras alternadas (vazado nas ímpares) |
 | `ColorBloom` | ciclo de cores dentro da cena, por expansões radiais |
 

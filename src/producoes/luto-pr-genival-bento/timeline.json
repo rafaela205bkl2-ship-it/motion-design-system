@@ -1,0 +1,16 @@
+{
+  "titulo": "Luto Pr. Genival Bento",
+  "slug": "luto-pr-genival-bento",
+  "fps": 30,
+  "estilo": "calmo",
+  "trilha": null,
+  "cenas": [
+    {
+      "id": "cena-1",
+      "nome": "Homenagem",
+      "duracao": 12,
+      "imagem": "imagens/pessoa.png",
+      "visual": "nuvens e raios em movimento, retrato balança suave; aos 2 s surgem LUTO, o nome, as datas e o logotipo"
+    }
+  ]
+}

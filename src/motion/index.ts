@@ -52,6 +52,10 @@ export type {
   ObjectMotion,
   EnterFrom,
 } from "./object/ObjectEnter";
+export { Sway } from "./object/Sway";
+export type { SwayProps } from "./object/Sway";
+export { WipeReveal } from "./object/WipeReveal";
+export type { WipeRevealProps } from "./object/WipeReveal";
 
 // Transições
 export { radialReveal } from "./transitions/radialReveal";
@@ -69,6 +73,10 @@ export { KineticType } from "./layers/KineticType";
 export type { KineticTypeProps } from "./layers/KineticType";
 export { ColorBloom } from "./layers/ColorBloom";
 export type { ColorBloomProps, BloomStep } from "./layers/ColorBloom";
+export { LivingSky } from "./layers/LivingSky";
+export type { LivingSkyProps } from "./layers/LivingSky";
+export { Mist } from "./layers/Mist";
+export type { MistProps } from "./layers/Mist";
 
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";
