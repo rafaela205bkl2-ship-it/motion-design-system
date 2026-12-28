@@ -163,6 +163,12 @@
    "particulas": [
     "petals"
    ],
+   "rosto": [
+    0.508,
+    0.405,
+    0.092,
+    0.185
+   ],
    "corpo": {
     "limite": [
      0.3,
@@ -674,6 +680,12 @@
    ],
    "particulas": [
     "sparkles"
+   ],
+   "rosto": [
+    0.503,
+    0.405,
+    0.088,
+    0.185
    ],
    "corpo": {
     "limite": [

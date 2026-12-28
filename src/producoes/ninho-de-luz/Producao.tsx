@@ -64,7 +64,7 @@ const QUANTIDADE: Record<ParticleKind, number> = {
 };
 
 /** Clipe animado + partículas da cena. Memórias ganham luz dourada e vinheta clara. */
-const CenaVideo: React.FC<CenaProps> = ({ cena, slug }) => {
+export const CenaVideo: React.FC<CenaProps> = ({ cena, slug }) => {
   const extra = extras.get(cena.id);
   return (
     <MotionProvider theme={tema}>
@@ -101,7 +101,7 @@ const CenaVideo: React.FC<CenaProps> = ({ cena, slug }) => {
 const cenas = Object.fromEntries(timeline.cenas.map((c) => [c.id, CenaVideo]));
 
 /** Letreiro de abertura/encerramento, com sombra para ler sobre qualquer fundo. */
-const Letreiro: React.FC<{
+export const Letreiro: React.FC<{
   readonly texto: string;
   readonly size: number;
   readonly topo: number;

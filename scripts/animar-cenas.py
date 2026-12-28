@@ -6,7 +6,7 @@
 O personagem (máscara) é separado do cenário: o fundo é reconstruído atrás dele,
 então a cerca e as flores ficam firmes enquanto só ele se mexe.
 
-Para cada cena do JSON gera um MP4 1920x1080 a 30 fps. Coordenadas são frações
+Para cada cena do JSON gera um MP4 1920x1080 a 30 fps (ou outro, com --formato). Coordenadas são frações
 (0-1) da imagem; tempos em segundos; a batida (`bpm`, `inicioBatida`) rege os
 movimentos ritmados. Movimentos disponíveis em cada cena:
 
@@ -31,7 +31,8 @@ import numpy as np
 
 W, H, FPS = 1920, 1080, 30
 LW, LH = 640, 360
-AR = 16 / 9
+AR = 16 / 9  # proporção das imagens de origem
+LARG = 1.0  # fração da largura da imagem que cabe no quadro com zoom 1 (menor no vertical)
 
 
 def smooth(x):
@@ -185,9 +186,9 @@ def renderiza(args):
         p = t / cena["dur"]
         e = 0.6 * p + 0.4 * (0.5 - 0.5 * math.cos(math.pi * p))
         cx, cy, z = [c[i] + (c[i + 3] - c[i]) * e for i in range(3)]
-        cx = min(max(cx, 0.5 / z), 1 - 0.5 / z)
+        cx = min(max(cx, 0.5 * LARG / z), 1 - 0.5 * LARG / z)
         cy = min(max(cy, 0.5 / z), 1 - 0.5 / z)
-        X0, Y0 = cx + (ox - 0.5) / z, cy + (oy - 0.5) / z
+        X0, Y0 = cx + (ox - 0.5) * LARG / z, cy + (oy - 0.5) / z
         q, sent = (e - 0.5) * 2, cena.get("dir", 1)
 
         def camera(D):
@@ -319,7 +320,11 @@ if __name__ == "__main__":
     ap.add_argument("--so")
     ap.add_argument("--processos", type=int, default=4)
     ap.add_argument("--passo", type=int, default=1, help="renderiza 1 a cada N quadros (prévia)")
+    ap.add_argument("--formato", default="1920x1080", help="tamanho do vídeo, ex.: 1080x1920")
     a = ap.parse_args()
+    W, H = map(int, a.formato.split("x"))
+    LARG = min(1.0, W / H / AR)
+    LW, LH = (640, 360) if W >= H else (360, 640)
     cfg = json.load(open(a.json))
     os.makedirs(a.saida, exist_ok=True)
     cenas = [c for c in cfg["cenas"] if not a.so or c["id"] in a.so.split(",")]

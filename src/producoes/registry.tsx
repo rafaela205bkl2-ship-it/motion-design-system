@@ -11,6 +11,7 @@ import {
   Producao as PNinhoDeLuz,
 } from "./ninho-de-luz/Producao";
 // </importacoes-producoes>
+import { SHORTS, Short, duracaoShort } from "./ninho-de-luz/Shorts";
 
 export const Producoes: React.FC = () => {
   return (
@@ -25,6 +26,18 @@ export const Producoes: React.FC = () => {
         height={1080}
       />
       {/* </composicoes-producoes> */}
+      {SHORTS.map((s) => (
+        <Composition
+          key={s.id}
+          id={`ninho-de-luz-${s.id}`}
+          component={Short}
+          defaultProps={{ id: s.id }}
+          durationInFrames={duracaoShort(s)}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      ))}
     </Folder>
   );
 };
