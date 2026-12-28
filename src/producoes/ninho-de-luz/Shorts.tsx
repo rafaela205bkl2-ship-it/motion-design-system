@@ -72,7 +72,12 @@ export const Short: React.FC<{ readonly id: string }> = ({ id }) => {
         <Captions cues={s.legendas} size={74} bottom={420} />
         <Sequence from={final} name="Convite">
           <Letreiro
-            texto={"Música completa\n*no canal*"}
+            // no short-2 o texto cai sobre o pintinho: amarelo não teria leitura
+            texto={
+              s.id === "short-2"
+                ? "Música completa\nno canal"
+                : "Música completa\n*no canal*"
+            }
             size={100}
             topo={175}
             sai={9}
