@@ -329,7 +329,7 @@ visual: imagem g44, entra em 153.40 s
 duração: 3.7667
 vídeo: videos/cena-54.mp4
 transição: dissolve
-visual: imagem o5, entra em 156.20 s
+visual: imagem g42, entra em 156.20 s
 
 ## Cena 55 — respirar devagar...
 duração: 2.9667
