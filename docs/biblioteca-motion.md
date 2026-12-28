@@ -118,7 +118,7 @@ Combinações prontas, escolhidas por nome (`src/motion/presets.ts`). Qualquer p
 | --- | --- |
 | `textPresets` | `titulo`, `impacto`, `frase`, `suave`, `rotulo`, `reverso` |
 | `objectPresets` | `queda`, `pop`, `deslizeEsquerda`, `deslizeDireita`, `subida`, `flutuante` |
-| `transitionPreset(nome, {fps, origin, ringColor, through})` | `radial-rapido`, `radial-suave`, `dissolve`, `fade-branco` |
+| `transitionPreset(nome, {fps, origin, ringColor, through, fullBleed})` | `radial-rapido`, `radial-suave`, `dissolve`, `fade-branco` |
 
 ```tsx
 <TextReveal {...textPresets.impacto} text="Energia" delay={0.2} />

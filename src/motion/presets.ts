@@ -101,9 +101,17 @@ export const transitionPreset = (
     origin?: [number, number];
     ringColor?: string;
     through?: string;
+    /** Cenas que cobrem a tela inteira: dissolve sem escurecer nem mostrar bordas. */
+    fullBleed?: boolean;
   },
 ): PresetTransition => {
-  const { fps, origin = [0.5, 0.5], ringColor, through = "#FFFFFF" } = opts;
+  const {
+    fps,
+    origin = [0.5, 0.5],
+    ringColor,
+    through = "#FFFFFF",
+    fullBleed,
+  } = opts;
   const out = (presentation: unknown, timing: TransitionTiming) => ({
     presentation: presentation as TransitionPresentation<
       Record<string, unknown>
@@ -134,7 +142,7 @@ export const transitionPreset = (
       );
     case "dissolve":
       return out(
-        blurDissolve({ blur: 30, scale: 0.05 }),
+        blurDissolve({ blur: 30, scale: 0.05, fullBleed }),
         motionTiming({
           fps,
           duration: "dissolve",
@@ -147,6 +155,7 @@ export const transitionPreset = (
           blur: 34,
           through,
           throughStrength: 0.95,
+          fullBleed,
         }),
         motionTiming({
           fps,

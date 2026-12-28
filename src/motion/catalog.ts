@@ -309,7 +309,7 @@ export const catalog: CatalogEntry[] = [
     file: "src/motion/transitions/blurDissolve.tsx",
     description:
       "Dissolve com desfoque; com `through`, passa por uma cor (fade para branco).",
-    props: ["blur", "scale", "through", "throughStrength"],
+    props: ["blur", "scale", "through", "throughStrength", "fullBleed"],
   },
   {
     name: "motionTiming",

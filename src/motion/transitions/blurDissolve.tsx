@@ -14,6 +14,11 @@ export type BlurDissolveProps = {
   through?: string;
   /** Opacidade máxima da cor intermediária (0–1). */
   throughStrength?: number;
+  /**
+   * Para cenas que cobrem a tela inteira (foto, vídeo): a que sai continua opaca por
+   * baixo e a ampliação compensa o desfoque, sem escurecer o quadro nem as bordas.
+   */
+  fullBleed?: boolean;
 };
 
 const BlurDissolvePresentation: React.FC<
@@ -31,16 +36,20 @@ const BlurDissolvePresentation: React.FC<
     scale = 0.04,
     through,
     throughStrength = 0.9,
+    fullBleed = false,
   } = passedProps;
+
+  // o desfoque deixa ~2x o raio transparente em cada borda
+  const cover = (b: number) => 1 + (4 * b) / Math.min(width, height);
 
   if (presentationDirection === "exiting") {
     const b = blur * unit * p;
     return (
       <AbsoluteFill
         style={{
-          opacity: through ? 1 : 1 - p,
+          opacity: through || fullBleed ? 1 : 1 - p,
           filter: b > 0.05 ? `blur(${b}px)` : undefined,
-          scale: String(1 + scale * p),
+          scale: String(fullBleed ? cover(b) + scale * p : 1 + scale * p),
         }}
       >
         {children}
@@ -61,7 +70,7 @@ const BlurDissolvePresentation: React.FC<
         style={{
           opacity: enterOpacity,
           filter: b > 0.05 ? `blur(${b}px)` : undefined,
-          scale: String(1 - scale * (1 - p)),
+          scale: String(fullBleed ? cover(b) : 1 - scale * (1 - p)),
         }}
       >
         {children}

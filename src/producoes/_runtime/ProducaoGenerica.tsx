@@ -197,6 +197,7 @@ export const ProducaoGenerica: React.FC<{
       const tr = transitionPreset(t, {
         fps: tl.fps,
         ringColor: next.palette.accent,
+        fullBleed: Boolean(cena.video && tl.cenas[i + 1].video),
       });
       items.push(
         <TransitionSeries.Transition

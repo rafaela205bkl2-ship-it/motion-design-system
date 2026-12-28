@@ -16,6 +16,7 @@ movimentos ritmados. Movimentos disponíveis em cada cena:
   asas   [{ombro, c, r, graus, fase, vel}]  rotação em torno do ombro
   cabeca {c, r, graus}                inclinação suave
   olhos  [[cx, cy, rx, ry, ang], ...]  piscadas (instantes em `pisca`)
+  rosto  [cx, cy, rx, ry]  elipse que nunca acompanha as asas
   dorme  instante em que a imagem funde com `<img>b.jpg` (mesma cena, olhos fechados)
   voa    [[cx, cy, r], ...]           borboletas: bate asas e flutua
   flutua amplitude da flutuação do personagem (cenas de sonho)
@@ -271,7 +272,11 @@ def renderiza(args):
                 n2 = math.hypot(vx, vy)
                 px, py = (U - o[0]) * AR, V - o[1]
                 u, lado = (px * vx + py * vy) / n2 / n2, np.abs(px * vy - py * vx) / n2
-                return smooth(u / 0.45) * smooth((asa.get("alcance", 2.4) - u) / 0.3) * smooth((1.3 - lado / asa.get("larg", asa["r"][1] * 1.1)) / 0.3)
+                w = smooth(u / 0.45) * smooth((asa.get("alcance", 2.4) - u) / 0.3) * smooth((1.3 - lado / asa.get("larg", asa["r"][1] * 1.1)) / 0.3)
+                if "rosto" in cena:  # o rosto nunca acompanha a asa
+                    cx, cy, rx, ry = cena["rosto"]
+                    w = w * smooth((np.hypot((U - cx) / rx, (V - cy) / ry) - 1.0) / 0.06)
+                return w
 
             def compoe(base, U, V, peso):
                 al = np.clip(amostra(alfa, U, V, cv2.BORDER_REPLICATE), 0, 1)
