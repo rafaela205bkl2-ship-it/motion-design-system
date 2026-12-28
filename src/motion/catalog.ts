@@ -373,6 +373,45 @@ export const catalog: CatalogEntry[] = [
     description: "Ciclo de cores dentro da cena por expansões radiais.",
     props: ["steps[{color, at}]", "origin", "duration", "easing", "softness"],
   },
+  {
+    name: "Particles",
+    kind: "camada",
+    file: "src/motion/layers/Particles.tsx",
+    description:
+      "Partículas ambientais: vaga-lumes, pétalas, brilhos, poeira de luz e estrelas.",
+    props: [
+      "kind",
+      "count",
+      "size",
+      "colors",
+      "opacity",
+      "area",
+      "seed",
+      "delay",
+      "speed",
+    ],
+    example: '<Particles kind="fireflies" count={20} />',
+  },
+  {
+    name: "Captions",
+    kind: "componente",
+    file: "src/motion/text/Captions.tsx",
+    description:
+      "Legenda padrão de vídeo: branca com contorno, na base, sincronizada por tempo.",
+    props: [
+      "cues[{text, start, end}]",
+      "delay",
+      "duration",
+      "easing",
+      "size",
+      "color",
+      "outline",
+      "bottom",
+      "speed",
+    ],
+    example:
+      '<Captions cues={[{ text: "Olá!", start: 1, end: 2.5 }]} size={58} />',
+  },
   // ------------------------------------------------------------ layout
   {
     name: "useLayout",

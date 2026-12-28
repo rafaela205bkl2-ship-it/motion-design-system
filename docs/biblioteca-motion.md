@@ -40,13 +40,13 @@ src/motion/
   text/                TextReveal, TextSwap
   object/              ObjectEnter
   transitions/         radialReveal, blurDissolve, motionTiming
-  layers/              Layer, Backdrop, KineticType, ColorBloom
+  layers/              Layer, Backdrop, KineticType, ColorBloom, Particles
   index.ts             ponto único de importação
 src/producoes/          produções: _runtime/ (roteiro → animatic) + uma pasta por produção
 src/demo/               demonstração (objetos originais, cenas, timeline.json)
 src/lib/layout.ts       useLayout, px(), pick(), área segura (compartilhado)
 src/lib/components/     biblioteca v1 (legado: não use em produções novas)
-scripts/                nova-producao, catalogo, analisar-referencia, gerar-trilha
+scripts/                nova-producao, catalogo, analisar-referencia, gerar-trilha, animar-cenas
 ```
 
 > **v1 × v2:** `src/lib/components` (Title, Paragraph, Counter… e as cenas antigas em `src/scenes`) é a primeira versão, mantida para não quebrar as composições antigas da pasta **Video**. Produções novas usam **só `src/motion`**. Contadores e cards de dados da v1 ainda não têm equivalente na v2 (veja as pendências).
@@ -209,6 +209,9 @@ Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `
 | `Backdrop` | fundo: cor, brilhos radiais em movimento lento, vinheta e granulação procedural |
 | `KineticType` | padrão tipográfico em fileiras alternadas (vazado nas ímpares) |
 | `ColorBloom` | ciclo de cores dentro da cena, por expansões radiais |
+| `Particles` | vaga-lumes, pétalas, brilhos, poeira de luz e estrelas (`kind`) |
+
+**Legenda:** `Captions` mostra a legenda padrão (branca, com contorno) a partir de `cues` com início e fim em segundos.
 
 ```tsx
 <AbsoluteFill>

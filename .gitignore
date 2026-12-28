@@ -30,3 +30,6 @@ npm-debug.log*
 .idea
 *.swp
 Thumbs.db
+
+# Clipes gerados por scripts/animar-cenas.py (reproduzíveis a partir das imagens)
+public/producoes/*/videos/*.mp4

@@ -44,6 +44,8 @@ export type {
 } from "./text/TextReveal";
 export { TextSwap } from "./text/TextSwap";
 export type { TextSwapProps, TextSwapItem } from "./text/TextSwap";
+export { Captions } from "./text/Captions";
+export type { CaptionsProps, CaptionCue } from "./text/Captions";
 
 // Objetos
 export { ObjectEnter } from "./object/ObjectEnter";
@@ -69,6 +71,8 @@ export { KineticType } from "./layers/KineticType";
 export type { KineticTypeProps } from "./layers/KineticType";
 export { ColorBloom } from "./layers/ColorBloom";
 export type { ColorBloomProps, BloomStep } from "./layers/ColorBloom";
+export { Particles } from "./layers/Particles";
+export type { ParticlesProps, ParticleKind } from "./layers/Particles";
 
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";
