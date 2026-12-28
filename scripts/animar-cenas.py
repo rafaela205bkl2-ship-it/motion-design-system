@@ -64,17 +64,19 @@ def fecha_palpebra(img, olho, k):
     u = (dx * math.cos(a) + dy * math.sin(a)) / rx
     v = (-dx * math.sin(a) + dy * math.cos(a)) / ry
     d = np.sqrt(u * u + v * v)
-    # cor: mediana da penugem num anel em volta do olho
-    anel = roi[(d > 1.12) & (d < 1.4)]
-    lum = anel.sum(1)
-    cor = np.median(anel[lum > np.percentile(lum, 45)], axis=0)
+    # penugem que cobre o olho: interpolada a partir do entorno
+    f = 4
+    peq = cv2.resize(roi.astype(np.uint8), None, fx=1 / f, fy=1 / f, interpolation=cv2.INTER_AREA)
+    furo = (cv2.resize(d, (peq.shape[1], peq.shape[0]), interpolation=cv2.INTER_AREA) < 1.22).astype(np.uint8)
+    pele = cv2.GaussianBlur(cv2.inpaint(peq, furo, 4, cv2.INPAINT_NS), (0, 0), 2)
+    pele = cv2.resize(pele, (roi.shape[1], roi.shape[0]), interpolation=cv2.INTER_CUBIC).astype(np.float32)
     borda = -1.05 + 1.65 * k + 0.32 * k * (1 - u * u)  # curva para baixo quando fecha
-    dentro = np.clip((1.04 - d) * rx * 0.35, 0, 1)
+    dentro = smooth((1.1 - d) / 0.16)
     m = dentro * np.clip((borda - v) * ry * 0.35, 0, 1)
-    sombra = 0.9 + 0.1 * np.clip((borda - v) / 1.2, 0, 1) - 0.05 * u * u
+    sombra = 0.93 + 0.07 * np.clip((borda - v) / 1.0, 0, 1)
     grao = cv2.GaussianBlur(np.random.default_rng(3).normal(0, 9, v.shape).astype(np.float32), (0, 0), 1.2)
-    lid = cor[None, None] * sombra[..., None] + grao[..., None]
-    esp = 0.075 + 0.03 * k
+    lid = pele * sombra[..., None] + grao[..., None]
+    esp = 0.08 + 0.05 * k
     cilio = dentro * np.exp(-(((v - borda) / esp) ** 2)) * np.clip(1.15 - np.abs(u) ** 4, 0, 1)
     # com o olho fechado, tudo abaixo da pálpebra também vira penugem
     fim = smooth(np.float32((k - 0.75) / 0.25)) * dentro
@@ -98,7 +100,7 @@ def piscada(t, instantes):
 
 
 def separa(img, prof, masc, voa, pronto=None):
-    """Devolve (fundo sem personagem, profundidade do fundo, alfa, profundidade do personagem)."""
+    """Devolve (fundo limpo, profundidade do fundo, alfa do personagem, alfa das borboletas, profundidade do personagem)."""
     h, w = img.shape[:2]
     a = np.zeros((h, w), np.float32) if masc is None else masc.astype(np.float32) / 255
     mh, mw = h // 3, w // 3
@@ -108,7 +110,7 @@ def separa(img, prof, masc, voa, pronto=None):
     for bx, by, br in voa:
         cv2.ellipse(buraco, (int(bx * mw), int(by * mh)), (int(br * mw * 1.15), int(br * mw * 1.15)), 0, 0, 360, 1, -1)
     if not buraco.any():
-        return img, prof, None, 0.6
+        return img, prof, None, None, 0.6
     if pronto is not None:  # fundo já reconstruído por um modelo de inpainting
         limpo = pronto
     else:
@@ -117,18 +119,19 @@ def separa(img, prof, masc, voa, pronto=None):
         b = cv2.GaussianBlur(cv2.resize(buraco.astype(np.float32), (w, h)), (0, 0), 3)[..., None]
         limpo = np.clip(img * (1 - b) + fundo * b, 0, 255).astype(np.uint8)
     # borboletas: alfa pela diferença entre a imagem e o fundo reconstruído
+    av = np.zeros_like(a)
     for bx, by, br in voa:
         R = int(br * w * 1.1)
         x0, x1, y0, y1 = max(0, int(bx * w) - R), min(w, int(bx * w) + R), max(0, int(by * h) - R), min(h, int(by * h) + R)
         dif = np.abs(img[y0:y1, x0:x1].astype(np.float32) - limpo[y0:y1, x0:x1]).max(2)
         dif = cv2.GaussianBlur(cv2.morphologyEx(smooth((dif - 22) / 45), cv2.MORPH_CLOSE, np.ones((9, 9))), (0, 0), 1)
-        a[y0:y1, x0:x1] = np.maximum(a[y0:y1, x0:x1], dif)
+        av[y0:y1, x0:x1] = np.maximum(av[y0:y1, x0:x1], dif * (a[y0:y1, x0:x1] < 0.1))
     ph, pw = prof.shape
     ap = cv2.resize(a, (pw, ph))
     dp = float(np.median(prof[ap > 0.8])) if (ap > 0.8).any() else 0.6
     pf = cv2.inpaint((cv2.resize(prof, (mw, mh)) * 255).astype(np.uint8), buraco, 5, cv2.INPAINT_TELEA)
     pf = cv2.GaussianBlur(cv2.resize(pf, (pw, ph)).astype(np.float32) / 255, (0, 0), 7)
-    return limpo, pf, a, dp
+    return limpo, pf, a, av if len(voa) else None, dp
 
 
 def renderiza(args):
@@ -147,7 +150,7 @@ def renderiza(args):
             fx = slice(int(lim[1] * ih), int(lim[3] * ih)), slice(int(lim[0] * iw), int(lim[2] * iw))
             m2[fx] = masc[fx]
             masc = m2
-    fundo, prof, alfa, dpers = separa(
+    fundo, prof, alfa, alfa_voa, dpers = separa(
         img, prof, masc, cena.get("voa", []), cv2.imread(os.path.join(dfundo, cena["img"] + ".jpg")) if dfundo else None)
     corpo = dict(cena["corpo"]) if cena.get("corpo") else None
     if corpo and "c" not in corpo:  # caixa do personagem a partir da máscara
@@ -232,32 +235,49 @@ def renderiza(args):
                 a, b = gira(X, Y, (cab["c"][0], cab["c"][1] + cab["r"][1]), math.radians(cab.get("graus", 2)) * math.sin(fase / 2 + 0.6))
                 dX += wr * a
                 dY += wr * b
-            for asa in cena.get("asas", []):
-                o, c1 = asa["ombro"], asa["c"]
-                vx, vy = (c1[0] - o[0]) * AR, c1[1] - o[1]
-                # o giro cresce do ombro para a ponta, sem puxar a bochecha
-                proj = ((X - o[0]) * AR * vx + (Y - o[1]) * vy) / (vx * vx + vy * vy)
-                wr = elipse(X, Y, c1, asa["r"], 0.25) * smooth(proj / 0.9)
-                ang = math.radians(asa["graus"]) * math.sin(fase * asa.get("vel", 2) + asa.get("fase", 0))
-                a, b = gira(X, Y, o, ang)
-                dX += wr * a
-                dY += wr * b
-            for i, (bx, by, br) in enumerate(cena.get("voa", [])):
-                wr = elipse(X, Y, (bx, by), (br * 1.2, br * 1.2 * AR), 0.5)
-                bate = 0.5 - 0.5 * math.cos(t * (17 + 2.3 * (i % 3)) + i * 1.7)
-                dX -= wr * 0.42 * bate * (X - bx) / (1 - 0.42 * bate)
-                dX += wr * 0.006 * math.sin(t * 1.9 + i * 2.1)
-                dY += wr * 0.010 * math.sin(t * 2.7 + i * 1.3)
             fonte = img
             kp = piscada(t, cena.get("pisca", []))
             if kp > 0.02 and cena.get("olhos"):
                 fonte = img.copy()
                 for o in cena["olhos"]:
                     fecha_palpebra(fonte, o, kp)
-            pers = amostra(fonte, X - dX, Y - dY)
-            al = amostra(alfa, X - dX, Y - dY, cv2.BORDER_REPLICATE)
-            al = np.clip(al, 0, 1)[..., None]
-            out = (out * (1 - al) + pers * al + 0.5).astype(np.uint8)
+            SX, SY = X - dX, Y - dY
+            if alfa_voa is not None:  # borboletas: camada própria, atrás do personagem
+                vX, vY = np.zeros_like(X), np.zeros_like(Y)
+                for i, (bx, by, br) in enumerate(cena.get("voa", [])):
+                    wr = elipse(X, Y, (bx, by), (br * 1.2, br * 1.2 * AR), 0.5)
+                    bate = 0.5 - 0.5 * math.cos(t * (17 + 2.3 * (i % 3)) + i * 1.7)
+                    vX -= wr * 0.42 * bate * (X - bx) / (1 - 0.42 * bate)
+                    vX += wr * 0.006 * math.sin(t * 1.9 + i * 2.1)
+                    vY += wr * 0.010 * math.sin(t * 2.7 + i * 1.3)
+                al = np.clip(amostra(alfa_voa, X - vX, Y - vY, cv2.BORDER_REPLICATE), 0, 1)[..., None]
+                out = out * (1 - al) + amostra(img, X - vX, Y - vY) * al
+
+            def peca(asa, U, V):
+                """Peso da asa em coordenadas da imagem: do ombro para fora, numa faixa."""
+                o, c1 = asa["ombro"], asa["c"]
+                vx, vy = (c1[0] - o[0]) * AR, c1[1] - o[1]
+                n2 = math.hypot(vx, vy)
+                px, py = (U - o[0]) * AR, V - o[1]
+                u, lado = (px * vx + py * vy) / n2 / n2, np.abs(px * vy - py * vx) / n2
+                return smooth(u / 0.45) * smooth((asa.get("alcance", 2.4) - u) / 0.3) * smooth((1.3 - lado / asa.get("larg", asa["r"][1] * 1.1)) / 0.3)
+
+            def compoe(base, U, V, peso):
+                al = np.clip(amostra(alfa, U, V, cv2.BORDER_REPLICATE), 0, 1)
+                if peso is not None:
+                    al = al * np.clip(cv2.resize(peso.astype(np.float32), (W, H)), 0, 1)
+                al = al[..., None]
+                return base * (1 - al) + amostra(fonte, U, V) * al
+
+            asas = cena.get("asas", [])
+            corpo_sem_asas = None
+            for asa in asas:  # cada asa gira rígida, atrás do corpo
+                ang = math.radians(asa["graus"]) * math.sin(fase * asa.get("vel", 2) + asa.get("fase", 0))
+                a, b = gira(SX, SY, asa["ombro"], -ang)
+                out = compoe(out, SX + a, SY + b, 2.5 * peca(asa, SX + a, SY + b))
+                resto = np.clip(2.5 * (1 - peca(asa, SX, SY)), 0, 1)  # sobreposição evita frestas
+                corpo_sem_asas = resto if corpo_sem_asas is None else corpo_sem_asas * resto
+            out = (compoe(out, SX, SY, corpo_sem_asas) + 0.5).astype(np.uint8)
             X, Y = X0, Y0
         if cena.get("luz"):
             tre = 0.6 * math.sin(t * 7.3) + 0.4 * math.sin(t * 12.7 + 1) + 0.5 * math.sin(t * 2.9)
