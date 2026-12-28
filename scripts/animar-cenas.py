@@ -16,6 +16,7 @@ movimentos ritmados. Movimentos disponíveis em cada cena:
   asas   [{ombro, c, r, graus, fase, vel}]  rotação em torno do ombro
   cabeca {c, r, graus}                inclinação suave
   olhos  [[cx, cy, rx, ry, ang], ...]  piscadas (instantes em `pisca`)
+  dorme  instante em que a imagem funde com `<img>b.jpg` (mesma cena, olhos fechados)
   voa    [[cx, cy, r], ...]           borboletas: bate asas e flutua
   flutua amplitude da flutuação do personagem (cenas de sonho)
   folhas intensidade do vento | agua [cx, cy, rx, ry] ondulação
@@ -50,7 +51,7 @@ def gira(X, Y, o, ang):
     return (c * dx - s * dy - dx) / AR, s * dx + c * dy - dy
 
 
-def fecha_palpebra(img, olho, k):
+def fecha_palpebra(img, olho, k, alfa=None):
     """Desce a pálpebra (k 0-1) com a cor da penugem ao redor do olho."""
     h, w = img.shape[:2]
     cx, cy, rx, ry, *resto = olho
@@ -68,9 +69,12 @@ def fecha_palpebra(img, olho, k):
     f = 4
     peq = cv2.resize(roi.astype(np.uint8), None, fx=1 / f, fy=1 / f, interpolation=cv2.INTER_AREA)
     furo = (cv2.resize(d, (peq.shape[1], peq.shape[0]), interpolation=cv2.INTER_AREA) < 1.22).astype(np.uint8)
+    if alfa is not None:  # não puxa cor do cenário quando o olho está na borda do rosto
+        fora = cv2.resize(alfa[y0:y1, x0:x1], (peq.shape[1], peq.shape[0]), interpolation=cv2.INTER_AREA) < 0.95
+        furo = np.maximum(furo, cv2.dilate(fora.astype(np.uint8), np.ones((3, 3))))
     pele = cv2.GaussianBlur(cv2.inpaint(peq, furo, 4, cv2.INPAINT_NS), (0, 0), 2)
     pele = cv2.resize(pele, (roi.shape[1], roi.shape[0]), interpolation=cv2.INTER_CUBIC).astype(np.float32)
-    borda = -1.05 + 1.65 * k + 0.32 * k * (1 - u * u)  # curva para baixo quando fecha
+    borda = -1.05 + 1.65 * k + (0.32 * k - 1.5 * k * (1 - k)) * (1 - u * u)  # arqueada no caminho (sem ar de bravo), para baixo ao fechar
     dentro = smooth((1.1 - d) / 0.16)
     m = dentro * np.clip((borda - v) * ry * 0.35, 0, 1)
     sombra = 0.93 + 0.07 * np.clip((borda - v) / 1.0, 0, 1)
@@ -139,10 +143,13 @@ def renderiza(args):
     cv2.setNumThreads(1)
     img = cv2.imread(os.path.join(dimg, cena["img"] + ".jpg"))
     ih, iw = img.shape[:2]
+    img_b = None
+    if "dorme" in cena:
+        img_b = cv2.imread(os.path.join(dimg, cena["img"] + "b.jpg"))
     prof = cv2.imread(os.path.join(dprof, cena["img"] + ".png"), 0).astype(np.float32) / 255
     prof = cv2.GaussianBlur(cv2.dilate(prof, np.ones((9, 9))), (0, 0), 9)
     masc = None
-    if cena.get("corpo"):
+    if "corpo" in cena:
         masc = cv2.imread(os.path.join(dmasc, cena["img"] + ".png"), 0)
         lim = cena["corpo"].get("limite")  # [x0, y0, x1, y1]: descarta o que não é o personagem
         if lim:
@@ -152,7 +159,7 @@ def renderiza(args):
             masc = m2
     fundo, prof, alfa, alfa_voa, dpers = separa(
         img, prof, masc, cena.get("voa", []), cv2.imread(os.path.join(dfundo, cena["img"] + ".jpg")) if dfundo else None)
-    corpo = dict(cena["corpo"]) if cena.get("corpo") else None
+    corpo = dict(cena["corpo"]) if "corpo" in cena else None
     if corpo and "c" not in corpo:  # caixa do personagem a partir da máscara
         ys, xs = np.where(cv2.resize(masc, (320, 180)) > 128)
         x0, x1, y0, y1 = np.percentile(xs, 1) / 320, np.percentile(xs, 99) / 320, ys.min() / 180, ys.max() / 180
@@ -237,10 +244,14 @@ def renderiza(args):
                 dY += wr * b
             fonte = img
             kp = piscada(t, cena.get("pisca", []))
+            if img_b is not None:  # adormece: funde com a versão de olhos fechados
+                kb = float(smooth(np.float32((t - cena["dorme"]) / 0.7)))
+                if kb > 0:
+                    fonte = img_b if kb >= 1 else cv2.addWeighted(img, 1 - kb, img_b, kb, 0)
             if kp > 0.02 and cena.get("olhos"):
                 fonte = img.copy()
                 for o in cena["olhos"]:
-                    fecha_palpebra(fonte, o, kp)
+                    fecha_palpebra(fonte, o, kp, alfa)
             SX, SY = X - dX, Y - dY
             if alfa_voa is not None:  # borboletas: camada própria, atrás do personagem
                 vX, vY = np.zeros_like(X), np.zeros_like(Y)
