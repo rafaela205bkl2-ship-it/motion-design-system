@@ -1,0 +1,472 @@
+{
+  "titulo": "Ninho de Luz",
+  "slug": "ninho-de-luz",
+  "fps": 30,
+  "estilo": "calmo",
+  "trilha": "audio/ninho-de-luz.mp3",
+  "cenas": [
+    {
+      "id": "cena-1",
+      "nome": "instrumental",
+      "duracao": 2.4,
+      "video": "videos/cena-1.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g01, entra em 0.00 s"
+    },
+    {
+      "id": "cena-2",
+      "nome": "instrumental",
+      "duracao": 3.3,
+      "video": "videos/cena-2.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g02, entra em 2.23 s"
+    },
+    {
+      "id": "cena-3",
+      "nome": "instrumental",
+      "duracao": 3.2667,
+      "video": "videos/cena-3.mp4",
+      "transicao": "fade-branco",
+      "visual": "imagem g03, entra em 5.23 s"
+    },
+    {
+      "id": "cena-4",
+      "nome": "instrumental",
+      "duracao": 4,
+      "video": "videos/cena-4.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem o1, entra em 8.20 s"
+    },
+    {
+      "id": "cena-5",
+      "nome": "No jardim colorido,",
+      "duracao": 2.5,
+      "video": "videos/cena-5.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem o2, entra em 11.90 s"
+    },
+    {
+      "id": "cena-6",
+      "nome": "instrumental",
+      "duracao": 2.4,
+      "video": "videos/cena-6.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g04, entra em 14.10 s"
+    },
+    {
+      "id": "cena-7",
+      "nome": "borboletas a dançar,",
+      "duracao": 3.5,
+      "video": "videos/cena-7.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g05, entra em 16.20 s"
+    },
+    {
+      "id": "cena-8",
+      "nome": "O dia começa leve,",
+      "duracao": 3,
+      "video": "videos/cena-8.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g06, entra em 19.40 s"
+    },
+    {
+      "id": "cena-9",
+      "nome": "pronto para encantar.",
+      "duracao": 3.0667,
+      "video": "videos/cena-9.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g07, entra em 22.10 s"
+    },
+    {
+      "id": "cena-10",
+      "nome": "Cada pétala sorri",
+      "duracao": 3.3333,
+      "video": "videos/cena-10.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g08, entra em 24.87 s"
+    },
+    {
+      "id": "cena-11",
+      "nome": "no caminho de manhã,",
+      "duracao": 3.1333,
+      "video": "videos/cena-11.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g09, entra em 27.90 s"
+    },
+    {
+      "id": "cena-12",
+      "nome": "E Andrei descobre / o mundo ao seu redor.",
+      "duracao": 2.9667,
+      "video": "videos/cena-12.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g10, entra em 30.73 s"
+    },
+    {
+      "id": "cena-13",
+      "nome": "instrumental",
+      "duracao": 3.5667,
+      "video": "videos/cena-13.mp4",
+      "transicao": "radial-suave",
+      "visual": "imagem g11, entra em 33.40 s"
+    },
+    {
+      "id": "cena-14",
+      "nome": "Respingos no lago,",
+      "duracao": 3.3,
+      "video": "videos/cena-14.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem o3, entra em 36.70 s"
+    },
+    {
+      "id": "cena-15",
+      "nome": "brilho na flor,",
+      "duracao": 2.5,
+      "video": "videos/cena-15.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g12, entra em 39.73 s"
+    },
+    {
+      "id": "cena-16",
+      "nome": "A água canta um sonho",
+      "duracao": 3.9667,
+      "video": "videos/cena-16.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g13, entra em 41.93 s"
+    },
+    {
+      "id": "cena-17",
+      "nome": "cheio de calor.",
+      "duracao": 3.6,
+      "video": "videos/cena-17.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g14, entra em 45.60 s"
+    },
+    {
+      "id": "cena-18",
+      "nome": "Asas na brisa,",
+      "duracao": 3.0667,
+      "video": "videos/cena-18.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g15, entra em 48.90 s"
+    },
+    {
+      "id": "cena-19",
+      "nome": "céu a iluminar,",
+      "duracao": 2.7,
+      "video": "videos/cena-19.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g16, entra em 51.67 s"
+    },
+    {
+      "id": "cena-20",
+      "nome": "É tão bom viver, / é tão bom sonhar.",
+      "duracao": 3.5333,
+      "video": "videos/cena-20.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g17, entra em 54.07 s"
+    },
+    {
+      "id": "cena-21",
+      "nome": "instrumental",
+      "duracao": 3.9667,
+      "video": "videos/cena-21.mp4",
+      "transicao": "radial-suave",
+      "visual": "imagem g18, entra em 57.30 s"
+    },
+    {
+      "id": "cena-22",
+      "nome": "O céu vai pintando",
+      "duracao": 3.1333,
+      "video": "videos/cena-22.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g19, entra em 61.00 s"
+    },
+    {
+      "id": "cena-23",
+      "nome": "o fim da tarde em dourado,",
+      "duracao": 3.2667,
+      "video": "videos/cena-23.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g20, entra em 63.87 s"
+    },
+    {
+      "id": "cena-24",
+      "nome": "Vaga-lumes acendem",
+      "duracao": 3.5667,
+      "video": "videos/cena-24.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g21, entra em 66.83 s"
+    },
+    {
+      "id": "cena-25",
+      "nome": "o ninho sossegado.",
+      "duracao": 2.8667,
+      "video": "videos/cena-25.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g22, entra em 70.10 s"
+    },
+    {
+      "id": "cena-26",
+      "nome": "O vento sussurra",
+      "duracao": 3.5333,
+      "video": "videos/cena-26.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g23, entra em 72.67 s"
+    },
+    {
+      "id": "cena-27",
+      "nome": "que é hora de voltar,",
+      "duracao": 3,
+      "video": "videos/cena-27.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g24, entra em 75.90 s"
+    },
+    {
+      "id": "cena-28",
+      "nome": "Com o coração calmo",
+      "duracao": 3.0333,
+      "video": "videos/cena-28.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g25, entra em 78.60 s"
+    },
+    {
+      "id": "cena-29",
+      "nome": "depois de brincar.",
+      "duracao": 3.2,
+      "video": "videos/cena-29.mp4",
+      "transicao": "radial-suave",
+      "visual": "imagem o4, entra em 81.33 s"
+    },
+    {
+      "id": "cena-30",
+      "nome": "Lua crescente,",
+      "duracao": 2.6,
+      "video": "videos/cena-30.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g26, entra em 84.27 s"
+    },
+    {
+      "id": "cena-31",
+      "nome": "estrelas a piscar,",
+      "duracao": 3.8333,
+      "video": "videos/cena-31.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem o5, entra em 86.60 s"
+    },
+    {
+      "id": "cena-32",
+      "nome": "Na porta do ninho, / o tempo vai parar.",
+      "duracao": 3.0667,
+      "video": "videos/cena-32.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g27, entra em 90.13 s"
+    },
+    {
+      "id": "cena-33",
+      "nome": "instrumental",
+      "duracao": 4.0667,
+      "video": "videos/cena-33.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g28, entra em 92.90 s"
+    },
+    {
+      "id": "cena-34",
+      "nome": "Um brilho suave",
+      "duracao": 3.3,
+      "video": "videos/cena-34.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g29, entra em 96.67 s"
+    },
+    {
+      "id": "cena-35",
+      "nome": "desce pelo ar,",
+      "duracao": 2.8333,
+      "video": "videos/cena-35.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g30, entra em 99.67 s"
+    },
+    {
+      "id": "cena-36",
+      "nome": "Guardando o dia / inteiro no olhar.",
+      "duracao": 5.1,
+      "video": "videos/cena-36.mp4",
+      "transicao": "fade-branco",
+      "visual": "imagem g31, entra em 102.20 s"
+    },
+    {
+      "id": "cena-37",
+      "nome": "instrumental",
+      "duracao": 3.3,
+      "video": "videos/cena-37.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g32, entra em 107.00 s"
+    },
+    {
+      "id": "cena-38",
+      "nome": "instrumental",
+      "duracao": 3.3,
+      "video": "videos/cena-38.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g33, entra em 110.00 s"
+    },
+    {
+      "id": "cena-39",
+      "nome": "instrumental",
+      "duracao": 3.3,
+      "video": "videos/cena-39.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g35, entra em 113.00 s"
+    },
+    {
+      "id": "cena-40",
+      "nome": "instrumental",
+      "duracao": 3.3,
+      "video": "videos/cena-40.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g34, entra em 116.00 s"
+    },
+    {
+      "id": "cena-41",
+      "nome": "instrumental",
+      "duracao": 3.3,
+      "video": "videos/cena-41.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g36, entra em 119.00 s"
+    },
+    {
+      "id": "cena-42",
+      "nome": "instrumental",
+      "duracao": 3.3,
+      "video": "videos/cena-42.mp4",
+      "transicao": "fade-branco",
+      "visual": "imagem g37, entra em 122.00 s"
+    },
+    {
+      "id": "cena-43",
+      "nome": "instrumental",
+      "duracao": 2.5667,
+      "video": "videos/cena-43.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g05, entra em 125.00 s"
+    },
+    {
+      "id": "cena-44",
+      "nome": "instrumental",
+      "duracao": 2.5333,
+      "video": "videos/cena-44.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g14, entra em 127.27 s"
+    },
+    {
+      "id": "cena-45",
+      "nome": "instrumental",
+      "duracao": 2.6667,
+      "video": "videos/cena-45.mp4",
+      "transicao": "fade-branco",
+      "visual": "imagem g07, entra em 129.50 s"
+    },
+    {
+      "id": "cena-46",
+      "nome": "Um bocejo manso,",
+      "duracao": 4.7,
+      "video": "videos/cena-46.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g38, entra em 131.87 s"
+    },
+    {
+      "id": "cena-47",
+      "nome": "o ninho a acolher,",
+      "duracao": 2.5667,
+      "video": "videos/cena-47.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g39, entra em 136.27 s"
+    },
+    {
+      "id": "cena-48",
+      "nome": "Fecha os olhinhos,",
+      "duracao": 3.6333,
+      "video": "videos/cena-48.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g40, entra em 138.53 s"
+    },
+    {
+      "id": "cena-49",
+      "nome": "não precisa temer.",
+      "duracao": 3.3333,
+      "video": "videos/cena-49.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g41, entra em 141.87 s"
+    },
+    {
+      "id": "cena-50",
+      "nome": "Tudo o que foi luz",
+      "duracao": 3.4667,
+      "video": "videos/cena-50.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g42, entra em 144.90 s"
+    },
+    {
+      "id": "cena-51",
+      "nome": "agora é abrigo,",
+      "duracao": 2.9667,
+      "video": "videos/cena-51.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g43, entra em 148.07 s"
+    },
+    {
+      "id": "cena-52",
+      "nome": "Durma em paz, / que o céu fica contigo.",
+      "duracao": 2.9667,
+      "video": "videos/cena-52.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem o6, entra em 150.73 s"
+    },
+    {
+      "id": "cena-53",
+      "nome": "instrumental",
+      "duracao": 3.1,
+      "video": "videos/cena-53.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g44, entra em 153.40 s"
+    },
+    {
+      "id": "cena-54",
+      "nome": "Lampião aceso...",
+      "duracao": 3.7667,
+      "video": "videos/cena-54.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem o5, entra em 156.20 s"
+    },
+    {
+      "id": "cena-55",
+      "nome": "respirar devagar...",
+      "duracao": 2.9667,
+      "video": "videos/cena-55.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem o6, entra em 159.67 s"
+    },
+    {
+      "id": "cena-56",
+      "nome": "Boa noite, Andrei...",
+      "duracao": 4.3667,
+      "video": "videos/cena-56.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g45, entra em 162.33 s"
+    },
+    {
+      "id": "cena-57",
+      "nome": "hora de descansar.",
+      "duracao": 5.2,
+      "video": "videos/cena-57.mp4",
+      "transicao": "dissolve",
+      "visual": "imagem g41, entra em 166.40 s"
+    },
+    {
+      "id": "cena-58",
+      "nome": "instrumental",
+      "duracao": 8.8333,
+      "video": "videos/cena-58.mp4",
+      "visual": "imagem g44, entra em 171.30 s"
+    }
+  ]
+}

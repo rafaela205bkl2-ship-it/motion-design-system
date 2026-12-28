@@ -33,3 +33,6 @@ Thumbs.db
 
 # Clipes gerados por scripts/animar-cenas.py (reproduzíveis a partir das imagens)
 public/producoes/*/videos/*.mp4
+
+# Python
+__pycache__/

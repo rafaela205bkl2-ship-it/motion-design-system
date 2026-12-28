@@ -4,14 +4,26 @@
  * Edite à mão apenas se souber o que está fazendo (mantenha os marcadores).
  */
 import React from "react";
-import { Folder } from "remotion";
+import { Composition, Folder } from "remotion";
 // <importacoes-producoes>
+import {
+  DURACAO as DNinhoDeLuz,
+  Producao as PNinhoDeLuz,
+} from "./ninho-de-luz/Producao";
 // </importacoes-producoes>
 
 export const Producoes: React.FC = () => {
   return (
     <Folder name="Producoes">
       {/* <composicoes-producoes> */}
+      <Composition
+        id="ninho-de-luz-16x9"
+        component={PNinhoDeLuz}
+        durationInFrames={DNinhoDeLuz}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       {/* </composicoes-producoes> */}
     </Folder>
   );
