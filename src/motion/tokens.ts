@@ -18,6 +18,8 @@ export const duration = {
   base: 7 / 30,
   /** Dissolve com desfoque entre cenas. */
   dissolve: 9 / 30,
+  /** Chicote de câmera (~0,4 s medidos na referência de aeroporto). */
+  whip: 12 / 30,
   /** Revelação de uma unidade de texto (letra/palavra). */
   reveal: 10 / 30,
   /** Entrada de objeto (queda e barras: 16 q). */

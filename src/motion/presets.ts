@@ -17,6 +17,7 @@ import type { ObjectEnterProps } from "./object/ObjectEnter";
 import type { TextRevealProps } from "./text/TextReveal";
 import { blurDissolve } from "./transitions/blurDissolve";
 import { radialReveal } from "./transitions/radialReveal";
+import { whipPan } from "./transitions/whipPan";
 import { motionTiming } from "./transitions/timing";
 
 type TextPreset = Partial<Omit<TextRevealProps, "text">>;
@@ -78,6 +79,7 @@ export const TRANSITION_PRESETS = [
   "radial-suave",
   "dissolve",
   "fade-branco",
+  "chicote",
 ] as const;
 export type TransitionPresetName = (typeof TRANSITION_PRESETS)[number];
 
@@ -93,6 +95,7 @@ export type PresetTransition = {
  * - radial-suave:  7 q, acelera e desacelera (radial de A)
  * - dissolve:      9 q, dissolve com desfoque
  * - fade-branco:   9 q, dissolve passando pelo branco
+ * - chicote:      12 q, giro rápido de câmera com rastro horizontal
  */
 export const transitionPreset = (
   name: TransitionPresetName,
@@ -153,6 +156,11 @@ export const transitionPreset = (
           duration: "dissolve",
           easing: "wipeSmooth",
         }),
+      );
+    case "chicote":
+      return out(
+        whipPan(),
+        motionTiming({ fps, duration: "whip", easing: "camera" }),
       );
   }
 };

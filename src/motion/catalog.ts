@@ -39,7 +39,7 @@ export const catalog: CatalogEntry[] = [
     kind: "token",
     file: "src/motion/tokens.ts",
     description:
-      "Durações em segundos: micro 3q, fast 5q, swap 6q, base 7q, dissolve 9q, reveal 10q, enter 16q, hold 1s, scene 2.5s, outro 4s.",
+      "Durações em segundos: micro 3q, fast 5q, swap 6q, base 7q, dissolve 9q, whip 12q, reveal 10q, enter 16q, hold 1s, scene 2.5s, outro 4s.",
   },
   {
     name: "stagger",
@@ -197,7 +197,7 @@ export const catalog: CatalogEntry[] = [
     kind: "preset",
     file: "src/motion/presets.ts",
     description:
-      "Transição pronta por nome: radial-rapido, radial-suave, dissolve, fade-branco.",
+      "Transição pronta por nome: radial-rapido, radial-suave, dissolve, fade-branco, chicote.",
     example:
       'const t = transitionPreset("radial-rapido", { fps, origin: [0.5, 0.6] })',
   },
@@ -310,6 +310,73 @@ export const catalog: CatalogEntry[] = [
     description:
       "Dissolve com desfoque; com `through`, passa por uma cor (fade para branco).",
     props: ["blur", "scale", "through", "throughStrength"],
+  },
+  {
+    name: "whipPan",
+    kind: "transição",
+    file: "src/motion/transitions/whipPan.tsx",
+    description:
+      "Chicote de câmera: as cenas correm lado a lado com rastro horizontal (preset: chicote).",
+    props: ["direction", "blur", "stretch"],
+    example: 'whipPan({ direction: "right" })',
+  },
+  {
+    name: "SplitFlap",
+    kind: "componente",
+    file: "src/motion/text/SplitFlap.tsx",
+    description:
+      "Letreiro mecânico de aeroporto: placas viram e travam em cascata no texto final.",
+    props: [
+      "text",
+      "delay",
+      "duration",
+      "stagger",
+      "flip",
+      "size",
+      "gap",
+      "space",
+      "tileColor",
+      "color",
+      "fontFamily",
+      "fontWeight",
+      "intensity",
+      "speed",
+      "seed",
+    ],
+    example: '<SplitFlap text="PORTÃO 7" duration={1.2} />',
+  },
+  {
+    name: "BurstField",
+    kind: "componente",
+    file: "src/motion/object/BurstField.tsx",
+    description:
+      "Explosão de objetos a partir de um ponto, com arrasto, giro 3D, gravidade e pouso opcional.",
+    props: [
+      "renderItem",
+      "count",
+      "origin",
+      "delay",
+      "spread",
+      "gravity",
+      "floor",
+      "scale",
+      "blur",
+      "intensity",
+      "speed",
+      "seed",
+    ],
+    example:
+      "<BurstField origin={[540, 1300]} renderItem={(i) => <Cartao key={i} />} />",
+  },
+  {
+    name: "PerspectiveQuad",
+    kind: "camada",
+    file: "src/motion/layers/PerspectiveQuad.tsx",
+    description:
+      "Encaixa conteúdo plano nos quatro cantos de uma superfície em perspectiva.",
+    props: ["width", "height", "corners", "style"],
+    example:
+      "<PerspectiveQuad width={900} height={200} corners={[[80, 90], [900, 120], [880, 300], [60, 260]]}>…</PerspectiveQuad>",
   },
   {
     name: "motionTiming",

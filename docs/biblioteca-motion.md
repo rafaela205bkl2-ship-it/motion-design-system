@@ -118,7 +118,7 @@ Combinações prontas, escolhidas por nome (`src/motion/presets.ts`). Qualquer p
 | --- | --- |
 | `textPresets` | `titulo`, `impacto`, `frase`, `suave`, `rotulo`, `reverso` |
 | `objectPresets` | `queda`, `pop`, `deslizeEsquerda`, `deslizeDireita`, `subida`, `flutuante` |
-| `transitionPreset(nome, {fps, origin, ringColor, through})` | `radial-rapido`, `radial-suave`, `dissolve`, `fade-branco` |
+| `transitionPreset(nome, {fps, origin, ringColor, through})` | `radial-rapido`, `radial-suave`, `dissolve`, `fade-branco`, `chicote` |
 
 ```tsx
 <TextReveal {...textPresets.impacto} text="Energia" delay={0.2} />
@@ -184,6 +184,14 @@ Entrada de objeto com peso.
 
 Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `duration`, `easing`, `scaleFrom`, `rotateFrom`/`rotate`, `stretch` (esticamento proporcional à velocidade, que simula desfoque de movimento no eixo da tela), `blurFrom`, `float`/`floatPeriod` (flutuação em repouso), `exitAt`/`exitTo`, `intensity` e `speed`.
 
+### `SplitFlap`
+
+Letreiro mecânico de aeroporto: as placas viram e travam em cascata no texto final. `duration` é o instante em que a **última** placa trava, `stagger` é o intervalo entre placas e `flip` é o tempo de cada virada. Espaços viram vãos sem placa.
+
+### `BurstField`
+
+Explosão de objetos a partir de `origin`: saída rápida com arrasto, giro 3D e gravidade. Com `floor`, os itens pousam deitados numa faixa de alturas. `renderItem(i)` desenha cada item.
+
 ### Transições
 
 ```tsx
@@ -199,6 +207,7 @@ Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `
 
 - `radialReveal`: círculo a partir de um ponto, com borda suave, anel opcional correndo à frente, zoom de entrada e leve recuo da cena que sai.
 - `blurDissolve`: a cena que sai desfoca e cresce, a que entra nasce desfocada. Com `through`, passa por uma cor (o fade para branco das referências).
+- `whipPan`: chicote de câmera com rastro horizontal. Use com `motionTiming({fps, duration: 'whip', easing: 'camera'})` ou o preset `chicote`.
 - `transitionFrames(fps, token)`: quadros da transição, para calcular a duração total.
 
 ### Camadas
@@ -208,6 +217,7 @@ Props: `from` (`top`, `bottom`, `left`, `right`, `none`), `distance`, `delay`, `
 | `Layer` | plano de profundidade: `depth` 0 (foco) a 1 (fundo) controla desfoque, deriva com paralaxe e empilhamento |
 | `Backdrop` | fundo: cor, brilhos radiais em movimento lento, vinheta e granulação procedural |
 | `KineticType` | padrão tipográfico em fileiras alternadas (vazado nas ímpares) |
+| `PerspectiveQuad` | encaixa conteúdo plano nos quatro cantos de uma superfície em perspectiva |
 | `ColorBloom` | ciclo de cores dentro da cena, por expansões radiais |
 
 ```tsx

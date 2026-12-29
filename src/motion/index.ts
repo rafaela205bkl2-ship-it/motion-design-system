@@ -45,7 +45,12 @@ export type {
 export { TextSwap } from "./text/TextSwap";
 export type { TextSwapProps, TextSwapItem } from "./text/TextSwap";
 
+export { SplitFlap } from "./text/SplitFlap";
+export type { SplitFlapProps } from "./text/SplitFlap";
+
 // Objetos
+export { BurstField } from "./object/BurstField";
+export type { BurstFieldProps } from "./object/BurstField";
 export { ObjectEnter } from "./object/ObjectEnter";
 export type {
   ObjectEnterProps,
@@ -58,6 +63,8 @@ export { radialReveal } from "./transitions/radialReveal";
 export type { RadialRevealProps } from "./transitions/radialReveal";
 export { blurDissolve } from "./transitions/blurDissolve";
 export type { BlurDissolveProps } from "./transitions/blurDissolve";
+export { whipPan } from "./transitions/whipPan";
+export type { WhipPanProps } from "./transitions/whipPan";
 export { motionTiming, transitionFrames } from "./transitions/timing";
 
 // Camadas
@@ -69,6 +76,9 @@ export { KineticType } from "./layers/KineticType";
 export type { KineticTypeProps } from "./layers/KineticType";
 export { ColorBloom } from "./layers/ColorBloom";
 export type { ColorBloomProps, BloomStep } from "./layers/ColorBloom";
+
+export { PerspectiveQuad } from "./layers/PerspectiveQuad";
+export type { PerspectiveQuadProps, Point } from "./layers/PerspectiveQuad";
 
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";
