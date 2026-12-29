@@ -1,6 +1,6 @@
 /** Cena 3 — a mala cai, estufa, abre e lança os cartões; o principal avança até a lente. */
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img } from "remotion";
 import {
   BurstField,
   MotionProvider,
@@ -13,8 +13,8 @@ import {
   Cartao,
   CartaoPrincipal,
   DESIGN,
-  Letreiro,
   Peca,
+  img,
   useFoto,
 } from "../marca";
 
@@ -24,115 +24,114 @@ const PARA = 1.8;
 const AVANCA = 2.55;
 const CORES = [COR.vinho, COR.vinho, COR.azul, COR.ouro];
 
-/** Tampa fechada (casca de cima), com frisos e letreiro. */
-const Casca: React.FC<{ readonly estufa: number }> = ({ estufa }) => {
-  const { u } = useFoto();
-  const h = 128 + estufa * 46;
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: u(374),
-        top: u(1376 - h),
-        width: u(508),
-        height: u(h),
-      }}
-    >
-      <svg
-        width="100%"
-        height="100%"
-        viewBox="0 0 508 128"
-        preserveAspectRatio="none"
-        style={{ position: "absolute" }}
-      >
-        <defs>
-          <linearGradient id="casca" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#8d1f2c" />
-            <stop offset="0.25" stopColor="#6d0f1b" />
-            <stop offset="1" stopColor="#38040a" />
-          </linearGradient>
-          <linearGradient id="lados" x1="0" x2="1">
-            <stop offset="0" stopColor="#000" stopOpacity="0.55" />
-            <stop offset="0.12" stopColor="#000" stopOpacity="0" />
-            <stop offset="0.88" stopColor="#000" stopOpacity="0" />
-            <stop offset="1" stopColor="#000" stopOpacity="0.55" />
-          </linearGradient>
-        </defs>
-        <path d="M0 128V44Q0 0 46 0H462Q508 0 508 44V128Z" fill="url(#casca)" />
-        {[92, 200, 308, 416].map((x) => (
-          <g key={x}>
-            <rect
-              x={x - 3}
-              y="2"
-              width="6"
-              height="112"
-              fill="#2a0206"
-              opacity="0.55"
-            />
-            <rect
-              x={x + 4}
-              y="2"
-              width="2.5"
-              height="112"
-              fill="#c4606a"
-              opacity="0.35"
-            />
-          </g>
-        ))}
-        <path d="M0 128V44Q0 0 46 0H462Q508 0 508 44V128Z" fill="url(#lados)" />
-        <rect y="114" width="508" height="5" fill="#1c0104" opacity="0.8" />
-      </svg>
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          top: u(h * 0.2),
-          display: "flex",
-          justifyContent: "center",
-        }}
-      >
-        <Letreiro largura={210} cor={COR.ouro} />
-      </div>
-    </div>
-  );
-};
+/** Mala da imagem 2 (580×324), girada para apoiar a base na horizontal. */
+const MALA = { x: 338, y: 1202, w: 580, h: 324, giro: -10.5 };
+const ZIPER =
+  "60,136 94,146 164,160 264,183 364,204 454,220 499,223 534,207 567,171";
 
-/** Tampa aberta, vista de frente (forro escuro). */
-const Tampa: React.FC<{ readonly abre: number }> = ({ abre }) => {
+/** A mala da foto: fechada, a casca de cima se solta no zíper; aberta, sobra a base. */
+const Mala: React.FC<{
+  readonly folga: number;
+  readonly abre: number;
+  readonly aberta: boolean;
+  readonly children: React.ReactNode;
+}> = ({ folga, abre, aberta, children }) => {
   const { u } = useFoto();
+  const quadro: React.CSSProperties = {
+    position: "absolute",
+    left: u(MALA.x),
+    top: u(MALA.y),
+    width: u(MALA.w),
+    height: u(MALA.h),
+    rotate: `${MALA.giro}deg`,
+  };
+  const some = Math.min(1, abre * 2.4);
   return (
-    <svg
-      viewBox="0 0 508 372"
-      preserveAspectRatio="none"
-      style={{
-        position: "absolute",
-        left: u(374),
-        top: u(1378 - 372 * abre),
-        width: u(508),
-        height: u(372 * abre),
-      }}
-    >
-      <defs>
-        <linearGradient id="forro" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#101012" />
-          <stop offset="1" stopColor="#2b2a2c" />
-        </linearGradient>
-      </defs>
-      <rect width="508" height="440" rx="52" fill="#3d050c" />
-      <rect
-        x="4"
-        y="4"
-        width="500"
-        height="440"
-        rx="49"
-        fill="none"
-        stroke="#8d1f2c"
-        strokeWidth="5"
-      />
-      <rect x="15" y="15" width="478" height="440" rx="42" fill="#1c0205" />
-      <rect x="24" y="24" width="460" height="440" rx="36" fill="url(#forro)" />
-    </svg>
+    <>
+      {aberta ? (
+        <>
+          <Peca
+            src="mala-tampa.png"
+            x={454}
+            y={1332 - 368 * abre}
+            w={448}
+            h={368 * abre}
+          />
+          <div style={quadro}>
+            <svg viewBox="0 0 580 324" width="100%" height="100%">
+              <defs>
+                <linearGradient id="fundo-mala" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#1d1b1d" />
+                  <stop offset="1" stopColor="#070607" />
+                </linearGradient>
+              </defs>
+              <polygon
+                points="61,140 499,226 566,174 128,88"
+                fill="url(#fundo-mala)"
+                stroke="#4c0b16"
+                strokeWidth="5"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+        </>
+      ) : null}
+      {children}
+      <div style={quadro}>
+        {!aberta && folga > 0.3 ? (
+          <svg
+            viewBox="0 0 580 324"
+            style={{
+              position: "absolute",
+              width: "100%",
+              height: "100%",
+              overflow: "visible",
+            }}
+          >
+            <g
+              transform={`translate(0 ${-folga / 2})`}
+              fill="none"
+              strokeLinejoin="round"
+            >
+              <polyline
+                points={ZIPER}
+                stroke="#0d0406"
+                strokeWidth={folga + 5}
+              />
+              <polyline
+                points={ZIPER}
+                stroke="#e9e2d3"
+                strokeWidth={folga * 0.3}
+                strokeDasharray="58 9 34 22 71 13"
+              />
+              <polyline
+                points={ZIPER}
+                stroke="#c9bfae"
+                strokeWidth={folga * 0.16}
+                strokeDasharray="31 17 66 8"
+                transform={`translate(0 ${folga * 0.3})`}
+              />
+            </g>
+          </svg>
+        ) : null}
+        <Img
+          src={img("mala-baixo.png")}
+          style={{ position: "absolute", width: "100%", height: "100%" }}
+        />
+        {some < 1 ? (
+          <Img
+            src={img("mala-cima.png")}
+            style={{
+              position: "absolute",
+              width: "100%",
+              height: "100%",
+              transformOrigin: "50% 45%",
+              transform: `translateY(${u(-folga - some * 210)}px) scaleY(${1 + folga * 0.004 - some * 0.8})`,
+            }}
+          />
+        ) : null}
+      </div>
+    </>
   );
 };
 
@@ -227,33 +226,25 @@ export const Explosao = ({ tema }: CenaProps) => {
             transformOrigin: `${u(628)}px ${u(1488)}px`,
           }}
         >
-          {aberta ? <Tampa abre={abre} /> : null}
-          {DENTRO.map(([x, y, r, s, c], i) => (
-            <div
-              key={i}
-              style={{
-                position: "absolute",
-                left: u(aberta ? x : 628 + (i - 2.5) * 62),
-                top: u(aberta ? y : 1392),
-                opacity: aberta || estufa > 0.2 ? 1 : 0,
-                transform: `translate(-50%,-50%) rotate(${aberta ? r : (i - 2) * 3}deg) scale(${aberta ? s : 0.3})`,
-              }}
-            >
-              <Cartao cor={c} sombra />
-            </div>
-          ))}
-          {!aberta ? (
-            <AbsoluteFill
-              style={{
-                translate: `0 ${u(-12 * Math.max(0, estufa))}px`,
-                rotate: `${treme * 0.12}deg`,
-                transformOrigin: `${u(628)}px ${u(1376)}px`,
-              }}
-            >
-              <Casca estufa={estufa} />
-            </AbsoluteFill>
-          ) : null}
-          <Peca src="mala-base.png" x={320} y={1364} w={572} h={132} />
+          <Mala
+            folga={Math.max(0, estufa) * 17}
+            abre={Math.max(0, abre)}
+            aberta={aberta}
+          >
+            {(aberta ? DENTRO : []).map(([x, y, r, s, c], i) => (
+              <div
+                key={i}
+                style={{
+                  position: "absolute",
+                  left: u(x + 40),
+                  top: u(y),
+                  transform: `translate(-50%,-50%) rotate(${r}deg) scale(${s})`,
+                }}
+              >
+                <Cartao cor={c} sombra />
+              </div>
+            ))}
+          </Mala>
         </AbsoluteFill>
         {/* cartões que pousam no piso */}
         <BurstField

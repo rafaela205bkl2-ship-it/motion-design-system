@@ -96,7 +96,7 @@ for fim, n, pan in ((1.2, 11, -0.15), (1.9, 14, 0.15)):
     poe(baque(95, 0.2, 25), fim, 0.22, pan, 0.2)
 voz = np.frombuffer(
     subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(AUDIO / "locucao.wav"), "-af", "silenceremove=1:0:-45dB,atempo=1.12", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+        ["ffmpeg", "-v", "error", "-i", str(AUDIO / "locucao.wav"), "-af", "silenceremove=1:0:-45dB", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
         capture_output=True, check=True,
     ).stdout, dtype=np.float32,
 ).astype(float)

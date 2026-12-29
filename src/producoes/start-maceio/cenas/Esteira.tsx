@@ -1,32 +1,12 @@
 /** Cena 2 — a esteira avança e a mala vinho dá dois saltos; corte com ela no ar. */
-import { AbsoluteFill } from "remotion";
+import { Video } from "@remotion/media";
+import { AbsoluteFill, staticFile } from "remotion";
 import { MotionProvider } from "../../../motion";
 import type { CenaProps } from "../../_runtime/ProducaoGenerica";
 import { Peca, useFoto } from "../marca";
 
-/** Emendas entre as lâminas, do fundo para a frente: [x1, y1, x2, y2] na grade das fotos. */
-const LAMINAS = [
-  [112, 884, 300, 880],
-  [104, 906, 420, 900],
-  [78, 930, 520, 926],
-  [50, 955, 600, 940],
-  [45, 980, 680, 958],
-  [49, 1006, 745, 984],
-  [79, 1036, 800, 1012],
-  [121, 1073, 895, 1033],
-  [181, 1107, 1000, 1058],
-  [271, 1152, 1125, 1085],
-  [375, 1198, 1235, 1113],
-  [515, 1251, 1396, 1151],
-  [690, 1310, 1550, 1189],
-  [905, 1377, 1814, 1255],
-  [1165, 1466, 2100, 1330],
-];
 const TAMPO =
   "M0 850L60 858L98 875L108 893L92 920L62 945L47 975L50 1007L80 1037L122 1073L182 1108L270 1152L375 1197L515 1250L690 1308L905 1377L1130 1454V1084L1000 1056L800 1010L600 962L400 905L250 858L100 832L0 826Z";
-/** Lâminas por segundo. */
-const VEL = 1.6;
-
 /** Saltos em segundos da cena (a cena começa em 3,3 s do vídeo). */
 const SALTOS = [
   { inicio: 1.3, voo: 0.3, altura: 52, giro: 5 },
@@ -61,6 +41,19 @@ export const Esteira = ({ tema }: CenaProps) => {
         style={{ scale: String(1.02 + t * 0.012), transformOrigin: "45% 46%" }}
       >
         <Peca src="esteira.jpg" x={0} y={0} w={1125} h={2000} />
+        {/* esteira em movimento, feita com a textura e a luz da imagem 2 */}
+        <Video
+          src={staticFile("producoes/start-maceio/videos/esteira.webm")}
+          muted
+          style={{
+            position: "absolute",
+            left: 0,
+            top: u(800),
+            width: u(1125),
+            height: u(680),
+            maxWidth: "none",
+          }}
+        />
         <svg
           viewBox="0 0 1125 2000"
           style={{ position: "absolute", width: u(1125), height: u(2000) }}
@@ -80,34 +73,6 @@ export const Esteira = ({ tema }: CenaProps) => {
             </filter>
           </defs>
           <g clipPath="url(#tampo)">
-            {LAMINAS.slice(0, -1).map((a, i) => {
-              const f = (t * VEL) % 1;
-              const b = LAMINAS[i + 1];
-              const [x1, y1, x2, y2] = a.map((v, k) => v + (b[k] - v) * f);
-              const g = 1.2 + ((i + f) / LAMINAS.length) * 4;
-              return (
-                <g key={i} opacity={i === 0 ? f : 1}>
-                  <line
-                    x1={x1}
-                    y1={y1 + g * 0.9}
-                    x2={x2}
-                    y2={y2 + g * 0.9}
-                    stroke="#a39890"
-                    strokeWidth={g * 0.5}
-                    opacity={0.32}
-                  />
-                  <line
-                    x1={x1}
-                    y1={y1}
-                    x2={x2}
-                    y2={y2}
-                    stroke="#120f10"
-                    strokeWidth={g}
-                    opacity={0.88}
-                  />
-                </g>
-              );
-            })}
             <ellipse
               cx={150 + avanco}
               cy={866}

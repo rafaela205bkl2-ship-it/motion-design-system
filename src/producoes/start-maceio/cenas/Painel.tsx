@@ -1,4 +1,4 @@
-/** Cena 1 — o painel split-flap trava em START MACEIÓ / 22 e 23 DE JANEIRO. */
+/** Cena 1 — o painel split-flap trava em START UMADSAL / 22 e 23 DE JANEIRO. */
 import { AbsoluteFill, interpolate } from "remotion";
 import {
   MotionProvider,
@@ -42,7 +42,7 @@ export const Painel = ({ cena, tema }: CenaProps) => {
           ]}
         >
           <SplitFlap
-            text="START MACEIÓ"
+            text="START UMADSAL"
             duration={1.2}
             stagger={0.055}
             space={66}

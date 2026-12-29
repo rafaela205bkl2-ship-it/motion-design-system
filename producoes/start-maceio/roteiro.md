@@ -11,7 +11,7 @@ trilha: audio/trilha.mp3
 duração: 3,7
 transição: chicote
 imagem: imagens/painel.jpg
-visual: placas split-flap travam "START MACEIÓ" em 1,2 s e "22 e 23 DE JANEIRO" em 1,9 s; painel parado para leitura
+visual: placas split-flap travam "START UMADSAL" em 1,2 s e "22 e 23 DE JANEIRO" em 1,9 s; painel parado para leitura
 
 ## Cena 2 — Esteira
 duração: 2,7
