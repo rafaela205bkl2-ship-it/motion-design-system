@@ -102,7 +102,7 @@ voz = np.frombuffer(
 ).astype(float)
 voz = np.tanh(filtro(voz, 330, 3800) * 2.2 / (np.abs(voz).max() + 1e-9))
 print(f"locução: {len(voz) / SR:.2f} s")
-poe(voz, 1.35, 0.4, 0, 0.45)
+poe(voz, 1.05, 0.4, 0, 0.45)
 
 # ---------------------------------------------------------------- cena 2
 poe(whoosh(0.5, 0.55, 250, 5000), 3.25, 0.16, 0, 0.2)
