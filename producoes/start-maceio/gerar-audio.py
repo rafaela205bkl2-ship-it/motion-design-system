@@ -100,9 +100,13 @@ voz = np.frombuffer(
         capture_output=True, check=True,
     ).stdout, dtype=np.float32,
 ).astype(float)
-voz = np.tanh(filtro(voz, 330, 3800) * 2.2 / (np.abs(voz).max() + 1e-9))
+voz = np.tanh(filtro(voz, 240, 6000) * 1.5 / (np.abs(voz).max() + 1e-9))
 print(f"locução: {len(voz) / SR:.2f} s")
-poe(voz, 1.05, 0.4, 0, 0.45)
+# os cliques e o chime recuam enquanto a voz fala
+recuo = np.interp(np.arange(N) / SR, [0.95, 1.1, 3.1, 3.25], [1, 0.4, 0.4, 1])[:, None]
+seco *= recuo
+eco *= recuo
+poe(voz, 1.05, 0.5, 0, 0.16)
 
 # ---------------------------------------------------------------- cena 2
 poe(whoosh(0.5, 0.55, 250, 5000), 3.25, 0.16, 0, 0.2)
