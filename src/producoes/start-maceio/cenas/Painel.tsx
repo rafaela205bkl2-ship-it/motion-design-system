@@ -16,7 +16,7 @@ export const Painel = ({ cena, tema }: CenaProps) => {
   const { t } = useFoto();
   const camera = useProgress({ duration: cena.duracao, easing: "linear" });
   // tranco de câmera quando cada linha trava
-  const tranco = [1.2, 1.9].reduce(
+  const tranco = [2.7, 3.4].reduce(
     (a, x) =>
       a + (t >= x ? Math.cos((t - x) * 70) * Math.exp(-(t - x) * 16) : 0),
     0,
@@ -43,8 +43,8 @@ export const Painel = ({ cena, tema }: CenaProps) => {
         >
           <SplitFlap
             text="START UMADSAL"
-            duration={1.2}
-            stagger={0.055}
+            duration={2.7}
+            stagger={0.09}
             space={66}
             fontFamily={FONTE}
             seed="destino"
@@ -62,8 +62,8 @@ export const Painel = ({ cena, tema }: CenaProps) => {
         >
           <SplitFlap
             text="22 e 23 DE JANEIRO"
-            duration={1.9}
-            stagger={0.055}
+            duration={3.4}
+            stagger={0.07}
             space={40}
             fontFamily={FONTE}
             seed="data"

@@ -7,7 +7,7 @@ import { Peca, useFoto } from "../marca";
 
 const TAMPO =
   "M0 850L60 858L98 875L108 893L92 920L62 945L47 975L50 1007L80 1037L122 1073L182 1108L270 1152L375 1197L515 1250L690 1308L905 1377L1130 1454V1084L1000 1056L800 1010L600 962L400 905L250 858L100 832L0 826Z";
-/** Saltos em segundos da cena (a cena começa em 3,3 s do vídeo). */
+/** Saltos em segundos da cena (a cena começa em 4,8 s do vídeo). */
 const SALTOS = [
   { inicio: 1.3, voo: 0.3, altura: 52, giro: 5 },
   { inicio: 2.3, voo: 0.8, altura: 150, giro: 9 },
