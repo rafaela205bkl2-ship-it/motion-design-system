@@ -1,4 +1,4 @@
-/** Cena 1 — o painel split-flap trava em START UMADSAL / 22 e 23 DE JANEIRO. */
+/** Cena 1 — o painel split-flap trava em START UMADSAL EBJ / 22 e 23 DE JANEIRO. */
 import { AbsoluteFill, interpolate } from "remotion";
 import {
   MotionProvider,
@@ -32,20 +32,20 @@ export const Painel = ({ cena, tema }: CenaProps) => {
       >
         <Peca src="painel.jpg" x={0} y={0} w={1125} h={2000} />
         <PerspectiveQuad
-          width={1332}
+          width={1663}
           height={130}
           corners={[
-            canto(240, 452),
-            canto(997, 464),
-            canto(988, 546),
-            canto(227, 520),
+            canto(236, 455),
+            canto(1001, 474),
+            canto(992, 547),
+            canto(224, 517),
           ]}
         >
           <SplitFlap
-            text="START UMADSAL"
+            text="START UMADSAL EBJ"
             duration={2.7}
             stagger={0.09}
-            space={66}
+            space={40}
             fontFamily={FONTE}
             seed="destino"
           />

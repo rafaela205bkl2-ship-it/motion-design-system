@@ -1,7 +1,7 @@
 # Briefing — Start Maceió
 
 - **Peça:** animatic de 13,5 s, 9:16, para validar ritmo, cortes e som antes do vídeo final.
-- **Textos:** "DESTINO START UMADSAL", "DATA 22 e 23 DE JANEIRO", "START UMADSAL" e "UMADSAL".
+- **Textos:** "DESTINO START UMADSAL EBJ", "DATA 22 e 23 DE JANEIRO", "START UMADSAL EBJ" e "UMADSAL".
 - **Não incluir:** tema da campanha, slogan ou trecho bíblico.
 - **Paleta:** vinho #4e0000, azul-noturno #142840, ouro antigo #c89236, preto carvão #0e0e0e.
 - **Locução:** "Atenção, juventude. Próximo destino: Start Umadsal." (gravação enviada pela dona do projeto)

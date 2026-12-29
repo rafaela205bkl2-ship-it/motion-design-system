@@ -247,11 +247,11 @@ export const Cartao: React.FC<{
           left: u(28),
           top: u(184),
           display: "flex",
-          gap: u(26),
+          gap: u(20),
         }}
       >
-        <Campo rotulo="START" valor="UMADSAL" tam={29} />
-        <Campo rotulo="DATA" valor="22 e 23 DE JANEIRO" tam={29} />
+        <Campo rotulo="START" valor="UMADSAL EBJ" tam={25.5} />
+        <Campo rotulo="DATA" valor="22 e 23 DE JANEIRO" tam={25.5} />
       </div>
       <div
         style={{
@@ -272,7 +272,7 @@ export const Cartao: React.FC<{
           gap: u(22),
         }}
       >
-        <Campo rotulo="START" valor="UMADSAL" tam={27} />
+        <Campo rotulo="START" valor="UMADSAL EBJ" tam={22.5} />
         <Barras w={126} h={92} />
       </div>
     </Base>
@@ -323,8 +323,8 @@ export const CartaoPrincipal: React.FC = () => {
         <Barras w={314} h={54} n={56} />
         <Letreiro largura={314} cor={COR.vinho} />
         <div style={{ height: u(3), background: COR.ouro }} />
-        <Campo valor={"START\nUMADSAL"} tam={76} />
-        <Campo rotulo="DATA" valor={"22 e 23\nDE JANEIRO"} tam={64} />
+        <Campo valor={"START\nUMADSAL\nEBJ"} tam={72} />
+        <Campo rotulo="DATA" valor={"22 e 23\nDE JANEIRO"} tam={58} />
         <div style={{ borderTop: `${u(2)}px dashed #9a9183` }} />
         <div
           style={{

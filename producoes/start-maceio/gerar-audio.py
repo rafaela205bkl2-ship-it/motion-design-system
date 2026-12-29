@@ -88,7 +88,7 @@ for f, t0 in ((784.0, 0.0), (587.3, 0.38)):
     tom = sum(a * np.sin(2 * np.pi * f * k * x) * np.exp(-x * q) for k, a, q in ((1, 1, 2.6), (2.01, 0.35, 4), (3.98, 0.16, 7)))
     poe(tom * np.minimum(1, x * 300), t0, 0.12, 0, 0.9)
 # giro das placas (0,1 s por virada, em cascata) e travamentos
-for fim, n, pan, passo in ((2.7, 12, -0.15, 0.09), (3.4, 14, 0.15, 0.07)):
+for fim, n, pan, passo in ((2.7, 15, -0.15, 0.09), (3.4, 14, 0.15, 0.07)):
     for i in range(n):
         trava = fim - (n - 1 - i) * passo
         for k in np.arange(trava % 0.1, trava, 0.1):
