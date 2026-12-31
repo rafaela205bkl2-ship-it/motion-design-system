@@ -264,3 +264,25 @@ python3 scripts/gerar-trilha.py
 - **Trilha:** `scripts/gerar-trilha.py` é específico da demonstração; ainda não há gerador de trilha para produções.
 - **Tempo de render:** ~330 s para 20 s de vídeo neste ambiente (4 CPUs, sem GPU), por causa dos filtros de desfoque e da granulação. Use `--concurrency` adequado à máquina e, se precisar, `grain={0}`.
 - **Edição no Studio:** os componentes são React tipado, com props editáveis no código. Ainda não estão registrados como `Interactive` para edição visual no Studio.
+
+## Plantio em 3D e ramo desenhado
+
+Criados na produção "Avante, Ano do Crescimento" (a pedido, sem vídeo de referência).
+
+| Componente | O que faz | Props principais |
+| --- | --- | --- |
+| `PlantingScene` | A mão semeia, cobre, rega ou cuida, e a planta cresce de broto a árvore | `action`, `growth={[de, até]}`, `view={[início, fim]}`, `groundAt`, `delay`, `speed`, `skin`, `sleeve` |
+| `Vine` | Ramo botânico que se desenha e abre folhas | `length`, `width`, `leaves`, `delay`, `duration`, `rotate`, `flip` |
+
+- **Continuidade:** em cenas intercaladas, comece `growth` e `view` onde a cena anterior terminou.
+- **Render sem GPU:** `PlantingScene` usa WebGL. Acrescente `--gl=swangle` ao comando de render.
+- **Mão 3D:** `public/modelos/mao-direita.glb`, licença MIT (veja `public/modelos/LICENCA-mao-direita.txt`).
+- **Formato testado:** 9:16. Em 16:9 e 1:1, ajuste `view` e `groundAt` antes de usar.
+
+## Trilha de uma produção
+
+`scripts/gerar-trilha-producao.py` sintetiza uma trilha calma (piano, cordas, percussão leve) que cresce com o vídeo, no tamanho exato do roteiro:
+
+```bash
+python3 scripts/gerar-trilha-producao.py <slug> --bpm 80
+```

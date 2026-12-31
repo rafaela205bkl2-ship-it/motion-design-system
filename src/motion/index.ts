@@ -69,6 +69,15 @@ export { KineticType } from "./layers/KineticType";
 export type { KineticTypeProps } from "./layers/KineticType";
 export { ColorBloom } from "./layers/ColorBloom";
 export type { ColorBloomProps, BloomStep } from "./layers/ColorBloom";
+export { Vine } from "./layers/Vine";
+export type { VineProps } from "./layers/Vine";
+
+// Cena 3D: plantio
+export { PlantingScene } from "./scene3d/PlantingScene";
+export type {
+  PlantingSceneProps,
+  PlantingAction,
+} from "./scene3d/PlantingScene";
 
 // Layout responsivo (da base existente)
 export { useLayout, getFormat, FORMATS } from "../lib/layout";

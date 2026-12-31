@@ -30,3 +30,7 @@ npm-debug.log*
 .idea
 *.swp
 Thumbs.db
+
+# Vídeos de pessoas da igreja (há crianças): não versionar.
+# Para recriar: producoes/avante-ano-do-crescimento/preparar-videos.sh
+public/producoes/avante-ano-do-crescimento/videos/*.mp4

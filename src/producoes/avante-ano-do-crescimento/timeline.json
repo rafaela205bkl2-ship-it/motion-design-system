@@ -1,0 +1,103 @@
+{
+  "titulo": "Avante — Ano do Crescimento",
+  "slug": "avante-ano-do-crescimento",
+  "fps": 30,
+  "estilo": "calmo",
+  "trilha": "audio/trilha.mp3",
+  "cenas": [
+    {
+      "id": "cena-1",
+      "nome": "A semente",
+      "duracao": 4.2,
+      "transicao": "dissolve",
+      "rotulo": "Projeto de Vida 2027",
+      "texto": "Tudo começa\n*na semente.*",
+      "visual": "a mão de um homem solta a semente na cova"
+    },
+    {
+      "id": "cena-2",
+      "nome": "Coisas novas",
+      "duracao": 3.4,
+      "transicao": "dissolve",
+      "texto": "O Senhor tem\n*coisas novas*",
+      "apoio": "para a nossa igreja.",
+      "video": "videos/louvor-braco.mp4",
+      "visual": "irmã louvando com o braço erguido"
+    },
+    {
+      "id": "cena-3",
+      "nome": "Plantar",
+      "duracao": 3.7,
+      "transicao": "dissolve",
+      "texto": "Plantamos\n*com fé.*",
+      "visual": "a mão cobre a semente com terra"
+    },
+    {
+      "id": "cena-4",
+      "nome": "Oração",
+      "duracao": 3.4,
+      "transicao": "dissolve",
+      "texto": "Regamos\n*com oração.*",
+      "video": "videos/oracao.mp4",
+      "visual": "irmão orando de mãos juntas"
+    },
+    {
+      "id": "cena-5",
+      "nome": "O broto",
+      "duracao": 4.3,
+      "transicao": "dissolve",
+      "texto": "E Deus dá\n*o crescimento.*",
+      "apoio": "1 Coríntios 3:6",
+      "visual": "a mão rega; o broto nasce"
+    },
+    {
+      "id": "cena-6",
+      "nome": "Juntos",
+      "duracao": 4.4,
+      "transicao": "dissolve",
+      "texto": "Queremos\ncrescer *juntos.*",
+      "visual": "abraços na porta e no salão"
+    },
+    {
+      "id": "cena-7",
+      "nome": "Cuidado",
+      "duracao": 4.2,
+      "transicao": "dissolve",
+      "texto": "Um cuidando\n*do outro.*",
+      "visual": "a mão ampara a planta, que ganha folhas"
+    },
+    {
+      "id": "cena-8",
+      "nome": "Bênçãos",
+      "duracao": 3.6,
+      "transicao": "dissolve",
+      "texto": "Bênçãos de Deus\n*sobre nós.*",
+      "visual": "mãos erguidas no louvor e oração com imposição de mãos"
+    },
+    {
+      "id": "cena-9",
+      "nome": "Sem parar",
+      "duracao": 4.2,
+      "transicao": "dissolve",
+      "texto": "Avante,\n*sem parar.*",
+      "visual": "a mão rega de novo; a planta já é um arbusto"
+    },
+    {
+      "id": "cena-10",
+      "nome": "A igreja",
+      "duracao": 8,
+      "transicao": "fade-branco",
+      "texto": "Escreva o seu\n*projeto de vida.* | Vai ser um ano\n*de crescimento.* | E queremos viver\n*com você.*",
+      "visual": "beijos, tchaus e sorrisos em fotos que se empilham"
+    },
+    {
+      "id": "cena-11",
+      "nome": "A árvore",
+      "duracao": 8.5,
+      "texto": "Avante",
+      "apoio": "& sem parar",
+      "rotulo": "Projeto de Vida 2027",
+      "visual": "a planta cresce até virar árvore; assinatura parada no final"
+    }
+  ]
+}

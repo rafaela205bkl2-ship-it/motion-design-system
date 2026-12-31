@@ -401,4 +401,45 @@ export const catalog: CatalogEntry[] = [
     file: "src/motion/catalog.ts",
     description: "Este catálogo.",
   },
+  {
+    name: "Vine",
+    kind: "camada",
+    file: "src/motion/layers/Vine.tsx",
+    description:
+      "Ramo botânico em traço fino que se desenha e abre folhas; moldura viva para fundos claros.",
+    props: [
+      "length",
+      "width",
+      "leaves",
+      "delay",
+      "duration",
+      "color",
+      "fill",
+      "rotate",
+      "flip",
+    ],
+    example: "<Vine delay={0.3} rotate={12} style={{ right: 0, bottom: 0 }} />",
+  },
+  {
+    name: "PlantingScene",
+    kind: "componente",
+    file: "src/motion/scene3d/PlantingScene.tsx",
+    description:
+      "Plantio em 3D: a mão semeia, cobre, rega ou cuida e a planta cresce de broto a árvore (growth 0 a 1). Fundo transparente. Precisa de WebGL (sem GPU: --gl=swangle).",
+    props: [
+      "action",
+      "growth",
+      "growthDelay",
+      "growthDuration",
+      "view",
+      "groundAt",
+      "delay",
+      "speed",
+      "skin",
+      "sleeve",
+      "leafColors",
+    ],
+    example:
+      '<PlantingScene action="regar" growth={[0.03, 0.22]} view={[4.5, 4.5]} />',
+  },
 ];
